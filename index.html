@@ -333,12 +333,147 @@
       line-height: 1.55;
     }
 
+    /* 層層遞進：步驟進度條與大卡片入口樣式 */
+    .wizard-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 18px;
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .wizard-steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .wizard-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .wizard-step-pill.active {
+      background: #0f172a;
+      color: #fbbf24;
+      border-color: #fbbf24;
+    }
+
+    html[data-theme="dark"] .wizard-step-pill.active {
+      background: #fbbf24;
+      color: #090e1a;
+    }
+
+    .wizard-step-pill.done {
+      background: var(--emerald-bg);
+      color: var(--emerald-title);
+      border-color: var(--emerald-border);
+    }
+
+    .hero-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-mode-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero-mode-card {
+      text-align: left;
+      padding: 22px;
+      border-radius: 20px;
+      border: 2px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-mode-card:hover {
+      transform: translateY(-2px);
+      border-color: #f59e0b;
+      box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.25);
+    }
+
+    .hero-mode-card-icon {
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .hero-mode-card-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin-top: 8px;
+      color: var(--text-main);
+    }
+
+    .hero-mode-card-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.55;
+      margin-top: 6px;
+    }
+
+    .hero-mode-card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--accent-gold);
+    }
+
+    .hero-mode-card:hover .hero-mode-card-cta {
+      background: #0f172a;
+      color: #fbbf24;
+      border-color: #0f172a;
+    }
+
+    .wizard-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-card);
+    }
+
     .workspace-grid {
       display: grid;
       grid-template-columns: 7fr 5fr;
       gap: 22px;
       align-items: start;
-      margin-top: 20px;
+      margin-top: 12px;
     }
 
     @media (max-width: 960px) {
@@ -1336,14 +1471,83 @@
       </div>
     </section>
 
-    <!-- 雙欄主作業區 -->
-    <div class="workspace-grid">
+    <!-- 層層遞進：步驟進度導覽條 -->
+    <div id="wizard-progress-bar" class="wizard-progress hidden">
+      <button type="button" id="btn-wizard-back-top" class="btn btn-mini" style="background:var(--bg-subcard);color:var(--text-sub);border:1px solid var(--border-input);">
+        ← 返回重選服務
+      </button>
+      <div class="wizard-steps">
+        <span id="wstep-1" class="wizard-step-pill done">1. 選擇服務</span>
+        <span>➔</span>
+        <span id="wstep-2" class="wizard-step-pill active">2. 填寫規格與寄件</span>
+        <span>➔</span>
+        <span id="wstep-3" class="wizard-step-pill">3. 安全切結與送出</span>
+      </div>
+    </div>
 
-      <!-- 左側 7 欄：三步驟作業表單 -->
+    <!-- 第 1 層：三大核心業務入口大卡片（預設顯示，點擊後進入下一層） -->
+    <section id="wizard-layer-1" aria-label="請選擇您要辦理的核心業務">
+      <div style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <h2 style="font-size:18px;font-weight:900;color:var(--text-main);">👇 請選擇您要辦理的服務項目（點擊進入填寫）</h2>
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);">共 3 大核心業務・分步引導超簡單</span>
+      </div>
+
+      <div class="hero-mode-grid">
+        <button type="button" class="hero-mode-card" data-enter-mode="return">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="hero-mode-card-icon">📦</span>
+              <span id="hero-pill-return" class="mode-price-pill">NT$ 150 起</span>
+            </div>
+            <div class="hero-mode-card-title">一般電商逆物流退貨</div>
+            <p class="hero-mode-card-desc">台灣寄金門 ➔ 100% 拆檢錄影（原盒完整背書）➔ 代發大陸賣家退貨地址（含 1kg / 60cm 內）。</p>
+          </div>
+          <div class="hero-mode-card-cta">
+            <span>進入填寫退貨資料</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" class="hero-mode-card" data-enter-mode="exchange">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="hero-mode-card-icon">🔄</span>
+              <span id="hero-pill-exchange" class="mode-price-pill">NT$ 280 起</span>
+            </div>
+            <div class="hero-mode-card-title">售後雙向換貨</div>
+            <p class="hero-mode-card-desc">退回大陸賣家更換新品 ➔ 集貨帶回金門並寄返台灣全家／i郵箱／郵局宅配到府。</p>
+          </div>
+          <div class="hero-mode-card-cta">
+            <span>進入填寫換貨資料</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" class="hero-mode-card" data-enter-mode="airpods">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="hero-mode-card-icon">🎧</span>
+              <span id="hero-pill-airpods" class="mode-price-pill">1,499 / 1,999</span>
+            </div>
+            <div class="hero-mode-card-title">AirPods 專業代送修</div>
+            <p class="hero-mode-card-desc">雙耳＋充電倉全套一口價修到好・<strong>單耳故障另一耳免費整新電池與清潔</strong>・享 90 天保固。</p>
+          </div>
+          <div class="hero-mode-card-cta">
+            <span>進入預約耳機送修</span>
+            <span>→</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 第 2、3 層：雙欄主作業區（進入服務後顯示） -->
+    <div id="wizard-workspace" class="workspace-grid hidden">
+
+      <!-- 左側 7 欄：分步作業表單 -->
       <div class="left-stack">
 
-        <!-- STEP 1：選擇服務模式 -->
-        <section class="card">
+        <!-- 隱藏式模式切換區（保留供內部狀態同步與無障礙） -->
+        <section class="card hidden">
           <div class="step-head">
             <div class="step-head-left">
               <span class="step-badge">STEP 1</span>
@@ -1379,7 +1583,7 @@
         </section>
 
         <!-- STEP 2：填寫詳細規格與資料確認 -->
-        <section class="card">
+        <section id="wizard-step2-card" class="card">
           <div class="step-head">
             <div class="step-head-left">
               <span class="step-badge">STEP 2</span>
@@ -1735,10 +1939,19 @@
               </ul>
             </details>
           </div>
+
+          <div class="wizard-nav-row">
+            <button type="button" id="btn-step2-back" class="btn btn-mini" style="background:var(--bg-subcard);color:var(--text-sub);border:1px solid var(--border-input);">
+              ← 上一步：重選服務
+            </button>
+            <button type="button" id="btn-step2-next" class="btn btn-gold-solid">
+              下一步：前往安全切結與送出 →
+            </button>
+          </div>
         </section>
 
         <!-- STEP 3：通關與反違禁品安全切結 -->
-        <section class="card">
+        <section id="wizard-step3-card" class="card hidden">
           <div class="step-head">
             <div class="step-head-left">
               <span class="step-badge">STEP 3</span>
@@ -1777,6 +1990,13 @@
                 <strong style="color:var(--text-main);">④ 身分證真實本名取件與標準箱型規範確認：</strong>確認返台超商僅使用全家便利商店（或選擇 i郵箱／郵局宅配到府）、已填寫真實本名與完整地址，且包裹符合跨境集貨標準箱型與負重規範。
               </span>
             </label>
+          </div>
+
+          <div class="wizard-nav-row">
+            <button type="button" id="btn-step3-back" class="btn btn-mini" style="background:var(--bg-subcard);color:var(--text-sub);border:1px solid var(--border-input);">
+              ← 上一步：修改規格與地址
+            </button>
+            <span style="font-size:12px;font-weight:800;color:var(--emerald-title);">✓ 勾選完成後請於右側／下方送出委託單</span>
           </div>
         </section>
 
@@ -2417,6 +2637,7 @@
       let activeSessionToken = null;
 
       const state = {
+        wizardStep: 1, // 1: 選擇三大核心業務, 2: 填寫規格與寄件, 3: 安全切結與送出
         mode: 'return',
         ecomPlatform: '',
         ecomOrderId: '',
@@ -3124,10 +3345,31 @@
         $('pill-mode-return').textContent = `NT$ ${cfg.returnBaseFee} 起`;
         $('pill-mode-exchange').textContent = `NT$ ${cfg.exchangeBaseFee} 起`;
         $('pill-mode-airpods').textContent = `${Number(cfg.airpodsStdFee).toLocaleString()} / ${Number(cfg.airpodsProFee).toLocaleString()}`;
+        if ($('hero-pill-return')) $('hero-pill-return').textContent = `NT$ ${cfg.returnBaseFee} 起`;
+        if ($('hero-pill-exchange')) $('hero-pill-exchange').textContent = `NT$ ${cfg.exchangeBaseFee} 起`;
+        if ($('hero-pill-airpods')) $('hero-pill-airpods').textContent = `${Number(cfg.airpodsStdFee).toLocaleString()} / ${Number(cfg.airpodsProFee).toLocaleString()}`;
         $('lbl-ap-std-price').textContent = Number(cfg.airpodsStdFee).toLocaleString();
         $('lbl-ap-pro-price').textContent = Number(cfg.airpodsProFee).toLocaleString();
         $('lbl-ap-unrepair-inline').textContent = cfg.airpodsUnrepairFee;
         $('lbl-ap-unrepair-detail').textContent = cfg.airpodsUnrepairFee;
+
+        // 層層遞進：切換顯示對應層級
+        const wStep = state.wizardStep || 1;
+        if ($('wizard-layer-1')) $('wizard-layer-1').classList.toggle('hidden', wStep !== 1);
+        if ($('wizard-progress-bar')) $('wizard-progress-bar').classList.toggle('hidden', wStep === 1);
+        if ($('wizard-workspace')) $('wizard-workspace').classList.toggle('hidden', wStep === 1);
+        if ($('wizard-step2-card')) $('wizard-step2-card').classList.toggle('hidden', wStep !== 2);
+        if ($('wizard-step3-card')) $('wizard-step3-card').classList.toggle('hidden', wStep !== 3);
+
+        if ($('wstep-1')) {
+          $('wstep-1').className = 'wizard-step-pill done';
+        }
+        if ($('wstep-2')) {
+          $('wstep-2').className = `wizard-step-pill ${wStep === 2 ? 'active' : wStep > 2 ? 'done' : ''}`;
+        }
+        if ($('wstep-3')) {
+          $('wstep-3').className = `wizard-step-pill ${wStep === 3 ? 'active' : ''}`;
+        }
 
         document.querySelectorAll('.mode-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.mode === state.mode);
@@ -3770,6 +4012,28 @@
             render();
           });
         });
+
+        // 層層遞進：三大核心業務入口大卡片與上／下一步導覽
+        function goToWizardStep(step) {
+          state.wizardStep = step;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.hero-mode-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            state.mode = card.dataset.enterMode;
+            goToWizardStep(2);
+          });
+        });
+
+        if ($('btn-wizard-back-top')) $('btn-wizard-back-top').addEventListener('click', () => goToWizardStep(1));
+        if ($('btn-step2-back')) $('btn-step2-back').addEventListener('click', () => goToWizardStep(1));
+        if ($('btn-step2-next')) $('btn-step2-next').addEventListener('click', () => goToWizardStep(3));
+        if ($('btn-step3-back')) $('btn-step3-back').addEventListener('click', () => goToWizardStep(2));
+        if ($('wstep-1')) $('wstep-1').addEventListener('click', () => goToWizardStep(1));
+        if ($('wstep-2')) $('wstep-2').addEventListener('click', () => goToWizardStep(2));
+        if ($('wstep-3')) $('wstep-3').addEventListener('click', () => goToWizardStep(3));
 
         $('sel-ecom-platform').addEventListener('change', (e) => { state.ecomPlatform = e.target.value; render(); });
         $('inp-ecom-order-id').addEventListener('input', (e) => { state.ecomOrderId = e.target.value; render(); });
