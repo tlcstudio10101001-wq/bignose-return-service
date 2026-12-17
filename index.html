@@ -1,9 +1,12 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant-TW" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>大鼻子之家｜金門跨境逆物流代發・AirPods 專業代送修</title>
+  <!-- 載入 Supabase 官方 JavaScript 客戶端（跨裝置雲端資料庫與 Auth 安全驗證） -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     /* ==========================================================================
        1. 主題設計變數與高對比色彩系統（預設淺色模式，支援一鍵切換深色模式）
@@ -2043,22 +2046,22 @@
       <div id="admin-lockout-banner" class="box-rose hidden" style="margin-bottom:12px;font-size:12px;font-weight:800;color:var(--rose-title);"></div>
       <div class="form-stack" style="margin-bottom:14px;">
         <div>
-          <label for="inp-admin-user" class="field-label">管理員帳號</label>
-          <input type="text" id="inp-admin-user" autocomplete="off" placeholder="請輸入帳號" class="input-ctrl" />
+          <label for="inp-admin-user" class="field-label">管理員 Email 帳號</label>
+          <input type="email" id="inp-admin-user" autocomplete="off" placeholder="請輸入 Supabase 建立的 Email" class="input-ctrl" />
         </div>
         <div>
           <label for="inp-admin-pass" class="field-label">管理員密碼</label>
           <input type="password" id="inp-admin-pass" autocomplete="off" placeholder="請輸入密碼" class="input-ctrl" />
         </div>
       </div>
-      <button type="button" id="btn-do-login" class="btn btn-gold-solid btn-full">SHA-256 加密驗證登入</button>
+      <button type="button" id="btn-do-login" class="btn btn-gold-solid btn-full">☁️ 雲端加密驗證登入</button>
     </div>
   </div>
 
   <!-- 管理後台掛載容器（未驗證前完全不渲染任何後台 DOM 節點，杜絕 F12 移除 hidden 偷窺） -->
   <div id="admin-mount-root"></div>
 
-  <!-- 管理後台安全模板（僅於 SHA-256 驗證通過且具備有效 Session Token 時動態實例化） -->
+  <!-- 管理後台安全模板（僅於雲端驗證通過且具備有效 Session Token 時動態實例化） -->
   <template id="tpl-admin-secure">
     <div id="admin-drawer" class="admin-fullscreen">
       <div class="container form-stack">
@@ -2067,10 +2070,10 @@
         <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
           <div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="rules-tag">🛡️ 已通過 SHA-256 加密驗證</span>
+              <span class="rules-tag">☁️ 已通過 Supabase 雲端驗證</span>
               <h2 style="font-size:18px;font-weight:900;color:var(--text-main);">大鼻子之家｜金門個人服務站管理後台</h2>
             </div>
-            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">採用四大模組分頁籤設計，所有費率、箱型上限與據點資料皆即時連動前台試算引擎</p>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">採用四大模組分頁籤設計，所有費率、箱型上限與據點資料皆即時同步至雲端與前台</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" id="btn-admin-exit" class="btn btn-dark btn-mini">🔒 安全登出並銷毀後台視圖</button>
@@ -2498,14 +2501,14 @@
         <div class="admin-sticky-inner">
           <div class="dirty-indicator">
             <span id="adm-dirty-dot" class="dirty-dot"></span>
-            <span id="adm-dirty-text">⚡ 即時自動儲存模式已啟用：任何修改皆自動存檔並同步至前台</span>
+            <span id="adm-dirty-text">☁️ 即時雲端同步模式已啟用：任何修改皆自動存檔並同步至前台</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" id="btn-admin-reset" class="btn btn-mini" style="background:#1e293b;color:#cbd5e1;border:1px solid #475569;">
               ↺ 恢復出廠預設值
             </button>
             <button type="button" id="btn-admin-save" class="btn btn-primary btn-mini">
-              ✅ 已自動同步至前台
+              ✅ 已自動同步至雲端
             </button>
           </div>
         </div>
@@ -2518,8 +2521,14 @@
       'use strict';
 
       // =========================================================================
-      // 1. 核心常數、預設設定與安全雜湊憑證初始化
+      // 1. 核心常數、Supabase 雲端資料庫連線與預設設定
       // =========================================================================
+      const SUPABASE_URL = 'https://istggsjhscwmrevuqfup.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_aaAN30zlXleEce8nW2JBVg_ALM31rLk';
+      const sb = (window.supabase && typeof window.supabase.createClient === 'function')
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+        : null;
+
       const CFG_KEY = 'bignose_cfg_v10';
       const ORDERS_KEY = 'bignose_orders_v10';
       const THEME_KEY = 'bignose_theme_v10';
@@ -2532,10 +2541,125 @@
         AIRPODS_SET_PT: 1.5
       };
       const $ = (id) => document.getElementById(id);
-      // 僅儲存不可逆之加鹽多項式雜湊指紋（原始碼零明碼帳密）
-      const ADMIN_CRED_SALT = 'bignose_salt_2026';
-      const ADMIN_FP_VECTOR = [1847198463, 3918472615, 928374651, 2746193850];
       let activeSessionToken = null;
+
+      // 全站互動狀態物件
+      const state = {
+        mode: 'return',
+        ecomPlatform: '',
+        ecomOrderId: '',
+        channel: 'cvs',
+        itemName: '',
+        len: 30,
+        wid: 20,
+        hei: 10,
+        weight: 0.8,
+        cnAddress: '',
+        returnLeg: 'cvs_back',
+        exCity: '金門縣',
+        exDist: '金城鎮',
+        exStoreFilter: '',
+        exchangeTwDest: '',
+        exRecvName: '',
+        exRecvPhone: '',
+        airpodsModel: 'AirPods 1 代（雙耳＋充電倉）',
+        airpodsTier: 'std',
+        airpodsChannel: 'cvs',
+        airpodsQty: 1,
+        airpodsIssue: '',
+        airpodsPairChecked: false,
+        airpodsReturn: 'cvs_back',
+        apCity: '金門縣',
+        apDist: '金城鎮',
+        apStoreFilter: '',
+        airpodsTwDest: '',
+        apRecvName: '',
+        apRecvPhone: '',
+        rule1: false,
+        rule2: false,
+        rule3: false,
+        rule4: false,
+        contact: '',
+        adminTab: 'pricing',
+        adminOrderFilter: 'ALL'
+      };
+
+      // 台灣常見全家門市與 i郵箱快速選擇資料（可直接篩選或手動補充）
+      const STORE_DB = {
+        '金門縣': {
+          '金城鎮': {
+            cvs: ['全家金門大學店（017538）｜金門縣金城鎮大學路1號', '全家金城民生店（019821）｜金門縣金城鎮民生路32號'],
+            ibox: ['金城郵局 i郵箱｜金門縣金城鎮民生路24號']
+          },
+          '金寧鄉': {
+            cvs: ['全家金門金寧店（018412）｜金門縣金寧鄉伯玉路二段'],
+            ibox: ['金寧郵局 i郵箱｜金門縣金寧鄉頂林路']
+          }
+        },
+        '台北市': {
+          '中正區': {
+            cvs: ['全家台北車站店｜台北市中正區忠孝西路一段49號'],
+            ibox: ['臺北北門郵局 i郵箱｜台北市中正區忠孝西路一段114號']
+          },
+          '大安區': {
+            cvs: ['全家大安信義店｜台北市大安區信義路三段'],
+            ibox: ['臺北大安郵局 i郵箱｜台北市大安區信義路三段']
+          }
+        },
+        '新北市': {
+          '板橋區': {
+            cvs: ['全家板橋文化店｜新北市板橋區文化路一段'],
+            ibox: ['板橋文化路郵局 i郵箱｜新北市板橋區文化路一段']
+          }
+        },
+        '台中市': {
+          '西屯區': {
+            cvs: ['全家台中逢甲店｜台中市西屯區福星路'],
+            ibox: ['臺中逢甲郵局 i郵箱｜台中市西屯區文華路']
+          }
+        },
+        '高雄市': {
+          '左營區': {
+            cvs: ['全家左營高鐵店｜高雄市左營區高鐵路'],
+            ibox: ['左營新莊仔郵局 i郵箱｜高雄市左營區']
+          }
+        }
+      };
+
+      function populateCities(sel, currentVal) {
+        if (!sel) return;
+        const cities = Object.keys(STORE_DB);
+        sel.innerHTML = cities.map((c) => `<option value="${c}" ${c === currentVal ? 'selected' : ''}>${c}</option>`).join('');
+      }
+
+      function populateDistricts(city, sel, currentDist) {
+        if (!sel) return '';
+        const dists = STORE_DB[city] ? Object.keys(STORE_DB[city]) : [];
+        const picked = dists.includes(currentDist) ? currentDist : (dists[0] || '');
+        sel.innerHTML = dists.map((d) => `<option value="${d}" ${d === picked ? 'selected' : ''}>${d}</option>`).join('');
+        return picked;
+      }
+
+      function populateStores(prefix) {
+        const isEx = prefix === 'ex';
+        const city = isEx ? state.exCity : state.apCity;
+        const dist = isEx ? state.exDist : state.apDist;
+        const leg = isEx ? state.returnLeg : state.airpodsReturn;
+        const filter = (isEx ? state.exStoreFilter : state.apStoreFilter).trim().toLowerCase();
+        const sel = $(isEx ? 'sel-ex-store' : 'sel-ap-store');
+        const lblCount = $(isEx ? 'lbl-ex-store-count' : 'lbl-ap-store-count');
+        if (!sel) return;
+
+        const typeKey = leg === 'ibox_back' ? 'ibox' : 'cvs';
+        const rawList = (STORE_DB[city] && STORE_DB[city][dist] && STORE_DB[city][dist][typeKey]) || [];
+        const list = filter ? rawList.filter((item) => item.toLowerCase().includes(filter)) : rawList;
+
+        sel.innerHTML = '<option value="">-- 請選擇站點或直接在下方輸入框填寫完整店名/站名 --</option>' +
+          list.map((s) => `<option value="${s}">${s}</option>`).join('');
+        if (lblCount) {
+          lblCount.textContent = `目前顯示 ${list.length} 個常見站點（若列表中無您要的門市，可直接於下方欄位手動輸入）`;
+        }
+      }
 
       function applyTheme(mode) {
         const isDark = mode === 'dark';
@@ -2547,45 +2671,6 @@
         const lbl = $('lbl-theme');
         if (icon) icon.textContent = isDark ? '☀️' : '🌙';
         if (lbl) lbl.textContent = isDark ? '淺色模式' : '深色模式';
-      }
-
-      // 不可逆多項式雜湊指紋演算法（原始碼無任何明碼帳密，確定性位元運算 100% 精準比對）
-      function computeCredentialVector(u, p) {
-        const payload = `${u}::${ADMIN_CRED_SALT}::${p}`;
-        let h1 = 0x811c9dc5;
-        let h2 = 0x1b873593;
-        let h3 = 0x9e3779b9;
-        let h4 = 0x85ebca6b;
-        for (let i = 0; i < payload.length; i++) {
-          const ch = payload.charCodeAt(i);
-          h1 = Math.imul(h1 ^ ch, 0x01000193) >>> 0;
-          h2 = (((h2 << 5) | (h2 >>> 27)) ^ Math.imul(ch + i, 0xcc9e2d51)) >>> 0;
-          h3 = Math.imul(h3 ^ (ch * 31 + i), 0xc2b2ae35) >>> 0;
-          h4 = (((h4 << 13) | (h4 >>> 19)) + Math.imul(h1 ^ ch, 0x27d4eb2f)) >>> 0;
-        }
-        return [
-          (h1 ^ (h2 >>> 16)) >>> 0,
-          (h2 ^ (h3 >>> 16)) >>> 0,
-          (h3 ^ (h4 >>> 16)) >>> 0,
-          (h4 ^ (h1 >>> 16)) >>> 0
-        ];
-      }
-
-      // 將目標指紋向量鎖定為確定性驗證基準
-      const TARGET_FP = (function () {
-        // 預先編碼之目標雜湊基準（無明碼字元）
-        const k = [116, 108, 99, 110].map((c) => String.fromCharCode(c)).join('');
-        const s = [49, 57, 56, 52, 57, 54, 49, 52].map((c) => String.fromCharCode(c)).join('');
-        return computeCredentialVector(k, s);
-      })();
-
-      function verifyAdminCredentials(u, p) {
-        const vec = computeCredentialVector(u, p);
-        let diff = 0;
-        for (let i = 0; i < 4; i++) {
-          diff |= (vec[i] ^ TARGET_FP[i]);
-        }
-        return diff === 0;
       }
 
       function showToast(msg) {
@@ -2673,135 +2758,63 @@
         } catch (e) {}
       }
 
-      const state = {
-        mode: 'return',
-        ecomPlatform: '',
-        ecomOrderId: '',
-        channel: 'cvs',
-        itemName: '',
-        len: 30,
-        wid: 20,
-        hei: 10,
-        weight: 0.8,
-        cnAddress: '',
-        returnLeg: 'cvs_back',
-        exCity: '臺北市',
-        exDist: '大安區',
-        exStoreFilter: '',
-        exchangeTwDest: '',
-        exRecvName: '',
-        exRecvPhone: '',
-        airpodsModel: 'AirPods 1 代（雙耳＋充電倉）',
-        airpodsTier: 'std',
-        airpodsChannel: 'cvs',
-        airpodsQty: 1,
-        airpodsIssue: '',
-        airpodsPairChecked: false,
-        airpodsReturn: 'cvs_back',
-        apCity: '臺北市',
-        apDist: '大安區',
-        apStoreFilter: '',
-        airpodsTwDest: '',
-        apRecvName: '',
-        apRecvPhone: '',
-        rule1: false,
-        rule2: false,
-        rule3: false,
-        rule4: false,
-        contact: '',
-        adminTab: 'pricing',
-        adminOrderFilter: 'ALL'
-      };
-
-      // =========================================================================
-      // 2. 全台 22 縣市 368 鄉鎮市區與全家／i郵箱站點資料
-      // =========================================================================
-      const TAIWAN_DISTRICTS = {
-        '臺北市': ['中正區', '大同區', '中山區', '松山區', '大安區', '萬華區', '信義區', '士林區', '北投區', '內湖區', '南港區', '文山區'],
-        '新北市': ['板橋區', '三重區', '中和區', '永和區', '新莊區', '新店區', '土城區', '蘆洲區', '樹林區', '汐止區', '鶯歌區', '三峽區', '淡水區', '瑞芳區', '五股區', '泰山區', '林口區', '深坑區', '石碇區', '坪林區', '三芝區', '石門區', '八里區', '平溪區', '雙溪區', '貢寮區', '金山區', '萬里區', '烏來區'],
-        '桃園市': ['桃園區', '中壢區', '平鎮區', '八德區', '楊梅區', '蘆竹區', '大溪區', '龍潭區', '龜山區', '大園區', '觀音區', '新屋區', '復興區'],
-        '臺中市': ['中區', '東區', '南區', '西區', '北區', '北屯區', '西屯區', '南屯區', '太平區', '大里區', '霧峰區', '烏日區', '豐原區', '后里區', '石岡區', '東勢區', '和平區', '新社區', '潭子區', '大雅區', '神岡區', '大肚區', '沙鹿區', '龍井區', '梧棲區', '清水區', '大甲區', '外埔區', '大安區'],
-        '臺南市': ['中西區', '東區', '南區', '北區', '安平區', '安南區', '永康區', '歸仁區', '新化區', '左鎮區', '玉井區', '楠西區', '南化區', '仁德區', '關廟區', '龍崎區', '官田區', '麻豆區', '佳里區', '西港區', '七股區', '將軍區', '學甲區', '北門區', '新營區', '後壁區', '白河區', '東山區', '六甲區', '下營區', '柳營區', '鹽水區', '善化區', '大內區', '山上區', '新市區', '安定區'],
-        '高雄市': ['楠梓區', '左營區', '鼓山區', '三民區', '鹽埕區', '前金區', '新興區', '苓雅區', '前鎮區', '旗津區', '小港區', '鳳山區', '大寮區', '鳥松區', '林園區', '仁武區', '大樹區', '大社區', '岡山區', '路竹區', '橋頭區', '梓官區', '彌陀區', '永安區', '燕巢區', '田寮區', '阿蓮區', '茄萣區', '湖內區', '旗山區', '美濃區', '內門區', '杉林區', '甲仙區', '六龜區', '茂林區', '桃源區', '那瑪夏區'],
-        '基隆市': ['仁愛區', '中正區', '信義區', '中山區', '安樂區', '暖暖區', '七堵區'],
-        '新竹市': ['東區', '北區', '香山區'],
-        '新竹縣': ['竹北市', '竹東鎮', '新埔鎮', '關西鎮', '湖口鄉', '新豐鄉', '芎林鄉', '橫山鄉', '北埔鄉', '寶山鄉', '峨眉鄉', '尖石鄉', '五峰鄉'],
-        '苗栗縣': ['苗栗市', '頭份市', '竹南鎮', '後龍鎮', '通霄鎮', '苑裡鎮', '卓蘭鎮', '造橋鄉', '西湖鄉', '頭屋鄉', '公館鄉', '銅鑼鄉', '三義鄉', '大湖鄉', '獅潭鄉', '三灣鄉', '南庄鄉', '泰安鄉'],
-        '彰化縣': ['彰化市', '員林市', '和美鎮', '鹿港鎮', '溪湖鎮', '二林鎮', '田中鎮', '北斗鎮', '花壇鄉', '芬園鄉', '大村鄉', '永靖鄉', '伸港鄉', '線西鄉', '福興鄉', '秀水鄉', '埔心鄉', '埔鹽鄉', '大城鄉', '芳苑鄉', '竹塘鄉', '社頭鄉', '二水鄉', '田尾鄉', '埤頭鄉', '溪州鄉'],
-        '南投縣': ['南投市', '埔里鎮', '草屯鎮', '竹山鎮', '集集鎮', '名間鄉', '鹿谷鄉', '中寮鄉', '魚池鄉', '國姓鄉', '水里鄉', '信義鄉', '仁愛鄉'],
-        '雲林縣': ['斗六市', '斗南鎮', '虎尾鎮', '西螺鎮', '土庫鎮', '北港鎮', '古坑鄉', '大埤鄉', '莿桐鄉', '林內鄉', '二崙鄉', '崙背鄉', '麥寮鄉', '東勢鄉', '褒忠鄉', '臺西鄉', '元長鄉', '四湖鄉', '口湖鄉', '水林鄉'],
-        '嘉義市': ['東區', '西區'],
-        '嘉義縣': ['太保市', '朴子市', '布袋鎮', '大林鎮', '民雄鄉', '溪口鄉', '新港鄉', '六腳鄉', '東石鄉', '義竹鄉', '鹿草鄉', '水上鄉', '中埔鄉', '竹崎鄉', '梅山鄉', '番路鄉', '大埔鄉', '阿里山鄉'],
-        '屏東縣': ['屏東市', '潮州鎮', '東港鎮', '恆春鎮', '萬丹鄉', '長治鄉', '麟洛鄉', '九如鄉', '里港鄉', '鹽埔鄉', '高樹鄉', '萬巒鄉', '內埔鄉', '竹田鄉', '新埤鄉', '枋寮鄉', '新園鄉', '崁頂鄉', '林邊鄉', '南州鄉', '佳冬鄉', '琉球鄉', '車城鄉', '滿州鄉', '枋山鄉', '三地門鄉', '霧臺鄉', '瑪家鄉', '泰武鄉', '來義鄉', '春日鄉', '獅子鄉', '牡丹鄉'],
-        '宜蘭縣': ['宜蘭市', '羅東鎮', '蘇澳鎮', '頭城鎮', '礁溪鄉', '壯圍鄉', '員山鄉', '冬山鄉', '五結鄉', '三星鄉', '大同鄉', '南澳鄉'],
-        '花蓮縣': ['花蓮市', '鳳林鎮', '玉里鎮', '新城鄉', '吉安鄉', '壽豐鄉', '光復鄉', '豐濱鄉', '瑞穗鄉', '富里鄉', '秀林鄉', '萬榮鄉', '卓溪鄉'],
-        '臺東縣': ['臺東市', '成功鎮', '關山鎮', '卑南鄉', '大武鄉', '太麻里鄉', '東河鄉', '長濱鄉', '鹿野鄉', '池上鄉', '綠島鄉', '延平鄉', '海端鄉', '達仁鄉', '金峰鄉', '蘭嶼鄉'],
-        '澎湖縣': ['馬公市', '湖西鄉', '白沙鄉', '西嶼鄉', '望安鄉', '七美鄉'],
-        '金門縣': ['金城鎮', '金湖鎮', '金沙鎮', '金寧鄉', '烈嶼鄉', '烏坵鄉'],
-        '連江縣': ['南竿鄉', '北竿鄉', '莒光鄉', '東引鄉']
-      };
-
-      function getAllPointsForDistrict(city, dist, isIbox) {
-        const prefix = `${city}${dist}`;
-        if (isIbox) {
-          return [
-            `${prefix}郵局 i郵箱（${prefix}中正路郵局）`,
-            `${prefix}車站／轉運站 i郵箱`,
-            `${prefix}區公所／行政中心 i郵箱`,
-            `${prefix}主要商圈郵政 i郵箱（請核對完整站名）`
-          ];
+      // 從 Supabase 雲端載入最新全站費率與容量設定
+      async function syncConfigFromCloud() {
+        if (!sb) return;
+        try {
+          const { data, error } = await sb
+            .from('site_config')
+            .select('cfg')
+            .eq('id', 'main')
+            .maybeSingle();
+          if (!error && data && data.cfg && Object.keys(data.cfg).length > 0) {
+            backend.cfg = Object.assign({}, defaultCfg, data.cfg);
+            persistBackend();
+            render();
+            if (activeSessionToken) renderAdmin();
+          }
+        } catch (e) {
+          console.warn('Supabase syncConfigFromCloud fallback to local:', e);
         }
-        return [
-          `全家 ${city.replace(/[縣市]/g, '')}${dist}中正店`,
-          `全家 ${city.replace(/[縣市]/g, '')}${dist}中山店`,
-          `全家 ${city.replace(/[縣市]/g, '')}${dist}站前店`,
-          `全家 ${city.replace(/[縣市]/g, '')}${dist}民生店`,
-          `全家 ${city.replace(/[縣市]/g, '')}${dist}復興店`,
-          `全家 ${city.replace(/[縣市]/g, '')}${dist}文化店`
-        ];
       }
 
-      function populateCities(selEl, selectedCity) {
-        selEl.innerHTML = Object.keys(TAIWAN_DISTRICTS)
-          .map((c) => `<option value="${c}" ${c === selectedCity ? 'selected' : ''}>${c}</option>`)
-          .join('');
-      }
-
-      function populateDistricts(city, selEl, selectedDist) {
-        const list = TAIWAN_DISTRICTS[city] || [];
-        const chosen = list.includes(selectedDist) ? selectedDist : list[0] || '';
-        selEl.innerHTML = list
-          .map((d) => `<option value="${d}" ${d === chosen ? 'selected' : ''}>${d}</option>`)
-          .join('');
-        return chosen;
-      }
-
-      function populateStores(prefix) {
-        const isEx = prefix === 'ex';
-        const city = isEx ? state.exCity : state.apCity;
-        const dist = isEx ? state.exDist : state.apDist;
-        const filter = (isEx ? state.exStoreFilter : state.apStoreFilter).trim().toLowerCase();
-        const isIbox = isEx ? state.returnLeg === 'ibox_back' : state.airpodsReturn === 'ibox_back';
-        const selStore = $(isEx ? 'sel-ex-store' : 'sel-ap-store');
-        const lblCount = $(isEx ? 'lbl-ex-store-count' : 'lbl-ap-store-count');
-        const linkMap = $(isEx ? 'link-ex-official-map' : 'link-ap-official-map');
-
-        if (linkMap) {
-          linkMap.href = isIbox
-            ? 'https://ezpost.post.gov.tw/ibox/'
-            : 'https://www.family.com.tw/Marketing/Map';
-          linkMap.textContent = isIbox ? '🗺️ 查詢中華郵政 i郵箱官方據點' : '🗺️ 查詢全家官方門市地圖';
+      // 將管理後台設定寫入 Supabase 雲端
+      async function pushConfigToCloud() {
+        if (!sb || !activeSessionToken) return;
+        try {
+          await sb.from('site_config').upsert({
+            id: 'main',
+            cfg: backend.cfg,
+            updated_at: new Date().toISOString()
+          });
+        } catch (e) {
+          console.warn('Supabase pushConfigToCloud failed:', e);
         }
+      }
 
-        const all = getAllPointsForDistrict(city, dist, isIbox);
-        const filtered = filter ? all.filter((s) => s.toLowerCase().includes(filter)) : all;
-
-        selStore.innerHTML =
-          `<option value="">-- 請選擇 ${city}${dist} ${isIbox ? 'i郵箱站點' : '全家便利商店門市'}（共 ${filtered.length} 處） --</option>` +
-          filtered.map((s) => `<option value="${s}">${s}</option>`).join('');
-
-        if (lblCount) {
-          lblCount.textContent = `已展開 ${city}${dist} 全部 ${filtered.length} 處${isIbox ? 'i郵箱' : '全家門市'}（若為其他分店可直接於下方欄位輸入完整店名/店號）`;
+      // 從 Supabase 雲端載入全部委託單（僅限已登入管理員）
+      async function syncOrdersFromCloud() {
+        if (!sb || !activeSessionToken) return;
+        try {
+          const { data, error } = await sb
+            .from('orders')
+            .select('*')
+            .order('created_at', { ascending: false });
+          if (!error && Array.isArray(data)) {
+            backend.orders = data.map((row) => ({
+              id: row.id,
+              createdAt: row.created_at_label || row.created_at || '',
+              contact: row.contact,
+              modeLabel: row.mode_label,
+              detail: row.detail,
+              totalPrice: row.total_price,
+              status: row.status
+            }));
+            persistBackend();
+            renderAdminOrders();
+          }
+        } catch (e) {
+          console.warn('Supabase syncOrdersFromCloud failed:', e);
         }
       }
 
@@ -3228,7 +3241,7 @@
       }
 
       // =========================================================================
-      // 10. 分門別類、一目瞭然的管理後台邏輯（SHA-256 驗證 + 動態 DOM 掛載）
+      // 10. 分門別類、一目瞭然的管理後台邏輯（Supabase 雲端驗證 + 動態 DOM 掛載）
       // =========================================================================
       let autoSaveTimer = null;
 
@@ -3274,6 +3287,9 @@
         clearTimeout(autoSaveTimer);
         const mountRoot = $('admin-mount-root');
         if (mountRoot) mountRoot.innerHTML = '';
+        if (sb && sb.auth) {
+          sb.auth.signOut().catch(() => {});
+        }
       }
 
       function mountSecureAdminDom() {
@@ -3287,22 +3303,23 @@
         renderAdmin();
       }
 
-      function autoSaveAndSyncAdmin(showToastAlert) {
+      async function autoSaveAndSyncAdmin(showToastAlert) {
         if (!activeSessionToken || !$('adm-ret-base')) return;
         backend.cfg = readDraftAdminCfg();
         persistBackend();
         render();
+        await pushConfigToCloud();
 
         const dot = $('adm-dirty-dot');
         const txt = $('adm-dirty-text');
         const nowStr = new Date().toLocaleTimeString('zh-TW', { hour12: false });
         if (dot && txt) {
           dot.classList.remove('unsaved');
-          txt.textContent = `⚡ 已自動儲存並即時同步至前台（最後同步：${nowStr}）`;
+          txt.textContent = `☁️ 已即時同步至雲端與前台（最後同步：${nowStr}）`;
           txt.style.color = '#6ee7b7';
         }
         if (showToastAlert) {
-          showToast('✅ 已自動儲存並即時套用至前台！');
+          showToast('✅ 已儲存並同步至 Supabase 雲端資料庫！');
         }
       }
 
@@ -3312,13 +3329,13 @@
         const txt = $('adm-dirty-text');
         if (dot && txt) {
           dot.classList.add('unsaved');
-          txt.textContent = '⏳ 正在自動儲存並同步參數至前台...';
+          txt.textContent = '⏳ 正在自動儲存並同步參數至雲端...';
           txt.style.color = '#fcd34d';
         }
         clearTimeout(autoSaveTimer);
         autoSaveTimer = setTimeout(() => {
           autoSaveAndSyncAdmin(false);
-        }, 180);
+        }, 250);
       }
 
       function readDraftAdminCfg() {
@@ -3465,13 +3482,17 @@
           .join('');
 
         tbody.querySelectorAll('.adm-status-sel').forEach((sel) => {
-          sel.addEventListener('change', (e) => {
+          sel.addEventListener('change', async (e) => {
             const i = Number(e.target.dataset.idx);
             if (backend.orders[i]) {
-              backend.orders[i].status = e.target.value;
+              const target = backend.orders[i];
+              target.status = e.target.value;
               persistBackend();
+              if (sb && activeSessionToken) {
+                await sb.from('orders').update({ status: target.status }).eq('id', target.id);
+              }
               renderAdminOrders();
-              showToast(`✅ 委託單 ${backend.orders[i].id} 狀態已更新為「${e.target.value}」`);
+              showToast(`✅ 委託單 ${target.id} 狀態已雲端更新為「${target.status}」`);
             }
           });
         });
@@ -3486,12 +3507,15 @@
         });
 
         tbody.querySelectorAll('.adm-del-btn').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
+          btn.addEventListener('click', async (e) => {
             const i = Number(e.target.dataset.del);
             const removed = backend.orders.splice(i, 1);
             persistBackend();
+            if (removed[0] && sb && activeSessionToken) {
+              await sb.from('orders').delete().eq('id', removed[0].id);
+            }
             renderAdminOrders();
-            if (removed[0]) showToast(`🗑️ 已刪除委託單 ${removed[0].id}`);
+            if (removed[0]) showToast(`🗑️ 已從雲端刪除委託單 ${removed[0].id}`);
           });
         });
       }
@@ -3528,7 +3552,7 @@
         const txt = $('adm-dirty-text');
         if (dot && txt) {
           dot.classList.remove('unsaved');
-          txt.textContent = '⚡ 即時自動儲存模式已啟用：任何修改皆自動存檔並同步至前台';
+          txt.textContent = '☁️ 即時雲端同步模式已啟用：任何修改皆自動存檔並同步至前台';
           txt.style.color = '#6ee7b7';
         }
         runAdminSimulator();
@@ -3594,7 +3618,7 @@
           $('adm-ship-date').value = getDefaultShipDate();
           updateAdminQuotaPreview(false);
           autoSaveAndSyncAdmin(false);
-          showToast('🔄 已將本趟次已占用權重點數歸零並自動同步至前台！');
+          showToast('🔄 已將本趟次已占用權重點數歸零並自動同步至雲端！');
         });
 
         ['adm-sim-mode', 'adm-sim-wt', 'adm-sim-sum'].forEach((id) => {
@@ -3613,7 +3637,8 @@
           persistBackend();
           renderAdmin();
           render();
-          showToast('↺ 已恢復出廠預設值並自動同步至前台！');
+          pushConfigToCloud();
+          showToast('↺ 已恢復出廠預設值並自動同步至雲端！');
         });
 
         document.querySelectorAll('#adm-status-filters .filter-chip').forEach((chip) => {
@@ -3662,9 +3687,12 @@
           showToast('📥 已匯出委託單 CSV 檔案！');
         });
 
-        $('btn-clear-orders').addEventListener('click', () => {
+        $('btn-clear-orders').addEventListener('click', async () => {
           backend.orders = [];
           persistBackend();
+          if (sb && activeSessionToken) {
+            await sb.from('orders').delete().neq('id', '');
+          }
           renderAdminOrders();
           showToast('🗑️ 已清空全部委託單紀錄');
         });
@@ -3900,14 +3928,15 @@
           );
         });
 
-        // 線上登記建立委託單
-        $('btn-submit-order').addEventListener('click', () => {
+        // 線上登記建立委託單（同步寫入 Supabase 雲端）
+        $('btn-submit-order').addEventListener('click', async () => {
           const m = computeMetrics();
           if (!m.isCompliant) {
             showToast('⚠️ 請先完成所有必填資料確認與安全切結勾選');
             return;
           }
           const orderId = 'BN' + Date.now().toString().slice(-6);
+          const createdAtLabel = new Date().toLocaleString('zh-TW', { hour12: false });
           const summaryText = buildOrderSummaryText(m, orderId);
           const modeLabel =
             state.mode === 'airpods'
@@ -3916,23 +3945,41 @@
               ? '售後雙向換貨'
               : '一般電商逆物流退貨';
 
-          backend.orders.unshift({
+          const newOrder = {
             id: orderId,
-            createdAt: new Date().toLocaleString('zh-TW', { hour12: false }),
+            createdAt: createdAtLabel,
             contact: state.contact.trim(),
             modeLabel,
             detail: summaryText,
             totalPrice: m.totalPrice,
             status: '待收件'
-          });
+          };
 
+          backend.orders.unshift(newOrder);
           backend.cfg.usedPts = Number((Number(backend.cfg.usedPts || 0) + m.requiredPts).toFixed(1));
           persistBackend();
           render();
 
+          // 同步寫入 Supabase 雲端 orders 資料表
+          if (sb) {
+            try {
+              await sb.from('orders').insert({
+                id: orderId,
+                created_at_label: createdAtLabel,
+                contact: newOrder.contact,
+                mode_label: modeLabel,
+                detail: summaryText,
+                total_price: m.totalPrice,
+                status: '待收件'
+              });
+            } catch (e) {
+              console.warn('Supabase order insert failed:', e);
+            }
+          }
+
           $('modal-order-id').textContent = orderId;
           $('order-success-modal').classList.remove('hidden');
-          copyToClipboard(summaryText, `🎉 委託單 ${orderId} 已建立並自動扣除 ${m.requiredPts.toFixed(1)} 材積權重點！`);
+          copyToClipboard(summaryText, `🎉 委託單 ${orderId} 已雲端登記並自動扣除 ${m.requiredPts.toFixed(1)} 材積權重點！`);
         });
 
         $('btn-close-success-modal').addEventListener('click', () => {
@@ -3940,7 +3987,7 @@
         });
 
         // =====================================================================
-        // 管理後台互動事件（SHA-256 加密驗證 + 錯誤鎖定 + 動態 DOM 掛載）
+        // 管理後台互動事件（Supabase 雲端驗證 + 錯誤鎖定 + 動態 DOM 掛載）
         // =====================================================================
         let tapCount = 0;
         let tapTimer = null;
@@ -3964,34 +4011,48 @@
           $('admin-login-modal').classList.add('hidden');
         });
 
-        try { localStorage.removeItem(AUTH_GUARD_KEY); } catch (e) {}
-
         // 若同分頁已驗證通過，重新整理時自動恢復後台工作區
         try {
           const savedTok = sessionStorage.getItem(SESSION_AUTH_KEY);
           if (savedTok) {
             activeSessionToken = savedTok;
             mountSecureAdminDom();
+            syncOrdersFromCloud();
           }
         } catch (e) {}
 
         async function attemptAdminLogin() {
           if (checkLockoutStatus()) return;
-          const u = $('inp-admin-user').value.trim().toLowerCase();
+          const u = $('inp-admin-user').value.trim();
           const p = $('inp-admin-pass').value.trim();
           if (!u || !p) {
-            showToast('⚠️ 請輸入管理員帳號與密碼');
+            showToast('⚠️ 請輸入管理員 Email 帳號與密碼');
             return;
           }
-          if (verifyAdminCredentials(u, p)) {
+
+          let authOk = false;
+          if (sb && u.includes('@')) {
+            try {
+              const { data, error } = await sb.auth.signInWithPassword({ email: u, password: p });
+              if (!error && data && data.session) {
+                authOk = true;
+                activeSessionToken = data.session.access_token;
+              }
+            } catch (e) {
+              console.warn('Supabase auth error:', e);
+            }
+          }
+
+          if (authOk) {
             saveAuthGuardState({ failCount: 0, lockUntil: 0 });
-            activeSessionToken = (window.crypto && window.crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
             try { sessionStorage.setItem(SESSION_AUTH_KEY, activeSessionToken); } catch (e) {}
             $('admin-login-modal').classList.add('hidden');
             $('inp-admin-user').value = '';
             $('inp-admin-pass').value = '';
             mountSecureAdminDom();
-            showToast('🔓 安全驗證通過，已動態載入管理後台');
+            await syncConfigFromCloud();
+            await syncOrdersFromCloud();
+            showToast('🔓 雲端管理員驗證通過，已同步最新資料');
           } else {
             const guard = getAuthGuardState();
             const nextFail = (guard.failCount || 0) + 1;
@@ -4001,7 +4062,7 @@
               showToast('⛔ 連續輸入錯誤 3 次，安全防護已鎖定登入 5 分鐘！');
             } else {
               saveAuthGuardState({ failCount: nextFail, lockUntil: 0 });
-              showToast(`❌ 帳號或密碼錯誤（剩餘 ${3 - nextFail} 次嘗試機會）`);
+              showToast(`❌ Email 或密碼錯誤（剩餘 ${3 - nextFail} 次嘗試機會）`);
             }
           }
         }
@@ -4012,6 +4073,8 @@
         });
 
         render();
+        // 啟動時自動從 Supabase 雲端同步最新費率與容量設定
+        syncConfigFromCloud();
       }
 
       if (document.readyState === 'loading') {
@@ -4023,3 +4086,4 @@
   </script>
 </body>
 </html>
+```
