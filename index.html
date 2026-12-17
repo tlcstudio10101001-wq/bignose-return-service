@@ -79,9 +79,6 @@
       --track-bg: #1e293b;
     }
 
-    /* ==========================================================================
-       2. 基礎重置與原生自包含響應式版面
-       ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -108,9 +105,6 @@
       padding: 0 16px;
     }
 
-    /* ==========================================================================
-       3. 頂部導覽列
-       ========================================================================== */
     .site-header {
       position: sticky;
       top: 0;
@@ -219,9 +213,6 @@
 
     .theme-btn:hover { background: #334155; }
 
-    /* ==========================================================================
-       4. 卡片與響應式網格系統
-       ========================================================================== */
     .main-wrap { padding-top: 22px; }
 
     .card {
@@ -267,7 +258,6 @@
       padding: 14px;
     }
 
-    /* 四大鐵則等高四欄網格 */
     .rules-header {
       display: flex;
       flex-wrap: wrap;
@@ -329,7 +319,6 @@
       line-height: 1.55;
     }
 
-    /* 雙欄主作業區 */
     .workspace-grid {
       display: grid;
       grid-template-columns: 7fr 5fr;
@@ -360,9 +349,6 @@
       .right-sticky { position: static; }
     }
 
-    /* ==========================================================================
-       5. 步驟標題與表單控制項
-       ========================================================================== */
     .step-head {
       display: flex;
       flex-wrap: wrap;
@@ -442,10 +428,7 @@
       gap: 6px;
     }
 
-    .mode-name {
-      font-size: 14px;
-      font-weight: 900;
-    }
+    .mode-name { font-size: 14px; font-weight: 900; }
 
     .mode-price-pill {
       padding: 3px 8px;
@@ -535,9 +518,6 @@
 
     .textarea-ctrl { resize: vertical; min-height: 66px; }
 
-    /* ==========================================================================
-       6. 跨境集貨標準箱型與材積負重上限進度條
-       ========================================================================== */
     .preset-row {
       display: flex;
       flex-wrap: wrap;
@@ -578,10 +558,7 @@
       cursor: pointer;
     }
 
-    .weight-num {
-      width: 96px;
-      text-align: right;
-    }
+    .weight-num { width: 96px; text-align: right; }
 
     .meter-box {
       background: var(--bg-card);
@@ -620,7 +597,6 @@
     .fill-warn { background: #f59e0b; }
     .fill-over { background: #e11d48; }
 
-    /* 當趟次剩餘額度高可視化雙軸進度條看板 */
     .quota-board {
       margin-top: 18px;
       border: 1.5px solid var(--border-card);
@@ -664,11 +640,7 @@
       gap: 8px;
     }
 
-    .quota-axis-title {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--text-main);
-    }
+    .quota-axis-title { font-size: 13px; font-weight: 900; color: var(--text-main); }
 
     .quota-pct-badge {
       padding: 3px 10px;
@@ -702,17 +674,8 @@
       gap: 8px;
     }
 
-    .quota-remain-val {
-      font-size: 24px;
-      font-weight: 900;
-      line-height: 1.1;
-    }
-
-    .quota-max-sub {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
+    .quota-remain-val { font-size: 24px; font-weight: 900; line-height: 1.1; }
+    .quota-max-sub { font-size: 12px; font-weight: 700; color: var(--text-muted); }
 
     .quota-track-lg {
       width: 100%;
@@ -759,9 +722,6 @@
     .text-over { color: #e11d48; font-weight: 900; }
     html[data-theme="dark"] .text-over { color: #fb7185; }
 
-    /* ==========================================================================
-       7. 勾選列、保固折疊與標籤
-       ========================================================================== */
     .check-card {
       display: flex;
       align-items: flex-start;
@@ -789,11 +749,7 @@
       cursor: pointer;
     }
 
-    .check-text {
-      font-size: 12.5px;
-      color: var(--text-sub);
-      line-height: 1.55;
-    }
+    .check-text { font-size: 12.5px; color: var(--text-sub); line-height: 1.55; }
 
     .tag-btn {
       padding: 5px 10px;
@@ -841,9 +797,6 @@
       gap: 6px;
     }
 
-    /* ==========================================================================
-       8. 右側高對比金邊漸層價格試算焦點視窗與操作卡
-       ========================================================================== */
     .price-spotlight {
       background: var(--price-card-bg);
       border: 2px solid var(--price-card-border);
@@ -916,22 +869,9 @@
       margin-bottom: 6px;
     }
 
-    .price-subnote {
-      font-size: 12px;
-      color: #cbd5e1;
-      max-width: 240px;
-    }
-
-    .price-amount-wrap {
-      text-align: right;
-      margin-left: auto;
-    }
-
-    .price-caption {
-      font-size: 11px;
-      font-weight: 800;
-      color: #fcd34d;
-    }
+    .price-subnote { font-size: 12px; color: #cbd5e1; max-width: 240px; }
+    .price-amount-wrap { text-align: right; margin-left: auto; }
+    .price-caption { font-size: 11px; font-weight: 800; color: #fcd34d; }
 
     .price-big {
       font-size: 40px;
@@ -942,11 +882,7 @@
       text-shadow: 0 2px 18px rgba(251, 191, 36, 0.45);
     }
 
-    .price-big.blocked {
-      font-size: 24px;
-      color: #fb7185;
-      text-shadow: none;
-    }
+    .price-big.blocked { font-size: 24px; color: #fb7185; text-shadow: none; }
 
     .price-divider {
       margin-top: 14px;
@@ -954,12 +890,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    .fee-pills-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .fee-pills-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 
     .fee-pill {
       padding: 3px 9px;
@@ -971,20 +902,9 @@
       font-weight: 700;
     }
 
-    .breakdown-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12px;
-      color: #e2e8f0;
-    }
+    .breakdown-list { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #e2e8f0; }
 
-    .breakdown-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .breakdown-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .summary-preview-box {
       background: var(--bg-subcard);
@@ -1012,6 +932,7 @@
       border: none;
       cursor: pointer;
       font-family: inherit;
+      text-decoration: none;
     }
 
     .btn-full { width: 100%; }
@@ -1023,11 +944,7 @@
     }
 
     .btn-primary:hover:not(:disabled) { background: #10b981; }
-    .btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
     .btn-gold-outline {
       background: var(--accent-gold-bg);
@@ -1037,30 +954,14 @@
 
     .btn-gold-outline:hover { background: rgba(245, 158, 11, 0.22); }
 
-    .btn-gold-solid {
-      background: #fbbf24;
-      color: #0f172a;
-    }
-
+    .btn-gold-solid { background: #fbbf24; color: #0f172a; }
     .btn-gold-solid:hover { background: #fcd34d; }
 
-    .btn-mini {
-      padding: 6px 12px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
+    .btn-mini { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
 
-    .btn-dark {
-      background: #0f172a;
-      color: #fbbf24;
-      border: 1px solid #334155;
-    }
-
+    .btn-dark { background: #0f172a; color: #fbbf24; border: 1px solid #334155; }
     .btn-dark:hover { background: #1e293b; }
 
-    /* ==========================================================================
-       9. 彈窗、Toast 與分門別類管理後台（四大模組分頁籤設計）
-       ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1109,7 +1010,6 @@
       padding: 20px 16px 88px;
     }
 
-    /* 四大模組化分頁籤導覽列 */
     .admin-tabs-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1140,10 +1040,7 @@
       transition: all 0.15s ease;
     }
 
-    .admin-tab-btn:hover {
-      border-color: #f59e0b;
-      color: var(--text-main);
-    }
+    .admin-tab-btn:hover { border-color: #f59e0b; color: var(--text-main); }
 
     .admin-tab-btn.active {
       background: #0f172a;
@@ -1158,7 +1055,6 @@
       color: #090e1a;
     }
 
-    /* 後台結構化參數欄位卡片 */
     .adm-panel-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1180,11 +1076,7 @@
       border-bottom: 1px solid var(--border-card);
     }
 
-    .adm-section-title {
-      font-size: 14.5px;
-      font-weight: 900;
-      color: var(--text-main);
-    }
+    .adm-section-title { font-size: 14.5px; font-weight: 900; color: var(--text-main); }
 
     .adm-field-group {
       background: var(--bg-subcard);
@@ -1201,11 +1093,7 @@
       margin-bottom: 6px;
     }
 
-    .adm-field-name {
-      font-size: 12.5px;
-      font-weight: 900;
-      color: var(--text-main);
-    }
+    .adm-field-name { font-size: 12.5px; font-weight: 900; color: var(--text-main); }
 
     .adm-unit-badge {
       padding: 2px 8px;
@@ -1216,14 +1104,8 @@
       font-weight: 800;
     }
 
-    .adm-field-hint {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 5px;
-      line-height: 1.45;
-    }
+    .adm-field-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 5px; line-height: 1.45; }
 
-    /* 底部固定儲存狀態列 */
     .admin-sticky-bar {
       position: fixed;
       bottom: 0;
@@ -1256,23 +1138,10 @@
       color: #cbd5e1;
     }
 
-    .dirty-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #10b981;
-    }
+    .dirty-dot { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+    .dirty-dot.unsaved { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
 
-    .dirty-dot.unsaved {
-      background: #fbbf24;
-      box-shadow: 0 0 10px #fbbf24;
-    }
-
-    .filter-pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .filter-pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .filter-chip {
       padding: 5px 11px;
@@ -1285,22 +1154,11 @@
       cursor: pointer;
     }
 
-    .filter-chip.active {
-      background: #0f172a;
-      border-color: #fbbf24;
-      color: #fbbf24;
-    }
+    .filter-chip.active { background: #0f172a; border-color: #fbbf24; color: #fbbf24; }
 
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
+    .table-wrap { width: 100%; overflow-x: auto; }
 
-    table.order-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
+    table.order-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 
     table.order-table th,
     table.order-table td {
@@ -1358,7 +1216,7 @@
   <!-- 主內容區 -->
   <main class="container main-wrap">
 
-    <!-- 頂部：寄件前必讀四大鐵則（等高四欄卡片） -->
+    <!-- 頂部：寄件前必讀四大鐵則 -->
     <section class="card">
       <div class="rules-header">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1420,7 +1278,6 @@
       </div>
 
       <div class="quota-dual-grid">
-        <!-- 左軸：當趟次剩餘可用空間百分比（淺顯易懂呈現） -->
         <div class="quota-axis-card">
           <div class="quota-axis-top">
             <span class="quota-axis-title">🚀 本趟次剩餘可收件空間比例</span>
@@ -1440,7 +1297,6 @@
           </div>
         </div>
 
-        <!-- 右軸：本筆包裹空間佔比與主導類型 -->
         <div class="quota-axis-card">
           <div class="quota-axis-top">
             <span class="quota-axis-title">📦 本筆委託預計佔用空間比例</span>
@@ -1452,12 +1308,11 @@
           </div>
           <div style="font-size:12px;color:var(--text-sub);line-height:1.5;background:var(--bg-card);padding:8px 10px;border-radius:10px;border:1px solid var(--border-card);">
             <div id="qb-vol-compare-line">體積換算重 = <strong>1.00 kg</strong> ｜ 實際重量 = <strong>0.80 kg</strong></div>
-            <div id="qb-charge-wt-line" style="margin-top:2px;color:var(--text-muted);font-size:11px;">系統自動取尺寸體積與實際重量較大者計算本趟裝載空間佔比。</div>
+            <div id="qb-charge-wt-line" style="margin-top:2px;color:var(--text-muted);font-size:11px;">系統自動取尺寸體積與實際重量較大者計算本趟裝載空間佔比（AirPods 超輕量小件幾乎不占空間）。</div>
           </div>
         </div>
       </div>
 
-      <!-- 當趟次容量不足或已額滿攔截警示橫幅 -->
       <div id="qb-full-alert" class="box-rose hidden" style="margin-top:12px;">
         <div style="font-size:13px;font-weight:900;color:var(--rose-title);">
           ⛔ 本趟次剩餘空間不足或已額滿（目前無法送出本筆委託）
@@ -1503,7 +1358,7 @@
                 <span class="mode-name">🎧 AirPods 專業代送修</span>
                 <span id="pill-mode-airpods" class="mode-price-pill">1,499 / 1,999</span>
               </div>
-              <p class="mode-desc">雙耳＋充電倉全套一口價修到好・<strong>單耳故障另一耳免費整新電池與清潔</strong>（含往返物流與 90 天保固）。</p>
+              <p class="mode-desc">雙耳＋充電倉全套一口價修到好・<strong>單耳故障另一耳免費整新電池與清潔</strong>（超輕量小件，幾乎不占空間）。</p>
             </button>
           </div>
         </section>
@@ -1520,7 +1375,6 @@
           <!-- 2A：一般電商逆物流退貨 & 售後雙向換貨 -->
           <div id="sec-ecommerce" class="form-stack">
 
-            <!-- 大陸電商訂單溯源 -->
             <div class="box-sky form-stack">
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
                 <span style="font-size:12.5px;font-weight:900;color:var(--sky-title);">🧾 大陸電商交易溯源憑證（全面拒收無平台交易紀錄之私人包裹）</span>
@@ -1549,7 +1403,6 @@
                 </div>
               </div>
 
-              <!-- 100% 強制拆檢錄影與原包裝箱完整背書宣告 -->
               <div class="box-emerald" style="display:flex;align-items:flex-start;gap:10px;">
                 <span style="font-size:18px;line-height:1;">🛡️</span>
                 <div style="font-size:12px;color:var(--text-sub);">
@@ -1559,7 +1412,6 @@
               </div>
             </div>
 
-            <!-- 台灣寄金門通道與品名 -->
             <div class="grid-2">
               <div>
                 <label for="sel-channel" class="field-label">台灣端寄至金門代收發據點通道（運費自付）</label>
@@ -1575,7 +1427,6 @@
               </div>
             </div>
 
-            <!-- 跨境集貨標準箱型與材積負重規範 -->
             <div class="subcard form-stack">
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
                 <span style="font-size:12.5px;font-weight:900;color:var(--text-main);">
@@ -1586,7 +1437,6 @@
                 </span>
               </div>
 
-              <!-- 常見規格快速預設按鈕 -->
               <div class="preset-row">
                 <span style="font-size:11px;font-weight:800;color:var(--text-muted);">快速測試規格：</span>
                 <button type="button" class="preset-btn" data-l="25" data-w="18" data-h="12" data-wt="0.8">小型 3C 配件 (25×18×12cm / 0.8kg)</button>
@@ -1596,7 +1446,6 @@
                 <button type="button" class="preset-btn danger-preset" data-l="50" data-w="35" data-h="25" data-wt="9.2">超規超重測試 (50×35×25cm / 9.2kg)</button>
               </div>
 
-              <!-- 長寬高獨立輸入框 -->
               <div class="grid-dims">
                 <div>
                   <label for="inp-len" class="field-label">長 (cm)</label>
@@ -1612,7 +1461,6 @@
                 </div>
               </div>
 
-              <!-- 實際重量滑桿與數字同步 -->
               <div>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;gap:8px;flex-wrap:wrap;">
                   <label for="inp-weight" class="field-label" style="margin-bottom:0;">
@@ -1629,7 +1477,6 @@
                 </div>
               </div>
 
-              <!-- 三條即時標準箱型材積與負重上限進度條 -->
               <div class="meter-box">
                 <div>
                   <div class="meter-head">
@@ -1662,7 +1509,6 @@
                 </div>
               </div>
 
-              <!-- 超出跨境集貨標準箱型／負重上限紅色攔截警示卡 -->
               <div id="box-oversize-reject" class="box-rose hidden">
                 <div style="font-size:13px;font-weight:900;color:var(--rose-title);margin-bottom:6px;">
                   ⛔ 超出跨境集貨標準箱型／負重上限（恕不受理）
@@ -1673,7 +1519,6 @@
                 </p>
               </div>
 
-              <!-- 100% 強制拆檢錄影宣告 -->
               <div class="box-emerald" style="display:flex;align-items:flex-start;gap:10px;">
                 <span style="font-size:18px;line-height:1;">📹</span>
                 <div style="font-size:12px;color:var(--text-sub);">
@@ -1683,7 +1528,6 @@
               </div>
             </div>
 
-            <!-- 大陸賣家退貨收件資訊 -->
             <div>
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
                 <label for="inp-cn-address" class="field-label" style="margin-bottom:0;">
@@ -1694,7 +1538,6 @@
               <textarea id="inp-cn-address" class="textarea-ctrl" placeholder="請貼上大陸賣家退貨收件人姓名、大陸11碼手機號與詳細省市區地址"></textarea>
             </div>
 
-            <!-- 售後雙向換貨專屬：返台取件站點與本名 -->
             <div id="box-return-leg" class="box-amber form-stack hidden">
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
                 <span style="font-size:12.5px;font-weight:900;color:var(--amber-title);">🇹🇼 換新返台寄回站點與取件人（超商僅收全家・零元純取貨填身分證本名）</span>
@@ -1740,13 +1583,13 @@
             </div>
           </div>
 
-          <!-- 2B：AirPods 專業代送修（標準版 1,499 / Pro 版 1,999） -->
+          <!-- 2B：AirPods 專業代送修 -->
           <div id="sec-airpods" class="form-stack hidden">
 
             <div class="box-sky form-stack">
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
                 <span style="font-size:13px;font-weight:900;color:var(--sky-title);">🎧 雙耳＋充電倉全套送修・一口價修到好（單耳故障另一耳免費整新電池＋清潔）</span>
-                <span class="rules-tag">一口價修到好・雙耳同步整新</span>
+                <span class="rules-tag">一口價修到好・超輕量小件</span>
               </div>
 
               <div class="grid-2">
@@ -1761,7 +1604,7 @@
               </div>
 
               <p style="font-size:12px;color:var(--text-sub);">
-                <strong>信譽承諾「一口價修到好＋雙耳平衡保養」：</strong>若只有單耳故障（如單耳電池老化、蓄電異常或無聲），<strong>另一耳免費包含全新電池整新與全機深度清潔服務</strong>，確保雙耳續航一致！不依故障項目分別加價，全機種統一採<strong>雙耳＋充電倉全套一口價修到好</strong>（已內含往返跨境與返台運費，免續重費；<strong>明示不受理 AirPods Max</strong>）。
+                <strong>信譽承諾「一口價修到好＋雙耳平衡保養」：</strong>若只有單耳故障（如單耳電池老化、蓄電異常或無聲），<strong>另一耳免費包含全新電池整新與全機深度清潔服務</strong>，確保雙耳續航一致！不依故障項目分別加價，全機種統一採<strong>雙耳＋充電倉全套一口價修到好</strong>（已內含往返跨境與返台運費，且為超輕量小件幾乎不占本趟容量；<strong>明示不受理 AirPods Max</strong>）。
               </p>
             </div>
 
@@ -1807,7 +1650,6 @@
               </div>
             </div>
 
-            <!-- 必填確認：雙耳＋充電倉完整一組 -->
             <label class="check-card" style="background:var(--amber-bg);border-color:var(--amber-border);">
               <input type="checkbox" id="chk-airpods-pair" />
               <span class="check-text" style="font-weight:800;color:var(--amber-title);">
@@ -1815,7 +1657,6 @@
               </span>
             </label>
 
-            <!-- 完修返台取件站點與本名 -->
             <div class="box-amber form-stack">
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
                 <span style="font-size:12.5px;font-weight:900;color:var(--amber-title);">🇹🇼 完修返台取件站點（一口價已內含返台運費・零元純取貨填身分證本名）</span>
@@ -1865,7 +1706,6 @@
               </div>
             </div>
 
-            <!-- 折疊式 90 天保固與無法修復條款 -->
             <details class="warranty-box">
               <summary>
                 <span>🛡️ 享 90 天非人為保固・無法修復免檢測費（原件完整寄回僅收基本物流工本費 NT$ <span id="lbl-ap-unrepair-inline">180</span>）</span>
@@ -1880,7 +1720,7 @@
           </div>
         </section>
 
-        <!-- STEP 3：通關與反違禁品安全切結（四項必勾選） -->
+        <!-- STEP 3：通關與反違禁品安全切結 -->
         <section class="card">
           <div class="step-head">
             <div class="step-head-left">
@@ -1928,7 +1768,6 @@
       <!-- 右側 5 欄：高對比價格試算焦點視窗與下單行動中心 -->
       <aside class="right-sticky">
 
-        <!-- 高對比金邊漸層價格試算焦點視窗 -->
         <div class="price-spotlight">
           <div class="price-top-row">
             <span class="price-label-gold">⚡ 即時費用試算焦點視窗</span>
@@ -1952,10 +1791,8 @@
           </div>
         </div>
 
-        <!-- 金門代收發據點收件名片與送出操作卡 -->
         <div class="card form-stack">
 
-          <!-- 尚缺項目提醒 -->
           <div id="box-warnings" class="box-rose">
             <div style="font-size:12.5px;font-weight:900;color:var(--rose-title);margin-bottom:6px;">
               ⚠️ 送出委託單前尚須完成以下資料確認：
@@ -1963,7 +1800,6 @@
             <ul id="list-warnings" style="padding-left:18px;font-size:12px;color:var(--text-sub);display:flex;flex-direction:column;gap:4px;"></ul>
           </div>
 
-          <!-- 金門代收發據點收件資訊名片 -->
           <div class="box-amber">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
               <span style="font-size:12.5px;font-weight:900;color:var(--amber-title);">📮 金門代收發據點收件資訊名片</span>
@@ -1977,21 +1813,28 @@
             </div>
           </div>
 
-          <!-- 顧客聯絡手機號碼 -->
-          <div>
-            <label for="inp-contact" class="field-label" style="color:var(--text-main);">
-              📱 顧客聯絡手機號碼（09 開頭 10 碼） <span class="req">*</span>
-            </label>
-            <input type="tel" id="inp-contact" placeholder="請輸入您的手機號碼（例：0912345678）" class="input-ctrl" />
+          <!-- 顧客聯絡手機號碼 & 電子郵件 Email -->
+          <div class="form-stack" style="gap:10px;">
+            <div>
+              <label for="inp-contact" class="field-label" style="color:var(--text-main);">
+                📱 顧客聯絡手機號碼（09 開頭 10 碼） <span class="req">*</span>
+              </label>
+              <input type="tel" id="inp-contact" placeholder="請輸入您的手機號碼（例：0912345678）" class="input-ctrl" />
+            </div>
+
+            <div>
+              <label for="inp-email" class="field-label" style="color:var(--text-main);">
+                📧 顧客電子郵件 Email（接收委託單存檔備案） <span class="req">*</span>
+              </label>
+              <input type="email" id="inp-email" placeholder="例：you@example.com" class="input-ctrl" />
+            </div>
           </div>
 
-          <!-- 即時委託單明細預覽 -->
           <div>
             <div style="font-size:11.5px;font-weight:800;color:var(--text-muted);margin-bottom:4px;">📄 即時生成委託明細預覽：</div>
             <div id="lbl-live-summary" class="summary-preview-box"></div>
           </div>
 
-          <!-- 雙路徑下單按鈕 -->
           <div class="box-sky" style="padding:10px 12px;font-size:12px;color:var(--text-sub);line-height:1.55;">
             <strong style="color:var(--sky-title);">🧭 自主檢核與下單指引：</strong><br>
             ✅ <strong>無疑慮・符合規範</strong>：完成上方自檢與 4 項安全切結後，請直接點擊下方綠色按鈕線上建立委託單。<br>
@@ -2014,7 +1857,7 @@
     </div>
   </main>
 
-  <!-- 委託單建立成功確認彈窗 -->
+  <!-- 委託單建立成功確認彈窗（含一鍵寄出雙向存檔備案 Email） -->
   <div id="order-success-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div style="font-size:32px;margin-bottom:8px;">🎉</div>
@@ -2023,12 +1866,17 @@
         委託單號：<strong id="modal-order-id" style="color:var(--accent-gold);"></strong>（完整明細已自動複製到剪貼簿）
       </p>
       <div class="subcard" style="margin:14px 0;font-size:12px;color:var(--text-sub);display:flex;flex-direction:column;gap:6px;">
-        <div>1. 請依金門代收發據點收件名片寄出包裹（<strong>運費自付，拒收到付件</strong>）。</div>
-        <div>2. 寄出後請將<strong>寄件單號</strong>（電商逆物流退換貨請附平台訂單截圖）私訊傳送給大鼻子建檔。</div>
+        <div>1. 請點擊下方按鈕<strong>寄出存檔備案 Email</strong>（同時寄給您自己與大鼻子管理員備查）。</div>
+        <div>2. 請依金門代收發據點收件名片寄出包裹（<strong>運費自付，拒收到付件</strong>），寄出後私訊提供單號。</div>
       </div>
-      <button type="button" id="btn-close-success-modal" class="btn btn-gold-solid btn-full">
-        我了解了
-      </button>
+      <div class="form-stack" style="gap:8px;">
+        <a id="btn-send-archive-email" href="#" class="btn btn-primary btn-full">
+          📧 寄出存檔備案 Email（顧客＋大鼻子）
+        </a>
+        <button type="button" id="btn-close-success-modal" class="btn btn-gold-solid btn-full">
+          我了解了，關閉視窗
+        </button>
+      </div>
     </div>
   </div>
 
@@ -2057,29 +1905,27 @@
     </div>
   </div>
 
-  <!-- 管理後台掛載容器（未驗證前完全不渲染任何後台 DOM 節點，杜絕 F12 移除 hidden 偷窺） -->
+  <!-- 管理後台掛載容器 -->
   <div id="admin-mount-root"></div>
 
-  <!-- 管理後台安全模板（僅於雲端驗證通過且具備有效 Session Token 時動態實例化） -->
+  <!-- 管理後台安全模板 -->
   <template id="tpl-admin-secure">
     <div id="admin-drawer" class="admin-fullscreen">
       <div class="container form-stack">
 
-        <!-- 後台頂部標題列 -->
         <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
           <div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span class="rules-tag">☁️ 已通過 Supabase 雲端驗證</span>
               <h2 style="font-size:18px;font-weight:900;color:var(--text-main);">大鼻子之家｜金門個人服務站管理後台</h2>
             </div>
-            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">採用四大模組分頁籤設計，所有費率、箱型上限與據點資料皆即時同步至雲端與前台</p>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">刪除或清空委託單時，本趟剩餘可用容量將自動釋放並即時同步至雲端與前台</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" id="btn-admin-exit" class="btn btn-dark btn-mini">🔒 安全登出並銷毀後台視圖</button>
           </div>
         </div>
 
-        <!-- 四大模組化分頁籤（Tab） -->
         <div class="admin-tabs-bar" role="tablist">
           <button type="button" class="admin-tab-btn active" data-adm-tab="pricing">
             <span>💰 1. 基礎定價與 AirPods</span>
@@ -2098,7 +1944,6 @@
         <!-- 分頁 1：基礎定價與 AirPods -->
         <div id="adm-pane-pricing" class="adm-pane">
           <div class="adm-panel-grid">
-            <!-- 左卡：逆物流退換貨起跳價 -->
             <div class="card form-stack">
               <div class="adm-section-head">
                 <span class="adm-section-title">📦 跨境逆物流退換貨基礎起跳價</span>
@@ -2133,7 +1978,6 @@
               </div>
             </div>
 
-            <!-- 右卡：AirPods 雙耳全套一口價 -->
             <div class="card form-stack">
               <div class="adm-section-head">
                 <span class="adm-section-title">🎧 AirPods 專業代送修全套一口價</span>
@@ -2159,7 +2003,7 @@
               </div>
 
               <div class="box-sky" style="font-size:12px;color:var(--text-sub);">
-                <strong>💡 營運規則鎖定：</strong>全站僅受理「雙耳＋充電倉」完整一組送修，並明示不受理 AirPods Max。
+                <strong>💡 超輕量佔比：</strong>AirPods 每組僅計 <strong>0.3 pt</strong>（極小件幾乎不占用箱體空間）。
               </div>
             </div>
           </div>
@@ -2168,7 +2012,6 @@
         <!-- 分頁 2：階梯超重與超材費率 -->
         <div id="adm-pane-tiers" class="adm-pane hidden">
           <div class="adm-panel-grid">
-            <!-- 左卡：三段階梯超重與超材加價 -->
             <div class="card form-stack">
               <div class="adm-section-head">
                 <span class="adm-section-title">⚖️ 階梯超重與超材加價設定</span>
@@ -2212,7 +2055,6 @@
               </div>
             </div>
 
-            <!-- 右卡：後台即時試算驗證器 -->
             <div class="card form-stack">
               <div class="adm-section-head">
                 <span class="adm-section-title">🧮 後台即時試算驗證器</span>
@@ -2255,7 +2097,6 @@
         <!-- 分頁 3：箱型上限與據點聯絡 -->
         <div id="adm-pane-limits" class="adm-pane hidden">
           <div class="adm-panel-grid">
-            <!-- 左卡：裝載箱體尺寸與預期容許重量自動換算權重點數 -->
             <div class="card form-stack">
               <div class="adm-section-head">
                 <span class="adm-section-title">🧳 裝載箱體規格與容許重量 ➔ 權重點數轉換引擎</span>
@@ -2265,15 +2106,11 @@
               </div>
 
               <div class="box-amber form-stack" style="gap:10px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-                  <span style="font-size:12.5px;font-weight:900;color:var(--amber-title);">🔒 後台專用：裝載箱體內部可用尺寸與預期容許重量（前台僅呈現百分比）</span>
-                </div>
-
                 <div class="preset-row">
                   <span style="font-size:11px;font-weight:800;color:var(--text-muted);">箱體規格快填：</span>
-                  <button type="button" class="preset-btn adm-luggage-preset" data-l="50" data-w="34" data-h="22" data-wt="15">20吋登機箱參考 (50×34×22cm / 15kg)</button>
-                  <button type="button" class="preset-btn adm-luggage-preset" data-l="60" data-w="42" data-h="26" data-wt="23">24吋標準箱參考 (60×42×26cm / 23kg)</button>
-                  <button type="button" class="preset-btn adm-luggage-preset" data-l="70" data-w="48" data-h="30" data-wt="30">28吋大型箱參考 (70×48×30cm / 30kg)</button>
+                  <button type="button" class="preset-btn adm-luggage-preset" data-l="50" data-w="34" data-h="22" data-wt="15">20吋登機箱 (15kg)</button>
+                  <button type="button" class="preset-btn adm-luggage-preset" data-l="60" data-w="42" data-h="26" data-wt="23">24吋標準箱 (23kg)</button>
+                  <button type="button" class="preset-btn adm-luggage-preset" data-l="70" data-w="48" data-h="30" data-wt="30">28吋大型箱 (30kg)</button>
                 </div>
 
                 <div class="grid-3">
@@ -2284,7 +2121,6 @@
                     </div>
                     <input type="number" id="adm-luggage-l" step="1" min="20" class="input-ctrl" />
                   </div>
-
                   <div class="adm-field-group">
                     <div class="adm-field-top">
                       <label for="adm-luggage-w" class="adm-field-name">箱體可用寬</label>
@@ -2292,7 +2128,6 @@
                     </div>
                     <input type="number" id="adm-luggage-w" step="1" min="15" class="input-ctrl" />
                   </div>
-
                   <div class="adm-field-group">
                     <div class="adm-field-top">
                       <label for="adm-luggage-h" class="adm-field-name">箱體可用高</label>
@@ -2309,16 +2144,13 @@
                       <span class="adm-unit-badge">kg</span>
                     </div>
                     <input type="number" id="adm-luggage-wt" step="0.5" min="1" class="input-ctrl" />
-                    <div class="adm-field-hint">實際可攜帶總重量上限（預設 23 kg）。</div>
                   </div>
-
                   <div class="adm-field-group">
                     <div class="adm-field-top">
                       <label for="adm-vol-divisor" class="adm-field-name">體積重換算除數</label>
                       <span class="adm-unit-badge">長×寬×高 ÷ 除數</span>
                     </div>
                     <input type="number" id="adm-vol-divisor" step="500" min="1000" class="input-ctrl" />
-                    <div class="adm-field-hint">體積重換算係數（預設 6000）。</div>
                   </div>
                 </div>
 
@@ -2339,7 +2171,6 @@
                   </div>
                   <input type="number" id="adm-max-side" step="1" min="10" class="input-ctrl" />
                 </div>
-
                 <div class="adm-field-group">
                   <div class="adm-field-top">
                     <label for="adm-max-sum" class="adm-field-name">單件三邊總和上限</label>
@@ -2347,7 +2178,6 @@
                   </div>
                   <input type="number" id="adm-max-sum" step="1" min="20" class="input-ctrl" />
                 </div>
-
                 <div class="adm-field-group">
                   <div class="adm-field-top">
                     <label for="adm-max-single-wt" class="adm-field-name">單件負重上限</label>
@@ -2364,9 +2194,7 @@
                     <span class="adm-unit-badge">pt / 件</span>
                   </div>
                   <input type="number" id="adm-base-piece-pt" step="0.5" min="0" class="input-ctrl" />
-                  <div class="adm-field-hint">每件包裹基本理貨與箱格佔位（預設 1.0 pt）。</div>
                 </div>
-
                 <div class="adm-field-group">
                   <div class="adm-field-top">
                     <label for="adm-ship-date" class="adm-field-name">預定集貨發車日期</label>
@@ -2380,19 +2208,16 @@
                 <div class="adm-field-group">
                   <div class="adm-field-top">
                     <label for="adm-max-pts" class="adm-field-name">本趟次總權重點數上限</label>
-                    <span class="adm-unit-badge">pt（自動連動）</span>
+                    <span class="adm-unit-badge">pt</span>
                   </div>
                   <input type="number" id="adm-max-pts" step="0.5" min="1" class="input-ctrl" />
-                  <div class="adm-field-hint">由上方箱體尺寸與容許負重自動換算，亦可手動微調。</div>
                 </div>
-
                 <div class="adm-field-group">
                   <div class="adm-field-top">
                     <label for="adm-used-pts" class="adm-field-name">本趟次已占用權重點數</label>
                     <span class="adm-unit-badge">pt</span>
                   </div>
-                  <input type="number" id="adm-used-pts" step="0.5" min="0" class="input-ctrl" />
-                  <div class="adm-field-hint">顧客建立委託單時自動累加，亦可在此手動修正。</div>
+                  <input type="number" id="adm-used-pts" step="0.1" min="0" class="input-ctrl" />
                 </div>
               </div>
 
@@ -2410,11 +2235,10 @@
               </div>
             </div>
 
-            <!-- 右卡：金門代收發據點聯絡資訊 -->
             <div class="card form-stack">
               <div class="adm-section-head">
-                <span class="adm-section-title">📮 金門代收發據點收件聯絡資訊</span>
-                <span class="adm-unit-badge">同步前台名片與一鍵複製</span>
+                <span class="adm-section-title">📮 金門代收發據點與備案信箱聯絡資訊</span>
+                <span class="adm-unit-badge">同步前台名片與存檔寄信</span>
               </div>
 
               <div class="grid-2">
@@ -2431,6 +2255,15 @@
                   </div>
                   <input type="text" id="adm-recv-phone" class="input-ctrl" />
                 </div>
+              </div>
+
+              <div class="adm-field-group">
+                <div class="adm-field-top">
+                  <label for="adm-email" class="adm-field-name">管理員接收委託單存檔備案 Email</label>
+                  <span class="adm-unit-badge">下單寄信副本</span>
+                </div>
+                <input type="email" id="adm-email" placeholder="例：tlcstudio10101001@gmail.com" class="input-ctrl" />
+                <div class="adm-field-hint">顧客完成下單點擊「寄出存檔備案 Email」時，會同時帶入顧客信箱與您這組管理員信箱。</div>
               </div>
 
               <div class="adm-field-group">
@@ -2456,13 +2289,13 @@
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
               <div>
                 <h3 style="font-size:15.5px;font-weight:900;color:var(--text-main);">📋 顧客委託單管理清單（目前顯示 <span id="adm-order-count">0</span> 筆）</h3>
-                <p style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">支援依處理進度篩選、單筆狀態更新、複製明細或匯出 CSV 報表</p>
+                <p style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">刪除單筆或清空全部時，系統會自動釋放對應的裝載空間點數並同步至前台與雲端</p>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
                 <button type="button" id="btn-admin-csv" class="btn btn-gold-outline btn-mini">📥 匯出 CSV</button>
                 <button type="button" id="btn-admin-export" class="btn btn-gold-outline btn-mini">📋 複製篩選明細</button>
                 <button type="button" id="btn-clear-orders" class="btn btn-mini" style="background:var(--rose-bg);color:var(--rose-title);border:1px solid var(--rose-border);">
-                  🗑️ 清空全部
+                  🗑️ 清空全部並歸零容量
                 </button>
               </div>
             </div>
@@ -2480,8 +2313,8 @@
                 <thead>
                   <tr>
                     <th>單號 / 時間</th>
-                    <th>顧客手機</th>
-                    <th>服務模式</th>
+                    <th>顧客手機 / Email</th>
+                    <th>服務模式 / 佔用</th>
                     <th>明細與溯源內容</th>
                     <th>試算金額</th>
                     <th>狀態與操作</th>
@@ -2495,7 +2328,6 @@
 
       </div>
 
-      <!-- 後台底部固定操作狀態列 -->
       <div id="admin-sticky-bar" class="admin-sticky-bar">
         <div class="admin-sticky-inner">
           <div class="dirty-indicator">
@@ -2537,12 +2369,12 @@
         RETURN_TW_FEE: 60,
         VOL_DIVISOR_DEFAULT: 6000,
         BASE_PIECE_PT_DEFAULT: 1.0,
-        AIRPODS_SET_PT: 1.5
+        // AirPods 屬於極輕量小件，每組僅計 0.3 pt，幾乎不占本趟容量
+        AIRPODS_SET_PT: 0.3
       };
       const $ = (id) => document.getElementById(id);
       let activeSessionToken = null;
 
-      // 全站互動狀態物件
       const state = {
         mode: 'return',
         ecomPlatform: '',
@@ -2579,11 +2411,11 @@
         rule3: false,
         rule4: false,
         contact: '',
+        email: '',
         adminTab: 'pricing',
         adminOrderFilter: 'ALL'
       };
 
-      // 台灣常見全家門市與 i郵箱快速選擇資料（可直接篩選或手動補充）
       const STORE_DB = {
         '金門縣': {
           '金城鎮': {
@@ -2663,9 +2495,7 @@
       function applyTheme(mode) {
         const isDark = mode === 'dark';
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        try {
-          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-        } catch (e) {}
+        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
         const icon = $('icon-theme');
         const lbl = $('lbl-theme');
         if (icon) icon.textContent = isDark ? '☀️' : '🌙';
@@ -2678,9 +2508,7 @@
         box.textContent = msg;
         box.classList.remove('hidden');
         clearTimeout(box._timer);
-        box._timer = setTimeout(() => {
-          box.classList.add('hidden');
-        }, 3200);
+        box._timer = setTimeout(() => { box.classList.add('hidden'); }, 3200);
       }
 
       function copyToClipboard(text, okMsg) {
@@ -2732,6 +2560,7 @@
         maxSingleWt: 8,
         recvName: '陳柏豪',
         recvPhone: '0900-051-509',
+        adminEmail: '',
         recvCvs: '全家金門大學店（店號：017538）',
         recvIbox: '金城郵局 i郵箱（金門縣金城鎮民生路24號）'
       };
@@ -2757,7 +2586,12 @@
         } catch (e) {}
       }
 
-      // 從 Supabase 雲端載入最新全站費率與容量設定
+      function extractPtsFromDetail(detail) {
+        if (!detail) return 0;
+        const m = detail.match(/\[PTS:([\d.]+)\]/);
+        return m ? Number(m[1]) || 0 : 0;
+      }
+
       async function syncConfigFromCloud() {
         if (!sb) return;
         try {
@@ -2777,7 +2611,6 @@
         }
       }
 
-      // 將管理後台設定寫入 Supabase 雲端
       async function pushConfigToCloud() {
         if (!sb || !activeSessionToken) return;
         try {
@@ -2791,7 +2624,6 @@
         }
       }
 
-      // 從 Supabase 雲端載入全部委託單（僅限已登入管理員）
       async function syncOrdersFromCloud() {
         if (!sb || !activeSessionToken) return;
         try {
@@ -2807,7 +2639,8 @@
               modeLabel: row.mode_label,
               detail: row.detail,
               totalPrice: row.total_price,
-              status: row.status
+              status: row.status,
+              pts: extractPtsFromDetail(row.detail)
             }));
             persistBackend();
             renderAdminOrders();
@@ -2817,9 +2650,6 @@
         }
       }
 
-      // =========================================================================
-      // 3. 階梯超重、超材、體積權重點數與合規計算引擎
-      // =========================================================================
       function calculateTieredShipping(isExchange, weightKg, sumCm, cfg) {
         const baseFee = isExchange ? Number(cfg.exchangeBaseFee) : Number(cfg.returnBaseFee);
         let overweightFee = 0;
@@ -2860,7 +2690,7 @@
         let actualWeight = 0;
         let chargeWeight = 0;
         let requiredPts = 0;
-        let dominantType = '精巧標準包裝';
+        let dominantType = '超輕量小件包裝';
         let totalPrice = 0;
         let breakdown = [];
         let feePills = [];
@@ -2870,12 +2700,12 @@
           const unitPrice = state.airpodsTier === 'pro' ? Number(cfg.airpodsProFee) : Number(cfg.airpodsStdFee);
           totalPrice = unitPrice * qty;
           requiredPts = Number((PRICING.AIRPODS_SET_PT * qty).toFixed(1));
-          dominantType = '精巧標準包裝';
-          volWeight = 0.5 * qty;
-          actualWeight = 0.3 * qty;
-          chargeWeight = 0.5 * qty;
+          dominantType = '超輕量小件（幾乎不占空間）';
+          volWeight = 0.1 * qty;
+          actualWeight = 0.1 * qty;
+          chargeWeight = 0.1 * qty;
 
-          feePills.push(`雙耳＋充電倉全套 × ${qty} 組`, '含往返跨境與返台運費', '90 天非人為保固');
+          feePills.push(`雙耳＋充電倉全套 × ${qty} 組`, '超輕量小件幾乎不占容量', '90 天非人為保固');
           breakdown.push({
             label: `${state.airpodsModel} × ${qty} 組（一口價修到好）`,
             val: `NT$ ${totalPrice.toLocaleString()}`
@@ -2974,6 +2804,9 @@
         if (!/^09\d{8}$/.test(state.contact.trim().replace(/-/g, ''))) {
           warnings.push('請填寫您的聯絡手機號碼（09 開頭 10 碼）');
         }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim())) {
+          warnings.push('請填寫正確的電子郵件 Email（用於寄送委託單存檔備案）');
+        }
 
         const isBlocked = oversizeReasons.length > 0 || isQuotaExceeded;
         const isCompliant = !isBlocked && warnings.length === 0;
@@ -3002,9 +2835,6 @@
         };
       }
 
-      // =========================================================================
-      // 4. 結構化委託單與諮詢明細生成 & 主畫面渲染
-      // =========================================================================
       function buildOrderSummaryText(m, orderId) {
         const cfg = backend.cfg;
         const modeTitle =
@@ -3021,18 +2851,19 @@
             : `全家門市：${cfg.recvCvs}`;
 
         const lines = [];
-        lines.push(orderId ? `【大鼻子之家｜正式委託單 ${orderId}】` : '【大鼻子之家｜委託試算與諮詢明細】');
+        lines.push(orderId ? `【大鼻子之家｜正式委託單 ${orderId}】 [PTS:${m.requiredPts.toFixed(1)}]` : '【大鼻子之家｜委託試算與諮詢明細】');
         lines.push('');
         lines.push('【一、基本資料與排程】');
         lines.push(`・委託類型：${modeTitle}`);
         lines.push(`・預定集貨發車日：${cfg.shipDate}`);
         lines.push(`・委託人手機：${state.contact.trim() || '（尚未填寫）'}`);
+        lines.push(`・委託人 Email：${state.email.trim() || '（尚未填寫）'}`);
         lines.push('');
         lines.push('【二、委託物品與規格明細】');
 
         if (m.isAirpods) {
           lines.push(`・送修型號：${state.airpodsModel}`);
-          lines.push(`・送修組數：${state.airpodsQty} 組（雙耳＋充電倉全套・單耳故障另一耳免費電池整新與清潔）`);
+          lines.push(`・送修組數：${state.airpodsQty} 組（雙耳＋充電倉全套・超輕量小件，約占空間 ${m.sharePct}%）`);
           lines.push(`・故障症狀備註：${state.airpodsIssue.trim() || '無特別備註'}`);
         } else {
           lines.push(`・電商平台來源：${state.ecomPlatform || '（尚未選擇）'}`);
@@ -3069,7 +2900,6 @@
         const cfg = backend.cfg;
         const m = computeMetrics();
 
-        // 頂部導覽與鐵則數值同步
         $('hdr-ship-date').textContent = `預定集貨發車：${cfg.shipDate}`;
         $('hdr-cap-badge').textContent = `本趟剩餘容量 ${m.remainPct}%`;
         $('qb-ship-date').textContent = cfg.shipDate;
@@ -3077,7 +2907,6 @@
         $('rule-sum-val').textContent = cfg.maxSumCm;
         $('rule-wt-val').textContent = cfg.maxSingleWt;
 
-        // 服務模式卡片狀態與價格標籤
         $('pill-mode-return').textContent = `NT$ ${cfg.returnBaseFee} 起`;
         $('pill-mode-exchange').textContent = `NT$ ${cfg.exchangeBaseFee} 起`;
         $('pill-mode-airpods').textContent = `${Number(cfg.airpodsStdFee).toLocaleString()} / ${Number(cfg.airpodsProFee).toLocaleString()}`;
@@ -3090,7 +2919,6 @@
           btn.classList.toggle('active', btn.dataset.mode === state.mode);
         });
 
-        // 切換 STEP 2 區塊顯示
         $('sec-ecommerce').classList.toggle('hidden', m.isAirpods);
         $('sec-airpods').classList.toggle('hidden', !m.isAirpods);
         $('box-return-leg').classList.toggle('hidden', !m.isExchange);
@@ -3099,7 +2927,6 @@
           ? '選擇 AirPods 機型、症狀備註與完修返台取件站點'
           : '填寫電商訂單溯源、跨境集貨標準箱型規格與逆物流資訊';
 
-        // 階梯費率與上限標籤同步
         $('lbl-limit-side').textContent = cfg.maxSideCm;
         $('lbl-limit-sum').textContent = cfg.maxSumCm;
         $('lbl-limit-wt').textContent = cfg.maxSingleWt;
@@ -3115,7 +2942,6 @@
         $('bar-wt-max-lbl').textContent = cfg.maxSingleWt;
         $('bar-wt-tier-lbl').textContent = cfg.maxSingleWt;
 
-        // 當趟次剩餘容量雙軸看板（前台純百分比呈現）
         const usedPct = Math.max(0, 100 - m.remainPct);
         const deductBarWidth = Math.max(0, Math.min(m.remainPct, m.remainPct - m.afterPct));
         const afterBarWidth = Math.max(0, m.afterPct);
@@ -3143,16 +2969,14 @@
         $('qb-this-pts').textContent = `約占 ${m.sharePct}%`;
         $('qb-this-formula').textContent = `當趟總容量之 ${m.sharePct}%`;
         $('qb-vol-compare-line').innerHTML = m.isAirpods
-          ? `標準精巧耳機盒包裝 ｜ 占本趟空間 <strong>${m.sharePct}%</strong>`
+          ? `超輕量耳機盒小件包裝 ｜ 僅占本趟空間 <strong>${m.sharePct}%</strong>`
           : `體積換算重 = <strong>${m.volWeight.toFixed(2)} kg</strong> ｜ 實際重量 = <strong>${m.actualWeight.toFixed(2)} kg</strong>`;
 
-        // 額滿警示橫幅
         $('qb-full-alert').classList.toggle('hidden', !m.isQuotaExceeded);
         if (m.isQuotaExceeded) {
           $('qb-full-reason').textContent = `本筆委託預計占用本趟次 ${m.sharePct}% 空間，但目前本趟次僅剩 ${m.remainPct}% 可用空間。請縮減件數／體積，或複製明細私訊大鼻子預約下一趟次。`;
         }
 
-        // 2A 尺寸與重量進度條更新
         if (!m.isAirpods) {
           $('lbl-dim-summary').textContent = `最長邊 ${m.longestSide} cm ｜ 三邊總和 ${m.sumSides} cm ｜ 占本趟空間 ${m.sharePct}%`;
           $('lbl-weight-tag').textContent = `${m.actualWeight.toFixed(1)} kg`;
@@ -3184,7 +3008,6 @@
           $('list-oversize-reasons').innerHTML = m.oversizeReasons.map((r) => `<li>${r}</li>`).join('');
         }
 
-        // 右側高對比價格試算焦點視窗
         const badgeComp = $('badge-compliance');
         if (m.isBlocked) {
           badgeComp.textContent = '超出受理上限';
@@ -3221,12 +3044,10 @@
           .map((b) => `<div class="breakdown-item"><span>${b.label}</span><strong>${b.val}</strong></div>`)
           .join('');
 
-        // 尚缺項目列表
         const allIssues = [...m.oversizeReasons, ...m.warnings];
         $('box-warnings').classList.toggle('hidden', allIssues.length === 0);
         $('list-warnings').innerHTML = allIssues.map((w) => `<li>${w}</li>`).join('');
 
-        // 金門代收發據點收件資訊名片
         const activeChan = m.isAirpods ? state.airpodsChannel : state.channel;
         $('lbl-pickup-detail').innerHTML =
           `<div>收件人：<strong>${cfg.recvName}</strong>　｜　聯絡手機：<strong>${cfg.recvPhone}</strong></div>` +
@@ -3234,13 +3055,12 @@
             ? `<div>收件站點：<strong>${cfg.recvIbox}</strong></div>`
             : `<div>收件門市：<strong>${cfg.recvCvs}</strong></div>`);
 
-        // 即時委託明細預覽與送出按鈕狀態
         $('lbl-live-summary').textContent = buildOrderSummaryText(m, '');
         $('btn-submit-order').disabled = !m.isCompliant;
       }
 
       // =========================================================================
-      // 10. 分門別類、一目瞭然的管理後台邏輯（Supabase 雲端驗證 + 動態 DOM 掛載）
+      // 10. 管理後台邏輯
       // =========================================================================
       let autoSaveTimer = null;
 
@@ -3286,9 +3106,7 @@
         clearTimeout(autoSaveTimer);
         const mountRoot = $('admin-mount-root');
         if (mountRoot) mountRoot.innerHTML = '';
-        if (sb && sb.auth) {
-          sb.auth.signOut().catch(() => {});
-        }
+        if (sb && sb.auth) { sb.auth.signOut().catch(() => {}); }
       }
 
       function mountSecureAdminDom() {
@@ -3332,9 +3150,7 @@
           txt.style.color = '#fcd34d';
         }
         clearTimeout(autoSaveTimer);
-        autoSaveTimer = setTimeout(() => {
-          autoSaveAndSyncAdmin(false);
-        }, 250);
+        autoSaveTimer = setTimeout(() => { autoSaveAndSyncAdmin(false); }, 250);
       }
 
       function readDraftAdminCfg() {
@@ -3362,6 +3178,7 @@
           maxSingleWt: Math.max(0.5, Number($('adm-max-single-wt').value) || 8),
           recvName: $('adm-recv-name').value.trim() || defaultCfg.recvName,
           recvPhone: $('adm-recv-phone').value.trim() || defaultCfg.recvPhone,
+          adminEmail: $('adm-email').value.trim() || '',
           recvCvs: $('adm-recv-cvs').value.trim() || defaultCfg.recvCvs,
           recvIbox: $('adm-recv-ibox').value.trim() || defaultCfg.recvIbox
         };
@@ -3456,11 +3273,12 @@
         tbody.innerHTML = filteredOrders
           .map((o) => {
             const realIdx = backend.orders.findIndex((item) => item.id === o.id);
+            const ptsLabel = o.pts > 0 ? `<div style="font-size:11px;color:var(--accent-gold);margin-top:2px;">佔用 ${o.pts.toFixed(1)} pt</div>` : '';
             return `
           <tr>
             <td><strong>${o.id}</strong><div style="font-size:11px;color:var(--text-muted);">${o.createdAt}</div></td>
             <td><strong>${o.contact}</strong></td>
-            <td>${o.modeLabel}</td>
+            <td>${o.modeLabel}${ptsLabel}</td>
             <td style="max-width:340px;white-space:pre-wrap;">${o.detail}</td>
             <td><strong style="color:var(--accent-gold);">NT$ ${Number(o.totalPrice).toLocaleString()}</strong></td>
             <td>
@@ -3505,16 +3323,27 @@
           });
         });
 
+        // 刪除委託單時自動釋放對應的權重點數並同步回雲端與前台
         tbody.querySelectorAll('.adm-del-btn').forEach((btn) => {
           btn.addEventListener('click', async (e) => {
             const i = Number(e.target.dataset.del);
             const removed = backend.orders.splice(i, 1);
-            persistBackend();
-            if (removed[0] && sb && activeSessionToken) {
-              await sb.from('orders').delete().eq('id', removed[0].id);
+            if (removed[0]) {
+              const releasePts = removed[0].pts || extractPtsFromDetail(removed[0].detail) || 0;
+              if (releasePts > 0) {
+                backend.cfg.usedPts = Math.max(0, Number((Number(backend.cfg.usedPts || 0) - releasePts).toFixed(1)));
+              }
+              persistBackend();
+              if (sb && activeSessionToken) {
+                await sb.from('orders').delete().eq('id', removed[0].id);
+                await pushConfigToCloud();
+              }
+              if ($('adm-used-pts')) $('adm-used-pts').value = backend.cfg.usedPts;
+              updateAdminQuotaPreview(false);
+              render();
+              renderAdminOrders();
+              showToast(`🗑️ 已刪除委託單 ${removed[0].id}${releasePts > 0 ? `，並自動釋放 ${releasePts.toFixed(1)} pt 空間！` : ''}`);
             }
-            renderAdminOrders();
-            if (removed[0]) showToast(`🗑️ 已從雲端刪除委託單 ${removed[0].id}`);
           });
         });
       }
@@ -3544,6 +3373,7 @@
         $('adm-max-single-wt').value = backend.cfg.maxSingleWt;
         $('adm-recv-name').value = backend.cfg.recvName;
         $('adm-recv-phone').value = backend.cfg.recvPhone;
+        $('adm-email').value = backend.cfg.adminEmail || '';
         $('adm-recv-cvs').value = backend.cfg.recvCvs;
         $('adm-recv-ibox').value = backend.cfg.recvIbox;
 
@@ -3567,9 +3397,7 @@
         });
 
         document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            switchAdminTab(btn.dataset.admTab);
-          });
+          btn.addEventListener('click', () => { switchAdminTab(btn.dataset.admTab); });
         });
 
         const luggageConvertIds = ['adm-luggage-l', 'adm-luggage-w', 'adm-luggage-h', 'adm-luggage-wt', 'adm-vol-divisor'];
@@ -3597,7 +3425,7 @@
           'adm-ap-std', 'adm-ap-pro',
           'adm-wt-tier1', 'adm-wt-tier2', 'adm-wt-tier3', 'adm-oversize-fee',
           'adm-max-side', 'adm-max-sum', 'adm-max-single-wt',
-          'adm-recv-name', 'adm-recv-phone', 'adm-recv-cvs', 'adm-recv-ibox'
+          'adm-recv-name', 'adm-recv-phone', 'adm-email', 'adm-recv-cvs', 'adm-recv-ibox'
         ];
         adminInputIds.forEach((id) => {
           $(id).addEventListener('input', () => {
@@ -3670,7 +3498,7 @@
             return;
           }
           const esc = (v) => `"${String(v || '').replace(/"/g, '""').replace(/\n/g, ' ')}"`;
-          const rows = [['委託單號', '建立時間', '顧客手機', '服務模式', '應付金額', '處理狀態', '完整明細'].join(',')];
+          const rows = [['委託單號', '建立時間', '顧客手機/Email', '服務模式', '應付金額', '處理狀態', '完整明細'].join(',')];
           backend.orders.forEach((o) => {
             rows.push([esc(o.id), esc(o.createdAt), esc(o.contact), esc(o.modeLabel), esc(o.totalPrice), esc(o.status), esc(o.detail)].join(','));
           });
@@ -3686,20 +3514,23 @@
           showToast('📥 已匯出委託單 CSV 檔案！');
         });
 
+        // 清空全部時同時將本趟次已用點數歸零並同步回雲端與前台
         $('btn-clear-orders').addEventListener('click', async () => {
           backend.orders = [];
+          backend.cfg.usedPts = 0;
           persistBackend();
           if (sb && activeSessionToken) {
             await sb.from('orders').delete().neq('id', '');
+            await pushConfigToCloud();
           }
+          if ($('adm-used-pts')) $('adm-used-pts').value = 0;
+          updateAdminQuotaPreview(false);
+          render();
           renderAdminOrders();
-          showToast('🗑️ 已清空全部委託單紀錄');
+          showToast('🗑️ 已清空全部委託單並自動歸零本趟次已用容量！');
         });
       }
 
-      // =========================================================================
-      // 11. 初始化事件綁定
-      // =========================================================================
       function init() {
         applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
 
@@ -3708,7 +3539,6 @@
           applyTheme(cur === 'dark' ? 'light' : 'dark');
         });
 
-        // 服務模式切換
         document.querySelectorAll('.mode-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.mode = btn.dataset.mode;
@@ -3716,13 +3546,11 @@
           });
         });
 
-        // 2A 電商逆物流欄位
         $('sel-ecom-platform').addEventListener('change', (e) => { state.ecomPlatform = e.target.value; render(); });
         $('inp-ecom-order-id').addEventListener('input', (e) => { state.ecomOrderId = e.target.value; render(); });
         $('sel-channel').addEventListener('change', (e) => { state.channel = e.target.value; render(); });
         $('inp-item-name').addEventListener('input', (e) => { state.itemName = e.target.value; render(); });
 
-        // 尺寸與重量同步
         ['inp-len', 'inp-wid', 'inp-hei'].forEach((id) => {
           $(id).addEventListener('input', () => {
             state.len = Number($('inp-len').value) || 0;
@@ -3744,7 +3572,6 @@
           render();
         });
 
-        // 常見規格快速預設按鈕
         document.querySelectorAll('.preset-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.len = Number(btn.dataset.l);
@@ -3762,7 +3589,6 @@
 
         $('inp-cn-address').addEventListener('input', (e) => { state.cnAddress = e.target.value; render(); });
 
-        // 換貨返台取件
         $('sel-return-leg').addEventListener('change', (e) => {
           state.returnLeg = e.target.value;
           state.exchangeTwDest = '';
@@ -3809,7 +3635,6 @@
         $('inp-ex-recv-name').addEventListener('input', (e) => { state.exRecvName = e.target.value; render(); });
         $('inp-ex-recv-phone').addEventListener('input', (e) => { state.exRecvPhone = e.target.value; render(); });
 
-        // 2B AirPods 欄位
         $('sel-airpods-model').addEventListener('change', (e) => {
           const opt = e.target.options[e.target.selectedIndex];
           state.airpodsModel = e.target.value;
@@ -3881,7 +3706,6 @@
         $('inp-ap-recv-name').addEventListener('input', (e) => { state.apRecvName = e.target.value; render(); });
         $('inp-ap-recv-phone').addEventListener('input', (e) => { state.apRecvPhone = e.target.value; render(); });
 
-        // STEP 3 安全切結
         ['rule1', 'rule2', 'rule3', 'rule4'].forEach((k, idx) => {
           $(`chk-rule-${idx + 1}`).addEventListener('change', (e) => {
             state[k] = e.target.checked;
@@ -3907,8 +3731,8 @@
         });
 
         $('inp-contact').addEventListener('input', (e) => { state.contact = e.target.value; render(); });
+        $('inp-email').addEventListener('input', (e) => { state.email = e.target.value; render(); });
 
-        // 複製金門代收發據點名片
         $('btn-copy-address').addEventListener('click', () => {
           const activeChan = state.mode === 'airpods' ? state.airpodsChannel : state.channel;
           const destLine = activeChan === 'ibox'
@@ -3918,7 +3742,6 @@
           copyToClipboard(text, '📋 已複製金門代收發據點收件名片！');
         });
 
-        // 複製完整委託明細
         $('btn-copy-summary').addEventListener('click', () => {
           const m = computeMetrics();
           copyToClipboard(
@@ -3927,7 +3750,7 @@
           );
         });
 
-        // 線上登記建立委託單（同步寫入 Supabase 雲端）
+        // 線上登記建立委託單（含手機＋Email、同步雲端與產生雙向存檔 mailto 連結）
         $('btn-submit-order').addEventListener('click', async () => {
           const m = computeMetrics();
           if (!m.isCompliant) {
@@ -3944,14 +3767,17 @@
               ? '售後雙向換貨'
               : '一般電商逆物流退貨';
 
+          const contactCombined = `${state.contact.trim()} / ${state.email.trim()}`;
+
           const newOrder = {
             id: orderId,
             createdAt: createdAtLabel,
-            contact: state.contact.trim(),
+            contact: contactCombined,
             modeLabel,
             detail: summaryText,
             totalPrice: m.totalPrice,
-            status: '待收件'
+            status: '待收件',
+            pts: m.requiredPts
           };
 
           backend.orders.unshift(newOrder);
@@ -3959,13 +3785,12 @@
           persistBackend();
           render();
 
-          // 同步寫入 Supabase 雲端 orders 資料表
           if (sb) {
             try {
               await sb.from('orders').insert({
                 id: orderId,
                 created_at_label: createdAtLabel,
-                contact: newOrder.contact,
+                contact: contactCombined,
                 mode_label: modeLabel,
                 detail: summaryText,
                 total_price: m.totalPrice,
@@ -3976,18 +3801,22 @@
             }
           }
 
+          // 產生同時寄給顧客與管理員的存檔備案 mailto 連結
+          const adminMail = (backend.cfg.adminEmail || '').trim();
+          const toList = adminMail ? `${adminMail},${state.email.trim()}` : state.email.trim();
+          const subject = encodeURIComponent(`【大鼻子之家】委託單存檔備案 ${orderId}（${modeLabel}）`);
+          const body = encodeURIComponent(summaryText);
+          $('btn-send-archive-email').href = `mailto:${toList}?subject=${subject}&body=${body}`;
+
           $('modal-order-id').textContent = orderId;
           $('order-success-modal').classList.remove('hidden');
-          copyToClipboard(summaryText, `🎉 委託單 ${orderId} 已雲端登記並自動扣除 ${m.requiredPts.toFixed(1)} 材積權重點！`);
+          copyToClipboard(summaryText, `🎉 委託單 ${orderId} 已登記！可點擊按鈕寄出存檔備案 Email`);
         });
 
         $('btn-close-success-modal').addEventListener('click', () => {
           $('order-success-modal').classList.add('hidden');
         });
 
-        // =====================================================================
-        // 管理後台互動事件（Supabase 雲端驗證 + 錯誤鎖定 + 動態 DOM 掛載）
-        // =====================================================================
         let tapCount = 0;
         let tapTimer = null;
         $('brand-secret-trigger').addEventListener('click', () => {
@@ -4010,7 +3839,6 @@
           $('admin-login-modal').classList.add('hidden');
         });
 
-        // 若同分頁已驗證通過，重新整理時自動恢復後台工作區
         try {
           const savedTok = sessionStorage.getItem(SESSION_AUTH_KEY);
           if (savedTok) {
@@ -4072,7 +3900,6 @@
         });
 
         render();
-        // 啟動時自動從 Supabase 雲端同步最新費率與容量設定
         syncConfigFromCloud();
       }
 
