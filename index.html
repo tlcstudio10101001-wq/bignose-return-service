@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>大鼻子之家｜金門跨境逆物流代發・AirPods 專業代送修</title>
+  <!-- 網站分頁圖示 (Favicon) 與手機主畫面圖示 -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <!-- 載入 Supabase 官方 JavaScript 客戶端（跨裝置雲端資料庫與 Auth 安全驗證） -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -130,6 +133,17 @@
       gap: 12px;
       cursor: pointer;
       user-select: none;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid rgba(251, 191, 36, 0.7);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+      background: #fdf6ee;
     }
 
     .brand-badge {
@@ -1192,6 +1206,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <div id="brand-secret-trigger" class="brand-trigger" title="大鼻子之家">
+        <img src="logo.png" alt="BN Express" class="brand-logo" onerror="this.style.display='none'" />
         <span class="brand-badge">大鼻子之家</span>
         <div>
           <h1 class="brand-title">金門跨境逆物流代發・AirPods 專業代送修</h1>
