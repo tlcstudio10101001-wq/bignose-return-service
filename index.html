@@ -333,6 +333,20 @@
       line-height: 1.55;
     }
 
+    /* 備用補填寄件單號列（低調不干擾主流程） */
+    .backup-track-bar {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-input);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
     /* 層層遞進：步驟進度條與大卡片入口樣式 */
     .wizard-progress {
       display: flex;
@@ -391,7 +405,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     @media (max-width: 860px) {
@@ -1095,6 +1109,14 @@
     .btn-primary:hover:not(:disabled) { background: #10b981; }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
+    .btn-danger {
+      background: #e11d48;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+    }
+
+    .btn-danger:hover { background: #f43f5e; }
+
     .btn-gold-outline {
       background: var(--accent-gold-bg);
       color: var(--accent-gold);
@@ -1370,8 +1392,8 @@
     <section class="card">
       <div class="rules-header">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="rules-tag">🛡️ 寄件前必讀四大鐵則</span>
-          <span style="font-size:12px;color:var(--text-muted);font-weight:600;">跨境集貨標準箱型與材積負重規範、實名溯源與反違禁品安全護欄</span>
+          <span class="rules-tag">🛡️ 服務流程與四大鐵則</span>
+          <span style="font-size:12px;color:var(--text-muted);font-weight:600;">① 先免費試算估價 ➔ ② 確定要辦再寄件拿單號 ➔ ③ 填入單號正式下單</span>
         </div>
         <div style="font-size:12px;font-weight:800;color:var(--text-sub);">
           金門代收發據點：全家金門大學店 (017538) ／ 金城郵局 i郵箱
@@ -1403,11 +1425,11 @@
           </div>
         </div>
 
-        <div class="box-rose rule-item">
-          <span class="rule-icon">📹</span>
+        <div class="box-emerald rule-item">
+          <span class="rule-icon">🧮</span>
           <div>
-            <div class="rule-title" style="color:var(--rose-title);">4. 100% 拆檢錄影・原盒完整背書</div>
-            <p class="rule-desc">抵金門據點一鏡到底拆檢錄影，<strong>最大程度保證原包裝箱完整性</strong>；若因不可抗力須破壞性拆解箱體，<strong>免費補償包裝後寄出</strong>。拒收無訂單憑證包裹，夾帶違禁品即報警。</p>
+            <div class="rule-title" style="color:var(--emerald-title);">4. 先試算估價・再寄件填單號</div>
+            <p class="rule-desc">先點下方業務免費試算費用與規格，<strong>確定要委託時再去寄件</strong>，回來填入「寄件／郵件編號」即可一次正式下單！</p>
           </div>
         </div>
       </div>
@@ -1479,17 +1501,17 @@
       <div class="wizard-steps">
         <span id="wstep-1" class="wizard-step-pill done">1. 選擇服務</span>
         <span>➔</span>
-        <span id="wstep-2" class="wizard-step-pill active">2. 填寫規格與寄件</span>
+        <span id="wstep-2" class="wizard-step-pill active">2. 試算估價與規格</span>
         <span>➔</span>
-        <span id="wstep-3" class="wizard-step-pill">3. 安全切結與送出</span>
+        <span id="wstep-3" class="wizard-step-pill">3. 安全切結與填單號下單</span>
       </div>
     </div>
 
-    <!-- 第 1 層：三大核心業務入口大卡片（預設顯示，點擊後進入下一層） -->
-    <section id="wizard-layer-1" aria-label="請選擇您要辦理的核心業務">
+    <!-- 第 1 層：三大核心業務入口大卡片（預設顯示，點擊後進入下一層試算） -->
+    <section id="wizard-layer-1" aria-label="請選擇您要試算與辦理的核心業務">
       <div style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <h2 style="font-size:18px;font-weight:900;color:var(--text-main);">👇 請選擇您要辦理的服務項目（點擊進入填寫）</h2>
-        <span style="font-size:12px;font-weight:700;color:var(--text-muted);">共 3 大核心業務・分步引導超簡單</span>
+        <h2 style="font-size:18px;font-weight:900;color:var(--text-main);">👇 請先選擇服務項目進行「免費試算估價」（確定要辦再寄件）</h2>
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);">共 3 大核心業務・分步引導透明計價</span>
       </div>
 
       <div class="hero-mode-grid">
@@ -1503,7 +1525,7 @@
             <p class="hero-mode-card-desc">台灣寄金門 ➔ 100% 拆檢錄影（原盒完整背書）➔ 代發大陸賣家退貨地址（含 1kg / 60cm 內）。</p>
           </div>
           <div class="hero-mode-card-cta">
-            <span>進入填寫退貨資料</span>
+            <span>進入試算退貨費用</span>
             <span>→</span>
           </div>
         </button>
@@ -1518,7 +1540,7 @@
             <p class="hero-mode-card-desc">退回大陸賣家更換新品 ➔ 集貨帶回金門並寄返台灣全家／i郵箱／郵局宅配到府。</p>
           </div>
           <div class="hero-mode-card-cta">
-            <span>進入填寫換貨資料</span>
+            <span>進入試算換貨費用</span>
             <span>→</span>
           </div>
         </button>
@@ -1533,9 +1555,19 @@
             <p class="hero-mode-card-desc">雙耳＋充電倉全套一口價修到好・<strong>單耳故障另一耳免費整新電池與清潔</strong>・享 90 天保固。</p>
           </div>
           <div class="hero-mode-card-cta">
-            <span>進入預約耳機送修</span>
+            <span>進入試算與預約送修</span>
             <span>→</span>
           </div>
+        </button>
+      </div>
+
+      <!-- 備用入口：低調提供修改／補填單號 -->
+      <div class="backup-track-bar">
+        <div style="font-size:12.5px;color:var(--text-sub);font-weight:700;">
+          💡 流程：<strong>先免費試算估價</strong> ➔ 確定委託後再寄件拿單號 ➔ 填入寄件編號正式下單。若先前已建單需修改單號：
+        </div>
+        <button type="button" id="btn-open-track-modal" class="btn btn-mini" style="background:var(--bg-subcard);color:var(--text-sub);border:1px solid var(--border-input);">
+          ✏️ 修改／補填寄件單號
         </button>
       </div>
     </section>
@@ -1587,7 +1619,7 @@
           <div class="step-head">
             <div class="step-head-left">
               <span class="step-badge">STEP 2</span>
-              <h2 id="lbl-step2-title" class="step-title">填寫電商訂單溯源、跨境集貨標準箱型規格與逆物流資訊</h2>
+              <h2 id="lbl-step2-title" class="step-title">填寫規格即時試算估價（免填單號即可先試算）</h2>
             </div>
           </div>
 
@@ -1945,7 +1977,7 @@
               ← 上一步：重選服務
             </button>
             <button type="button" id="btn-step2-next" class="btn btn-gold-solid">
-              下一步：前往安全切結與送出 →
+              試算滿意・下一步前往安全切結與填單號下單 →
             </button>
           </div>
         </section>
@@ -1984,10 +2016,10 @@
               </span>
             </label>
 
-            <label class="check-card">
+            <label class="check-card rose-check">
               <input type="checkbox" id="chk-rule-4" />
               <span class="check-text">
-                <strong style="color:var(--text-main);">④ 身分證真實本名取件與標準箱型規範確認：</strong>確認返台超商僅使用全家便利商店（或選擇 i郵箱／郵局宅配到府）、已填寫真實本名與完整地址，且包裹符合跨境集貨標準箱型與負重規範。
+                <strong style="color:var(--rose-title);">④ 寄件編號真實無誤與本名取件確認：</strong>我確認已將包裹寄往金門代收發據點，並於右側<strong>據實填入「超商寄件編號／i郵箱郵件編號」</strong>，且返台超商僅使用全家（已填寫真實本名與完整地址）。
               </span>
             </label>
           </div>
@@ -1996,7 +2028,7 @@
             <button type="button" id="btn-step3-back" class="btn btn-mini" style="background:var(--bg-subcard);color:var(--text-sub);border:1px solid var(--border-input);">
               ← 上一步：修改規格與地址
             </button>
-            <span style="font-size:12px;font-weight:800;color:var(--emerald-title);">✓ 勾選完成後請於右側／下方送出委託單</span>
+            <span style="font-size:12px;font-weight:800;color:var(--emerald-title);">✓ 勾選完成並填入右側單號後即可送出</span>
           </div>
         </section>
 
@@ -2032,7 +2064,7 @@
 
           <div id="box-warnings" class="box-rose">
             <div style="font-size:12.5px;font-weight:900;color:var(--rose-title);margin-bottom:6px;">
-              ⚠️ 送出委託單前尚須完成以下資料確認：
+              ⚠️ 確定下單前尚須完成以下資料確認：
             </div>
             <ul id="list-warnings" style="padding-left:18px;font-size:12px;color:var(--text-sub);display:flex;flex-direction:column;gap:4px;"></ul>
           </div>
@@ -2050,8 +2082,18 @@
             </div>
           </div>
 
-          <!-- 顧客聯絡手機號碼 & 電子郵件 Email -->
+          <!-- 整合進建單流程：確定要辦再去寄件並回填單號 -->
           <div class="form-stack" style="gap:10px;">
+            <div class="box-rose" style="padding:12px;">
+              <label for="inp-inbound-track" class="field-label" style="color:var(--rose-title);margin-bottom:6px;">
+                📦 全家寄件編號／i郵箱郵件編號（確定下單必填） <span class="req">*</span>
+              </label>
+              <input type="text" id="inp-inbound-track" placeholder="確定要辦再去寄件，並填入收據條碼編號" class="input-ctrl" />
+              <div style="font-size:11px;color:var(--text-sub);margin-top:4px;font-weight:700;">
+                ※ 您可先於左側免費試算；確定委託並寄出包裹後，再填入單號送出正式委託單。
+              </div>
+            </div>
+
             <div>
               <label for="inp-contact" class="field-label" style="color:var(--text-main);">
                 📱 顧客聯絡手機號碼（09 開頭 10 碼） <span class="req">*</span>
@@ -2073,8 +2115,8 @@
           </div>
 
           <div class="box-sky" style="padding:10px 12px;font-size:12px;color:var(--text-sub);line-height:1.55;">
-            <strong style="color:var(--sky-title);">🧭 自主檢核與下單指引：</strong><br>
-            ✅ <strong>無疑慮・符合規範</strong>：完成上方自檢與 4 項安全切結後，請直接點擊下方綠色按鈕線上建立委託單。<br>
+            <strong style="color:var(--sky-title);">🧭 試算與下單指引：</strong><br>
+            ✅ <strong>試算滿意・確定委託</strong>：請先複製上方「金門收件名片」寄出包裹，回來填入單號並勾選 4 項安全切結後，即可點擊下方綠色按鈕建立正式委託單。<br>
             💬 <strong>特殊尺寸／疑難雜症</strong>：若對品項、尺寸或報價有疑問，請先點擊下方金色按鈕複製結構化明細並私訊大鼻子確認。
           </div>
 
@@ -2094,17 +2136,64 @@
     </div>
   </main>
 
+  <!-- 備用：修改／補填寄件編號視窗 (Modal) -->
+  <div id="track-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:460px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div>
+          <span class="rules-tag" style="margin-bottom:4px;">備用入口</span>
+          <h3 style="font-size:17px;font-weight:900;color:var(--text-main);">修改／補填超商或 i郵箱寄件編號</h3>
+        </div>
+        <button type="button" id="btn-close-track-modal" class="btn btn-mini" style="background:var(--bg-subcard);color:var(--text-sub);">關閉</button>
+      </div>
+
+      <div class="form-stack" style="gap:12px;">
+        <div>
+          <label for="inp-track-order-id" class="field-label">您的委託單號 <span class="req">*</span></label>
+          <input type="text" id="inp-track-order-id" placeholder="例：BN123456（下單完成時顯示之單號）" class="input-ctrl" style="text-transform:uppercase;" />
+        </div>
+
+        <div>
+          <label for="sel-track-carrier" class="field-label">您寄出的物流通道 <span class="req">*</span></label>
+          <select id="sel-track-carrier" class="select-ctrl">
+            <option value="全家便利商店店到店">全家便利商店店到店</option>
+            <option value="中華郵政 i郵箱">中華郵政 i郵箱</option>
+            <option value="郵局包裹／掛號">郵局包裹／掛號</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="inp-track-number" class="field-label">寄件編號／郵件編號 <span class="req">*</span></label>
+          <input type="text" id="inp-track-number" placeholder="請完整輸入收據上的條碼編號（無空白）" class="input-ctrl" />
+        </div>
+
+        <div>
+          <label for="inp-track-note" class="field-label">寄出備註（選填）</label>
+          <input type="text" id="inp-track-note" placeholder="例：12/18 下午已於逢甲店寄出" class="input-ctrl" />
+        </div>
+
+        <button type="button" id="btn-submit-track" class="btn btn-gold-solid btn-full">
+          📤 確認更新寄件編號（同步雲端）
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- 委託單建立成功確認彈窗（含一鍵寄出雙向存檔備案 Email） -->
   <div id="order-success-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div style="font-size:32px;margin-bottom:8px;">🎉</div>
-      <h3 style="font-size:18px;font-weight:900;color:var(--text-main);">逆物流／代送修委託單登記成功！</h3>
+      <h3 style="font-size:18px;font-weight:900;color:var(--text-main);">委託單已連同寄件編號登記成功！</h3>
       <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">
         委託單號：<strong id="modal-order-id" style="color:var(--accent-gold);"></strong>（完整明細已自動複製到剪貼簿）
       </p>
-      <div class="subcard" style="margin:14px 0;font-size:12px;color:var(--text-sub);display:flex;flex-direction:column;gap:6px;">
+      <div class="box-emerald" style="margin:12px 0;font-size:12px;color:var(--text-sub);line-height:1.55;">
+        <strong style="color:var(--emerald-title);">✅ 已自動收錄您的寄件編號！</strong><br>
+        包裹抵達金門據點後，將直接依您填寫的單號排入一鏡到底拆檢錄影與集貨發車，無須再重複回填。
+      </div>
+      <div class="subcard" style="margin:10px 0 14px;font-size:12px;color:var(--text-sub);display:flex;flex-direction:column;gap:6px;">
         <div>1. 請點擊下方按鈕<strong>寄出存檔備案 Email</strong>（同時寄給您自己與大鼻子管理員備查）。</div>
-        <div>2. 請依金門代收發據點收件名片寄出包裹（<strong>運費自付，拒收到付件</strong>），寄出後私訊提供單號。</div>
+        <div>2. 如後續需修改單號，可於首頁底部「修改／補填寄件單號」更新。</div>
       </div>
       <div class="form-stack" style="gap:8px;">
         <a id="btn-send-archive-email" href="#" class="btn btn-primary btn-full">
@@ -2564,6 +2653,7 @@
 
             <div class="filter-pill-row" id="adm-status-filters">
               <button type="button" class="filter-chip active" data-filter="ALL">全部委託單</button>
+              <button type="button" class="filter-chip" data-filter="已寄出待收件">已寄出待收件</button>
               <button type="button" class="filter-chip" data-filter="待收件">待收件</button>
               <button type="button" class="filter-chip" data-filter="檢驗中">檢驗中（拆檢錄影）</button>
               <button type="button" class="filter-chip" data-filter="已寄出">已寄出（逆物流／送修中）</button>
@@ -2577,7 +2667,7 @@
                     <th>單號 / 時間</th>
                     <th>顧客手機 / Email</th>
                     <th>服務模式 / 佔用</th>
-                    <th>明細與溯源內容</th>
+                    <th>明細與寄件編號</th>
                     <th>試算金額</th>
                     <th>狀態與操作</th>
                   </tr>
@@ -2637,7 +2727,7 @@
       let activeSessionToken = null;
 
       const state = {
-        wizardStep: 1, // 1: 選擇三大核心業務, 2: 填寫規格與寄件, 3: 安全切結與送出
+        wizardStep: 1,
         mode: 'return',
         ecomPlatform: '',
         ecomOrderId: '',
@@ -2672,6 +2762,7 @@
         rule2: false,
         rule3: false,
         rule4: false,
+        inboundTrackNo: '',
         contact: '',
         email: '',
         adminTab: 'pricing',
@@ -2704,7 +2795,6 @@
         '連江縣': ['南竿鄉','北竿鄉','莒光鄉','東引鄉']
       };
 
-      // 內建示範常見站點（其餘 361 區引導點官方地圖後直接手動輸入店名／站名）
       const STORE_DB = {
         '金門縣': {
           '金城鎮': {
@@ -2800,7 +2890,6 @@
 
         if (!sel) return;
         const typeKey = leg === 'ibox_back' ? 'ibox' : 'cvs';
-        // 合併內建站點與從官方/本機 JSON 動態載入的站點
         const baseList = (STORE_DB[city] && STORE_DB[city][dist] && STORE_DB[city][dist][typeKey]) || [];
         const dynamicList = (window._DYNAMIC_STORES && window._DYNAMIC_STORES[typeKey] && window._DYNAMIC_STORES[typeKey][city] && window._DYNAMIC_STORES[typeKey][city][dist]) || [];
         const rawList = Array.from(new Set([...baseList, ...dynamicList]));
@@ -2820,11 +2909,9 @@
         }
       }
 
-      // 自動嘗試讀取同目錄下的官方 JSON（如 ibox.json / familymart.json）或開放資料
       window._DYNAMIC_STORES = { cvs: {}, ibox: {} };
 
       async function loadExternalStoreData() {
-        // 1. 嘗試讀取倉庫內預留的 familymart.json / ibox.json（若未來上傳可直接無痛生效）
         const localFiles = [
           { key: 'ibox', url: './ibox.json' },
           { key: 'cvs', url: './familymart.json' }
@@ -2838,12 +2925,9 @@
                 window._DYNAMIC_STORES[f.key] = json;
               }
             }
-          } catch (e) {
-            // 找不到檔案或本機開啟時自動略過，不影響正常操作
-          }
+          } catch (e) {}
         }
 
-        // 2. 嘗試抓取中華郵政 i郵箱公開開放資料（若受瀏覽器 CORS 阻擋則靜默降級）
         try {
           const res = await fetch('https://ezpost.post.gov.tw/ibox/api/query/all', { method: 'GET' });
           if (res.ok) {
@@ -2861,11 +2945,8 @@
               });
             }
           }
-        } catch (e) {
-          // CORS 或網路限制時靜默降級至內建 STORE_DB + 官方地圖連結
-        }
+        } catch (e) {}
 
-        // 重新整理下拉選單
         populateStores('ex');
         populateStores('ap');
       }
@@ -3226,6 +3307,9 @@
         if (!state.rule1 || !state.rule2 || !state.rule3 || !state.rule4) {
           warnings.push('請完整勾選 STEP 3 四項通關與反違禁品安全切結');
         }
+        if (!state.inboundTrackNo.trim() || state.inboundTrackNo.trim().length < 6) {
+          warnings.push('確定下單前，請先寄出並填入「全家寄件編號／i郵箱郵件編號」');
+        }
         if (!/^09\d{8}$/.test(state.contact.trim().replace(/-/g, ''))) {
           warnings.push('請填寫您的聯絡手機號碼（09 開頭 10 碼）');
         }
@@ -3278,9 +3362,10 @@
         const lines = [];
         lines.push(orderId ? `【大鼻子之家｜正式委託單 ${orderId}】 [PTS:${m.requiredPts.toFixed(1)}]` : '【大鼻子之家｜委託試算與諮詢明細】');
         lines.push('');
-        lines.push('【一、基本資料與排程】');
+        lines.push('【一、基本資料與寄件編號】');
         lines.push(`・委託類型：${modeTitle}`);
         lines.push(`・預定集貨發車日：${cfg.shipDate}`);
+        lines.push(`・已寄出單號（全家／i郵箱）：${state.inboundTrackNo.trim() || '（尚未填寫）'}`);
         lines.push(`・委託人手機：${state.contact.trim() || '（尚未填寫）'}`);
         lines.push(`・委託人 Email：${state.email.trim() || '（尚未填寫）'}`);
         lines.push('');
@@ -3327,7 +3412,7 @@
         lines.push('');
         lines.push('【四、試算費用與自檢狀態】');
         lines.push(`・預估應付總額：${m.isBlocked ? '超出受理規範（無法直接下單）' : `NT$ ${m.totalPrice.toLocaleString()}`}`);
-        lines.push(`・自檢與安全切結：${m.isCompliant ? '✅ 4項安全切結與必填資料皆已確認無誤' : `⚠️ 尚有 ${m.warnings.length + m.oversizeReasons.length} 項待確認或諮詢`}`);
+        lines.push(`・自檢與安全切結：${m.isCompliant ? '✅ 4項安全切結與必填單號皆已確認無誤' : `⚠️ 尚有 ${m.warnings.length + m.oversizeReasons.length} 項待確認或諮詢`}`);
         return lines.join('\n');
       }
 
@@ -3353,7 +3438,6 @@
         $('lbl-ap-unrepair-inline').textContent = cfg.airpodsUnrepairFee;
         $('lbl-ap-unrepair-detail').textContent = cfg.airpodsUnrepairFee;
 
-        // 層層遞進：切換顯示對應層級
         const wStep = state.wizardStep || 1;
         if ($('wizard-layer-1')) $('wizard-layer-1').classList.toggle('hidden', wStep !== 1);
         if ($('wizard-progress-bar')) $('wizard-progress-bar').classList.toggle('hidden', wStep === 1);
@@ -3361,15 +3445,9 @@
         if ($('wizard-step2-card')) $('wizard-step2-card').classList.toggle('hidden', wStep !== 2);
         if ($('wizard-step3-card')) $('wizard-step3-card').classList.toggle('hidden', wStep !== 3);
 
-        if ($('wstep-1')) {
-          $('wstep-1').className = 'wizard-step-pill done';
-        }
-        if ($('wstep-2')) {
-          $('wstep-2').className = `wizard-step-pill ${wStep === 2 ? 'active' : wStep > 2 ? 'done' : ''}`;
-        }
-        if ($('wstep-3')) {
-          $('wstep-3').className = `wizard-step-pill ${wStep === 3 ? 'active' : ''}`;
-        }
+        if ($('wstep-1')) $('wstep-1').className = 'wizard-step-pill done';
+        if ($('wstep-2')) $('wstep-2').className = `wizard-step-pill ${wStep === 2 ? 'active' : wStep > 2 ? 'done' : ''}`;
+        if ($('wstep-3')) $('wstep-3').className = `wizard-step-pill ${wStep === 3 ? 'active' : ''}`;
 
         document.querySelectorAll('.mode-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.mode === state.mode);
@@ -3380,8 +3458,8 @@
         $('box-return-leg').classList.toggle('hidden', !m.isExchange);
         $('box-ap-store-picker').classList.toggle('hidden', state.airpodsReturn === 'kinmen_pickup');
         $('lbl-step2-title').textContent = m.isAirpods
-          ? '選擇 AirPods 機型、症狀備註與完修返台取件方式'
-          : '填寫電商訂單溯源、跨境集貨標準箱型規格與逆物流資訊';
+          ? '選擇 AirPods 機型、試算費用與完修返台取件方式'
+          : '填寫規格即時試算估價（免填單號即可先試算）';
 
         $('lbl-limit-side').textContent = cfg.maxSideCm;
         $('lbl-limit-sum').textContent = cfg.maxSumCm;
@@ -3749,6 +3827,7 @@
             <td><strong style="color:var(--accent-gold);">NT$ ${Number(o.totalPrice).toLocaleString()}</strong></td>
             <td>
               <select data-idx="${realIdx}" class="select-ctrl adm-status-sel" style="padding:5px 8px;font-size:11.5px;margin-bottom:6px;">
+                <option value="已寄出待收件" ${o.status === '已寄出待收件' ? 'selected' : ''}>已寄出待收件</option>
                 <option value="待收件" ${o.status === '待收件' ? 'selected' : ''}>待收件</option>
                 <option value="檢驗中" ${o.status === '檢驗中' ? 'selected' : ''}>檢驗中（拆檢錄影）</option>
                 <option value="已寄出" ${o.status === '已寄出' ? 'selected' : ''}>已寄出（逆物流／送修中）</option>
@@ -4006,6 +4085,72 @@
           applyTheme(cur === 'dark' ? 'light' : 'dark');
         });
 
+        // 備用：修改／補填寄件編號 Modal 事件
+        $('btn-open-track-modal').addEventListener('click', () => {
+          $('track-modal').classList.remove('hidden');
+        });
+        $('btn-close-track-modal').addEventListener('click', () => {
+          $('track-modal').classList.add('hidden');
+        });
+        $('btn-submit-track').addEventListener('click', async () => {
+          const oid = $('inp-track-order-id').value.trim().toUpperCase();
+          const carrier = $('sel-track-carrier').value;
+          const trackNo = $('inp-track-number').value.trim();
+          const note = $('inp-track-note').value.trim();
+
+          if (!oid || !/^BN\d{4,}$/.test(oid)) {
+            showToast('⚠️ 請輸入正確的委託單號（例：BN123456）');
+            return;
+          }
+          if (!trackNo) {
+            showToast('⚠️ 請填寫超商寄件編號或 i郵箱郵件編號');
+            return;
+          }
+
+          const btn = $('btn-submit-track');
+          btn.disabled = true;
+          btn.textContent = '⏳ 正在更新雲端...';
+
+          const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+          const trackBlock = `\n\n【✏️ 顧客補填／更新寄件編號】\n・物流通道：${carrier}\n・寄件／郵件編號：${trackNo}\n・更新時間：${nowStr}${note ? `\n・寄出備註：${note}` : ''}`;
+
+          let cloudUpdated = false;
+          if (sb) {
+            try {
+              const { error } = await sb.rpc('update_order_tracking', {
+                p_order_id: oid,
+                p_carrier: carrier,
+                p_tracking_no: trackNo,
+                p_note: note
+              });
+              if (!error) cloudUpdated = true;
+            } catch (e) {
+              console.warn('Supabase update_order_tracking rpc fallback:', e);
+            }
+          }
+
+          const localOrd = backend.orders.find((o) => o.id === oid);
+          if (localOrd) {
+            localOrd.detail += trackBlock;
+            localOrd.status = '已寄出待收件';
+            persistBackend();
+            if (activeSessionToken) renderAdminOrders();
+          }
+
+          btn.disabled = false;
+          btn.textContent = '📤 確認更新寄件編號（同步雲端）';
+
+          if (cloudUpdated || localOrd) {
+            $('track-modal').classList.add('hidden');
+            $('inp-track-order-id').value = '';
+            $('inp-track-number').value = '';
+            $('inp-track-note').value = '';
+            showToast(`✅ 委託單 ${oid} 已更新寄件編號！`);
+          } else {
+            copyToClipboard(`【補填寄件編號】單號：${oid}\n通道：${carrier}\n單號：${trackNo}\n備註：${note || '無'}`, '⚠️ 雲端尚未啟用 RPC 函式，已為您複製單號明細，請直接私訊大鼻子！');
+          }
+        });
+
         document.querySelectorAll('.mode-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.mode = btn.dataset.mode;
@@ -4013,7 +4158,6 @@
           });
         });
 
-        // 層層遞進：三大核心業務入口大卡片與上／下一步導覽
         function goToWizardStep(step) {
           state.wizardStep = step;
           render();
@@ -4219,6 +4363,7 @@
           showToast('✅ 已一鍵勾選安全切結確認項！');
         });
 
+        $('inp-inbound-track').addEventListener('input', (e) => { state.inboundTrackNo = e.target.value; render(); });
         $('inp-contact').addEventListener('input', (e) => { state.contact = e.target.value; render(); });
         $('inp-email').addEventListener('input', (e) => { state.email = e.target.value; render(); });
 
@@ -4242,7 +4387,7 @@
         $('btn-submit-order').addEventListener('click', async () => {
           const m = computeMetrics();
           if (!m.isCompliant) {
-            showToast('⚠️ 請先完成所有必填資料確認與安全切結勾選');
+            showToast('⚠️ 請先完成所有必填資料（含寄件編號）與安全切結勾選');
             return;
           }
           const orderId = 'BN' + Date.now().toString().slice(-6);
@@ -4264,7 +4409,7 @@
             modeLabel,
             detail: summaryText,
             totalPrice: m.totalPrice,
-            status: '待收件',
+            status: '已寄出待收件',
             pts: m.requiredPts
           };
 
@@ -4282,7 +4427,7 @@
                 mode_label: modeLabel,
                 detail: summaryText,
                 total_price: m.totalPrice,
-                status: '待收件'
+                status: '已寄出待收件'
               });
             } catch (e) {
               console.warn('Supabase order insert failed:', e);
@@ -4297,7 +4442,7 @@
 
           $('modal-order-id').textContent = orderId;
           $('order-success-modal').classList.remove('hidden');
-          copyToClipboard(summaryText, `🎉 委託單 ${orderId} 已登記！可點擊按鈕寄出存檔備案 Email`);
+          copyToClipboard(summaryText, `🎉 委託單 ${orderId} 已連同寄件編號建立成功！`);
         });
 
         $('btn-close-success-modal').addEventListener('click', () => {
