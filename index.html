@@ -136,12 +136,12 @@
     }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
       object-fit: cover;
-      border: 1.5px solid rgba(251, 191, 36, 0.7);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(251, 191, 36, 0.8);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
       background: #fdf6ee;
     }
@@ -150,13 +150,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 11px;
-      border-radius: 10px;
+      padding: 4px 8px;
+      border-radius: 7px;
       background: #fbbf24;
       color: #0f172a;
       font-weight: 900;
-      font-size: 13px;
-      letter-spacing: 0.04em;
+      font-size: 11px;
+      letter-spacing: 0.03em;
       flex-shrink: 0;
     }
 
@@ -1255,8 +1255,8 @@
         <div class="box-sky rule-item">
           <span class="rule-icon">🪪</span>
           <div>
-            <div class="rule-title" style="color:var(--sky-title);">2. 超商僅收全家・本名取件</div>
-            <p class="rule-desc">返台超商統一僅收「全家便利商店」（無 7-11／萊爾富／OK），零元純取貨須核對身分證真實本名。</p>
+            <div class="rule-title" style="color:var(--sky-title);">2. 超商僅收全家・可選宅配</div>
+            <p class="rule-desc">返台超商統一僅收「全家便利商店」（無 7-11／萊爾富／OK），亦可選「i郵箱」或「郵局宅配到府」（依重量計費）。</p>
           </div>
         </div>
 
@@ -1365,7 +1365,7 @@
                 <span class="mode-name">🔄 售後雙向換貨</span>
                 <span id="pill-mode-exchange" class="mode-price-pill">NT$ 280 起</span>
               </div>
-              <p class="mode-desc">退回大陸賣家更換新品 ➔ 集貨帶回金門並寄返台灣指定全家／i郵箱。</p>
+              <p class="mode-desc">退回大陸賣家更換新品 ➔ 集貨帶回金門並寄返台灣全家／i郵箱／郵局宅配到府。</p>
             </button>
 
             <button type="button" class="mode-btn" data-mode="airpods">
@@ -1555,27 +1555,28 @@
 
             <div id="box-return-leg" class="box-amber form-stack hidden">
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-                <span style="font-size:12.5px;font-weight:900;color:var(--amber-title);">🇹🇼 換新返台寄回站點與取件人（超商僅收全家・零元純取貨填身分證本名）</span>
+                <span style="font-size:12.5px;font-weight:900;color:var(--amber-title);">🇹🇼 換新返台寄回方式與地址（全台 22 縣市 368 鄉鎮市區）</span>
                 <a id="link-ex-official-map" href="https://www.family.com.tw/Marketing/Map" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;font-weight:800;color:var(--accent-gold);">
                   🗺️ 查詢全家官方門市地圖
                 </a>
               </div>
 
               <div>
-                <label for="sel-return-leg" class="field-label">返台取件通道（返台運費固定 NT$ 60）</label>
+                <label for="sel-return-leg" class="field-label">返台取件通道</label>
                 <select id="sel-return-leg" class="select-ctrl">
-                  <option value="cvs_back">全家便利商店（零元純取貨・運費 NT$ 60）</option>
-                  <option value="ibox_back">中華郵政 i郵箱（運費 NT$ 60）</option>
+                  <option value="cvs_back">全家便利商店（零元純取貨・運費固定 NT$ 60）</option>
+                  <option value="ibox_back">中華郵政 i郵箱（運費固定 NT$ 60）</option>
+                  <option value="post_home">郵局宅配到府（依實際重量計費・NT$ 100 起）</option>
                 </select>
               </div>
 
               <div class="grid-3">
                 <select id="sel-ex-city" aria-label="返台縣市" class="select-ctrl"></select>
-                <select id="sel-ex-dist" aria-label="返台行政區" class="select-ctrl"></select>
+                <select id="sel-ex-dist" aria-label="返台鄉鎮市區" class="select-ctrl"></select>
                 <input type="text" id="inp-ex-store-filter" placeholder="🔍 過濾店名或路名（選填）" class="input-ctrl" />
               </div>
 
-              <div>
+              <div id="box-ex-store-wrap">
                 <select id="sel-ex-store" aria-label="返台全家門市或i郵箱完整列表" class="select-ctrl"></select>
                 <div id="lbl-ex-store-count" style="font-size:11px;color:var(--text-muted);margin-top:4px;font-weight:600;"></div>
               </div>
@@ -1584,16 +1585,16 @@
 
               <div class="grid-2">
                 <div>
-                  <label for="inp-ex-recv-name" class="field-label">取件人身分證真實本名 <span class="req">*</span></label>
+                  <label for="inp-ex-recv-name" class="field-label">收件人／取件人身分證真實本名 <span class="req">*</span></label>
                   <input type="text" id="inp-ex-recv-name" placeholder="例：王小明（嚴禁暱稱或英文名）" class="input-ctrl" />
                 </div>
                 <div>
-                  <label for="inp-ex-recv-phone" class="field-label">取件人手機號碼（09 開頭 10 碼） <span class="req">*</span></label>
+                  <label for="inp-ex-recv-phone" class="field-label">收件人手機號碼（09 開頭 10 碼） <span class="req">*</span></label>
                   <input type="tel" id="inp-ex-recv-phone" placeholder="例：0912345678" class="input-ctrl" />
                 </div>
               </div>
               <div style="font-size:11.5px;font-weight:800;color:var(--rose-title);">
-                ⚠️ 返台為零元純取貨，務必填寫「身分證真實本名」（嚴禁暱稱或英文名），取件時須出示證件核對！
+                ⚠️ 超商／i郵箱為零元純取貨，務必填寫「身分證真實本名」；郵局宅配請確實填寫街道巷弄與門牌號碼。
               </div>
             </div>
           </div>
@@ -1619,7 +1620,7 @@
               </div>
 
               <p style="font-size:12px;color:var(--text-sub);">
-                <strong>信譽承諾「一口價修到好＋雙耳平衡保養」：</strong>若只有單耳故障（如單耳電池老化、蓄電異常或無聲），<strong>另一耳免費包含全新電池整新與全機深度清潔服務</strong>，確保雙耳續航一致！不依故障項目分別加價，全機種統一採<strong>雙耳＋充電倉全套一口價修到好</strong>（已內含往返跨境與返台運費，且為超輕量小件幾乎不占本趟容量；<strong>明示不受理 AirPods Max</strong>）。
+                <strong>信譽承諾「一口價修到好＋雙耳平衡保養」：</strong>若只有單耳故障（如單耳電池老化、蓄電異常或無聲），<strong>另一耳免費包含全新電池整新與全機深度清潔服務</strong>，確保雙耳續航一致！不依故障項目分別加價，全機種統一採<strong>雙耳＋充電倉全套一口價修到好</strong>（已內含往返跨境與返台超商／i郵箱運費；若選郵局宅配到府則補宅配差額）。
               </p>
             </div>
 
@@ -1674,7 +1675,7 @@
 
             <div class="box-amber form-stack">
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-                <span style="font-size:12.5px;font-weight:900;color:var(--amber-title);">🇹🇼 完修返台取件站點（一口價已內含返台運費・零元純取貨填身分證本名）</span>
+                <span style="font-size:12.5px;font-weight:900;color:var(--amber-title);">🇹🇼 完修返台取件方式（全台 22 縣市 368 鄉鎮市區）</span>
                 <a id="link-ap-official-map" href="https://www.family.com.tw/Marketing/Map" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;font-weight:800;color:var(--accent-gold);">
                   🗺️ 查詢全家官方門市地圖
                 </a>
@@ -1685,6 +1686,7 @@
                 <select id="sel-airpods-return" class="select-ctrl">
                   <option value="cvs_back">全家便利商店（零元純取貨・已內含於一口價）</option>
                   <option value="ibox_back">中華郵政 i郵箱（已內含於一口價）</option>
+                  <option value="post_home">郵局宅配到府（需補宅配差額 +NT$ 40 / 組）</option>
                   <option value="kinmen_pickup">金門在地順路親交／自取（金城・金大周邊）</option>
                 </select>
               </div>
@@ -1692,32 +1694,32 @@
               <div id="box-ap-store-picker" class="form-stack" style="gap:8px;">
                 <div class="grid-3">
                   <select id="sel-ap-city" aria-label="返台縣市" class="select-ctrl"></select>
-                  <select id="sel-ap-dist" aria-label="返台行政區" class="select-ctrl"></select>
+                  <select id="sel-ap-dist" aria-label="返台鄉鎮市區" class="select-ctrl"></select>
                   <input type="text" id="inp-ap-store-filter" placeholder="🔍 過濾店名或路名（選填）" class="input-ctrl" />
                 </div>
-                <div>
+                <div id="box-ap-store-wrap">
                   <select id="sel-ap-store" aria-label="返台全家門市或i郵箱完整列表" class="select-ctrl"></select>
                   <div id="lbl-ap-store-count" style="font-size:11px;color:var(--text-muted);margin-top:4px;font-weight:600;"></div>
                 </div>
               </div>
 
               <div>
-                <label id="lbl-airpods-tw-dest" for="inp-airpods-tw-dest" class="field-label">完修返台指定門市 / i郵箱站點</label>
+                <label id="lbl-airpods-tw-dest" for="inp-airpods-tw-dest" class="field-label">完修返台指定門市 / i郵箱站點 / 宅配地址</label>
                 <input type="text" id="inp-airpods-tw-dest" placeholder="選擇上方下拉選單將自動帶入完整門市／i郵箱資訊（亦可手動補充）" class="input-ctrl" />
               </div>
 
               <div class="grid-2">
                 <div>
-                  <label id="lbl-ap-recv-name" for="inp-ap-recv-name" class="field-label">取件人身分證真實本名 <span class="req">*</span></label>
+                  <label id="lbl-ap-recv-name" for="inp-ap-recv-name" class="field-label">收件人／取件人身分證真實本名 <span class="req">*</span></label>
                   <input type="text" id="inp-ap-recv-name" placeholder="例：林小華（嚴禁暱稱或英文名）" class="input-ctrl" />
                 </div>
                 <div>
-                  <label id="lbl-ap-recv-phone" for="inp-ap-recv-phone" class="field-label">取件人手機號碼（09 開頭 10 碼） <span class="req">*</span></label>
+                  <label id="lbl-ap-recv-phone" for="inp-ap-recv-phone" class="field-label">收件人手機號碼（09 開頭 10 碼） <span class="req">*</span></label>
                   <input type="tel" id="inp-ap-recv-phone" placeholder="例：0988111222" class="input-ctrl" />
                 </div>
               </div>
               <div style="font-size:11.5px;font-weight:800;color:var(--rose-title);">
-                ⚠️ 返台為零元純取貨，務必填寫「身分證真實本名」（嚴禁暱稱或英文名），取件時須出示證件核對！
+                ⚠️ 超商／i郵箱為零元純取貨，務必填寫「身分證真實本名」；郵局宅配請確實填寫街道巷弄與門牌號碼。
               </div>
             </div>
 
@@ -1772,7 +1774,7 @@
             <label class="check-card">
               <input type="checkbox" id="chk-rule-4" />
               <span class="check-text">
-                <strong style="color:var(--text-main);">④ 身分證真實本名取件與標準箱型規範確認：</strong>確認返台超商僅使用全家便利商店或中華郵政 i郵箱、已填寫與身分證相符之真實本名，且包裹符合跨境集貨標準箱型與負重規範。
+                <strong style="color:var(--text-main);">④ 身分證真實本名取件與標準箱型規範確認：</strong>確認返台超商僅使用全家便利商店（或選擇 i郵箱／郵局宅配到府）、已填寫真實本名與完整地址，且包裹符合跨境集貨標準箱型與負重規範。
               </span>
             </label>
           </div>
@@ -1946,7 +1948,7 @@
             <span>💰 1. 基礎定價與 AirPods</span>
           </button>
           <button type="button" class="admin-tab-btn" data-adm-tab="tiers">
-            <span>⚖️ 2. 階梯超重與超材費率</span>
+            <span>⚖️ 2. 階梯超重、超材與宅配費率</span>
           </button>
           <button type="button" class="admin-tab-btn" data-adm-tab="limits">
             <span>📐 3. 箱型上限與據點聯絡</span>
@@ -1980,7 +1982,7 @@
                   <span class="adm-unit-badge">單位：NT$</span>
                 </div>
                 <input type="number" id="adm-ex-base" step="10" min="0" class="input-ctrl" />
-                <div class="adm-field-hint">退回大陸賣家換新並帶回金門之基礎費（預設 NT$ 280，返台另計 $60）。</div>
+                <div class="adm-field-hint">退回大陸賣家換新並帶回金門之基礎費（預設 NT$ 280，返台超商/i郵箱另計 $60，郵局宅配依重量計費）。</div>
               </div>
 
               <div class="adm-field-group">
@@ -2024,7 +2026,7 @@
           </div>
         </div>
 
-        <!-- 分頁 2：階梯超重與超材費率 -->
+        <!-- 分頁 2：階梯超重、超材與郵局宅配費率 -->
         <div id="adm-pane-tiers" class="adm-pane hidden">
           <div class="adm-panel-grid">
             <div class="card form-stack">
@@ -2068,6 +2070,30 @@
                 <input type="number" id="adm-oversize-fee" step="5" min="0" class="input-ctrl" />
                 <div class="adm-field-hint">三邊總和超過 60 cm 且未逾上限時一次性加收（預設 +NT$ 40）。</div>
               </div>
+
+              <div class="adm-section-head" style="margin-top:8px;">
+                <span class="adm-section-title">🏠 返台「郵局宅配到府」費率（高於超商/i郵箱）</span>
+                <span class="adm-unit-badge">依重量調升</span>
+              </div>
+
+              <div class="grid-2">
+                <div class="adm-field-group">
+                  <div class="adm-field-top">
+                    <label for="adm-post-base" class="adm-field-name">郵局宅配起跳價（含 1kg 內）</label>
+                    <span class="adm-unit-badge">NT$</span>
+                  </div>
+                  <input type="number" id="adm-post-base" step="5" min="0" class="input-ctrl" />
+                  <div class="adm-field-hint">雙向換貨選郵局宅配之基礎運費（預設 NT$ 100）。</div>
+                </div>
+                <div class="adm-field-group">
+                  <div class="adm-field-top">
+                    <label for="adm-post-per-kg" class="adm-field-name">郵局宅配每多 1kg 加價</label>
+                    <span class="adm-unit-badge">NT$ / kg</span>
+                  </div>
+                  <input type="number" id="adm-post-per-kg" step="5" min="0" class="input-ctrl" />
+                  <div class="adm-field-hint">超過 1kg 無條件進位每公斤加收（預設 +NT$ 20）。</div>
+                </div>
+              </div>
             </div>
 
             <div class="card form-stack">
@@ -2085,7 +2111,8 @@
                   <label for="adm-sim-mode" class="field-label">測試服務類型</label>
                   <select id="adm-sim-mode" class="select-ctrl">
                     <option value="return">一般逆物流退貨</option>
-                    <option value="exchange">售後雙向換貨</option>
+                    <option value="exchange">售後雙向換貨（超商/i郵箱）</option>
+                    <option value="exchange_home">售後雙向換貨（郵局宅配）</option>
                   </select>
                 </div>
                 <div>
@@ -2384,7 +2411,6 @@
         RETURN_TW_FEE: 60,
         VOL_DIVISOR_DEFAULT: 6000,
         BASE_PIECE_PT_DEFAULT: 1.0,
-        // AirPods 屬於極輕量小件，每組僅計 0.3 pt，幾乎不占本趟容量
         AIRPODS_SET_PT: 0.3
       };
       const $ = (id) => document.getElementById(id);
@@ -2431,6 +2457,33 @@
         adminOrderFilter: 'ALL'
       };
 
+      // 全台 22 縣市 368 鄉鎮市區完整列表
+      const TW_DISTRICTS = {
+        '台北市': ['中正區','大同區','中山區','松山區','大安區','萬華區','信義區','士林區','北投區','內湖區','南港區','文山區'],
+        '新北市': ['板橋區','新莊區','中和區','永和區','土城區','樹林區','三峽區','鶯歌區','三重區','蘆洲區','五股區','泰山區','林口區','八里區','淡水區','三芝區','石門區','金山區','萬里區','汐止區','瑞芳區','貢寮區','平溪區','雙溪區','新店區','深坑區','石碇區','坪林區','烏來區'],
+        '基隆市': ['仁愛區','信義區','中正區','中山區','安樂區','暖暖區','七堵區'],
+        '桃園市': ['桃園區','中壢區','平鎮區','八德區','楊梅區','蘆竹區','大溪區','龍潭區','龜山區','大園區','觀音區','新屋區','復興區'],
+        '新竹市': ['東區','北區','香山區'],
+        '新竹縣': ['竹北市','竹東鎮','新埔鎮','關西鎮','湖口鄉','新豐鄉','芎林鄉','橫山鄉','北埔鄉','寶山鄉','峨眉鄉','尖石鄉','五峰鄉'],
+        '宜蘭縣': ['宜蘭市','羅東鎮','蘇澳鎮','頭城鎮','礁溪鄉','壯圍鄉','員山鄉','冬山鄉','五結鄉','三星鄉','大同鄉','南澳鄉'],
+        '苗栗縣': ['苗栗市','頭份市','竹南鎮','後龍鎮','通霄鎮','苑裡鎮','卓蘭鎮','造橋鄉','西湖鄉','頭屋鄉','公館鄉','銅鑼鄉','三義鄉','大湖鄉','獅潭鄉','三灣鄉','南庄鄉','泰安鄉'],
+        '台中市': ['中區','東區','南區','西區','北區','北屯區','西屯區','南屯區','太平區','大里區','霧峰區','烏日區','豐原區','后里區','石岡區','東勢區','和平區','新社區','潭子區','大雅區','神岡區','大肚區','沙鹿區','龍井區','梧棲區','清水區','大甲區','外埔區','大安區'],
+        '彰化縣': ['彰化市','員林市','鹿港鎮','和美鎮','北斗鎮','溪湖鎮','田中鎮','二林鎮','線西鄉','伸港鄉','福興鄉','秀水鄉','花壇鄉','芬園鄉','大村鄉','埔鹽鄉','埔心鄉','永靖鄉','社頭鄉','二水鄉','田尾鄉','埤頭鄉','芳苑鄉','大城鄉','竹塘鄉','溪州鄉'],
+        '南投縣': ['南投市','埔里鎮','草屯鎮','竹山鎮','集集鎮','名間鄉','鹿谷鄉','中寮鄉','魚池鄉','國姓鄉','水里鄉','信義鄉','仁愛鄉'],
+        '雲林縣': ['斗六市','斗南鎮','虎尾鎮','西螺鎮','土庫鎮','北港鎮','古坑鄉','大埤鄉','莿桐鄉','林內鄉','二崙鄉','崙背鄉','麥寮鄉','東勢鄉','褒忠鄉','臺西鄉','元長鄉','四湖鄉','口湖鄉','水林鄉'],
+        '嘉義市': ['東區','西區'],
+        '嘉義縣': ['太保市','朴子市','布袋鎮','大林鎮','民雄鄉','溪口鄉','新港鄉','六腳鄉','東石鄉','義竹鄉','鹿草鄉','水上鄉','中埔鄉','竹崎鄉','梅山鄉','番路鄉','大埔鄉','阿里山鄉'],
+        '台南市': ['中西區','東區','南區','北區','安平區','安南區','永康區','歸仁區','新化區','左鎮區','玉井區','楠西區','南化區','仁德區','關廟區','龍崎區','官田區','麻豆區','佳里區','西港區','七股區','將軍區','學甲區','北門區','新營區','後壁區','白河區','東山區','六甲區','下營區','柳營區','鹽水區','善化區','大內區','山上區','新市區','安定區'],
+        '高雄市': ['楠梓區','左營區','鼓山區','三民區','鹽埕區','前金區','新興區','苓雅區','前鎮區','旗津區','小港區','鳳山區','大寮區','鳥松區','林園區','仁武區','大樹區','大社區','岡山區','路竹區','橋頭區','梓官區','彌陀區','永安區','燕巢區','田寮區','阿蓮區','茄萣區','湖內區','旗山區','美濃區','內門區','杉林區','甲仙區','六龜區','茂林區','桃源區','那瑪夏區'],
+        '屏東縣': ['屏東市','潮州鎮','東港鎮','恆春鎮','萬丹鄉','長治鄉','麟洛鄉','九如鄉','里港鄉','鹽埔鄉','高樹鄉','萬巒鄉','內埔鄉','竹田鄉','新埤鄉','枋寮鄉','新園鄉','崁頂鄉','林邊鄉','南州鄉','佳冬鄉','琉球鄉','車城鄉','滿州鄉','枋山鄉','三地門鄉','霧臺鄉','瑪家鄉','泰武鄉','來義鄉','春日鄉','獅子鄉','牡丹鄉'],
+        '花蓮縣': ['花蓮市','鳳林鎮','玉里鎮','新城鄉','吉安鄉','壽豐鄉','光復鄉','豐濱鄉','瑞穗鄉','富里鄉','秀林鄉','萬榮鄉','卓溪鄉'],
+        '台東縣': ['台東市','成功鎮','關山鎮','卑南鄉','鹿野鄉','池上鄉','東河鄉','長濱鄉','太麻里鄉','大武鄉','綠島鄉','海端鄉','延平鄉','金峰鄉','達仁鄉','蘭嶼鄉'],
+        '澎湖縣': ['馬公市','湖西鄉','白沙鄉','西嶼鄉','望安鄉','七美鄉'],
+        '金門縣': ['金城鎮','金湖鎮','金沙鎮','金寧鄉','烈嶼鄉','烏坵鄉'],
+        '連江縣': ['南竿鄉','北竿鄉','莒光鄉','東引鄉']
+      };
+
+      // 內建示範常見站點（其餘 361 區引導點官方地圖後直接手動輸入店名／站名）
       const STORE_DB = {
         '金門縣': {
           '金城鎮': {
@@ -2474,13 +2527,13 @@
 
       function populateCities(sel, currentVal) {
         if (!sel) return;
-        const cities = Object.keys(STORE_DB);
+        const cities = Object.keys(TW_DISTRICTS);
         sel.innerHTML = cities.map((c) => `<option value="${c}" ${c === currentVal ? 'selected' : ''}>${c}</option>`).join('');
       }
 
       function populateDistricts(city, sel, currentDist) {
         if (!sel) return '';
-        const dists = STORE_DB[city] ? Object.keys(STORE_DB[city]) : [];
+        const dists = TW_DISTRICTS[city] || [];
         const picked = dists.includes(currentDist) ? currentDist : (dists[0] || '');
         sel.innerHTML = dists.map((d) => `<option value="${d}" ${d === picked ? 'selected' : ''}>${d}</option>`).join('');
         return picked;
@@ -2494,17 +2547,106 @@
         const filter = (isEx ? state.exStoreFilter : state.apStoreFilter).trim().toLowerCase();
         const sel = $(isEx ? 'sel-ex-store' : 'sel-ap-store');
         const lblCount = $(isEx ? 'lbl-ex-store-count' : 'lbl-ap-store-count');
-        if (!sel) return;
+        const wrap = $(isEx ? 'box-ex-store-wrap' : 'box-ap-store-wrap');
+        const filterInp = $(isEx ? 'inp-ex-store-filter' : 'inp-ap-store-filter');
+        const destInp = $(isEx ? 'inp-exchange-tw-dest' : 'inp-airpods-tw-dest');
+        const mapLink = $(isEx ? 'link-ex-official-map' : 'link-ap-official-map');
 
+        if (mapLink) {
+          if (leg === 'ibox_back') {
+            mapLink.href = 'https://ezpost.post.gov.tw/ibox/';
+            mapLink.textContent = '🗺️ 查詢中華郵政 i郵箱官方據點';
+          } else {
+            mapLink.href = 'https://www.family.com.tw/Marketing/Map';
+            mapLink.textContent = '🗺️ 查詢全家官方門市地圖';
+          }
+        }
+
+        if (leg === 'post_home') {
+          if (wrap) wrap.classList.add('hidden');
+          if (filterInp) filterInp.classList.add('hidden');
+          if (destInp) {
+            destInp.placeholder = `請填寫 ${city}${dist} 之詳細街道巷弄與門牌號碼`;
+          }
+          return;
+        }
+
+        if (wrap) wrap.classList.remove('hidden');
+        if (filterInp) filterInp.classList.remove('hidden');
+        if (destInp) {
+          destInp.placeholder = '選擇上方下拉選單將自動帶入，或直接輸入店名／站名';
+        }
+
+        if (!sel) return;
         const typeKey = leg === 'ibox_back' ? 'ibox' : 'cvs';
-        const rawList = (STORE_DB[city] && STORE_DB[city][dist] && STORE_DB[city][dist][typeKey]) || [];
+        // 合併內建站點與從官方/本機 JSON 動態載入的站點
+        const baseList = (STORE_DB[city] && STORE_DB[city][dist] && STORE_DB[city][dist][typeKey]) || [];
+        const dynamicList = (window._DYNAMIC_STORES && window._DYNAMIC_STORES[typeKey] && window._DYNAMIC_STORES[typeKey][city] && window._DYNAMIC_STORES[typeKey][city][dist]) || [];
+        const rawList = Array.from(new Set([...baseList, ...dynamicList]));
         const list = filter ? rawList.filter((item) => item.toLowerCase().includes(filter)) : rawList;
 
-        sel.innerHTML = '<option value="">-- 請選擇站點或直接在下方輸入框填寫完整店名/站名 --</option>' +
+        sel.innerHTML = (list.length > 0
+          ? '<option value="">-- 請選擇站點或直接在下方輸入完整店名／站名 --</option>'
+          : '<option value="">（此區尚無內建清單，請點上方官方地圖查詢後於下方直接填寫）</option>') +
           list.map((s) => `<option value="${s}">${s}</option>`).join('');
+
         if (lblCount) {
-          lblCount.textContent = `目前顯示 ${list.length} 個常見站點（若列表中無您要的門市，可直接於下方欄位手動輸入）`;
+          if (list.length > 0) {
+            lblCount.textContent = `目前顯示 ${city}${dist} ${list.length} 個站點（若無您要的門市，可直接於下方欄位輸入）`;
+          } else {
+            lblCount.textContent = `已完整支援 ${city}${dist}！請點右上角「官方地圖」查詢站點名稱，直接填在下方欄位即可。`;
+          }
         }
+      }
+
+      // 自動嘗試讀取同目錄下的官方 JSON（如 ibox.json / familymart.json）或開放資料
+      window._DYNAMIC_STORES = { cvs: {}, ibox: {} };
+
+      async function loadExternalStoreData() {
+        // 1. 嘗試讀取倉庫內預留的 familymart.json / ibox.json（若未來上傳可直接無痛生效）
+        const localFiles = [
+          { key: 'ibox', url: './ibox.json' },
+          { key: 'cvs', url: './familymart.json' }
+        ];
+        for (const f of localFiles) {
+          try {
+            const res = await fetch(f.url, { cache: 'no-cache' });
+            if (res.ok) {
+              const json = await res.json();
+              if (json && typeof json === 'object') {
+                window._DYNAMIC_STORES[f.key] = json;
+              }
+            }
+          } catch (e) {
+            // 找不到檔案或本機開啟時自動略過，不影響正常操作
+          }
+        }
+
+        // 2. 嘗試抓取中華郵政 i郵箱公開開放資料（若受瀏覽器 CORS 阻擋則靜默降級）
+        try {
+          const res = await fetch('https://ezpost.post.gov.tw/ibox/api/query/all', { method: 'GET' });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data)) {
+              data.forEach((item) => {
+                const c = (item.city || item.City || '').replace('臺', '台');
+                const d = item.dist || item.District || '';
+                const name = item.name || item.Name || '';
+                const addr = item.address || item.Address || '';
+                if (!c || !d || !name) return;
+                if (!window._DYNAMIC_STORES.ibox[c]) window._DYNAMIC_STORES.ibox[c] = {};
+                if (!window._DYNAMIC_STORES.ibox[c][d]) window._DYNAMIC_STORES.ibox[c][d] = [];
+                window._DYNAMIC_STORES.ibox[c][d].push(`${name}｜${addr}`);
+              });
+            }
+          }
+        } catch (e) {
+          // CORS 或網路限制時靜默降級至內建 STORE_DB + 官方地圖連結
+        }
+
+        // 重新整理下拉選單
+        populateStores('ex');
+        populateStores('ap');
       }
 
       function applyTheme(mode) {
@@ -2567,6 +2709,8 @@
         extraKgT2Fee: 50,
         extraKgT3Fee: 65,
         oversizeFee: 40,
+        postHomeBaseFee: 100,
+        postHomePerKgFee: 20,
         airpodsStdFee: 1499,
         airpodsProFee: 1999,
         airpodsUnrepairFee: 180,
@@ -2665,7 +2809,15 @@
         }
       }
 
-      function calculateTieredShipping(isExchange, weightKg, sumCm, cfg) {
+      function calculatePostHomeFee(weightKg, cfg) {
+        const base = Number(cfg.postHomeBaseFee ?? 100);
+        const perKg = Number(cfg.postHomePerKgFee ?? 20);
+        if (weightKg <= 1) return base;
+        const extraKg = Math.ceil(weightKg - 1);
+        return base + extraKg * perKg;
+      }
+
+      function calculateTieredShipping(isExchange, weightKg, sumCm, cfg, returnLeg) {
         const baseFee = isExchange ? Number(cfg.exchangeBaseFee) : Number(cfg.returnBaseFee);
         let overweightFee = 0;
         if (weightKg > 1) {
@@ -2679,7 +2831,12 @@
             t3Kg * Number(cfg.extraKgT3Fee);
         }
         const oversizeFee = sumCm > 60 ? Number(cfg.oversizeFee) : 0;
-        const returnTwFee = isExchange ? PRICING.RETURN_TW_FEE : 0;
+        let returnTwFee = 0;
+        if (isExchange) {
+          returnTwFee = returnLeg === 'post_home'
+            ? calculatePostHomeFee(weightKg, cfg)
+            : PRICING.RETURN_TW_FEE;
+        }
         const total = baseFee + overweightFee + oversizeFee + returnTwFee;
         return { baseFee, overweightFee, oversizeFee, returnTwFee, total };
       }
@@ -2713,7 +2870,10 @@
         if (isAirpods) {
           const qty = Math.max(1, Number(state.airpodsQty) || 1);
           const unitPrice = state.airpodsTier === 'pro' ? Number(cfg.airpodsProFee) : Number(cfg.airpodsStdFee);
-          totalPrice = unitPrice * qty;
+          const homePostDiff = Math.max(0, Number(cfg.postHomeBaseFee ?? 100) - PRICING.RETURN_TW_FEE);
+          const homeExtra = state.airpodsReturn === 'post_home' ? homePostDiff * qty : 0;
+
+          totalPrice = unitPrice * qty + homeExtra;
           requiredPts = Number((PRICING.AIRPODS_SET_PT * qty).toFixed(1));
           dominantType = '超輕量小件（幾乎不占空間）';
           volWeight = 0.1 * qty;
@@ -2721,22 +2881,32 @@
           chargeWeight = 0.1 * qty;
 
           feePills.push(`雙耳＋充電倉全套 × ${qty} 組`, '超輕量小件幾乎不占容量', '90 天非人為保固');
+          if (homeExtra > 0) feePills.push(`郵局宅配到府 +NT$ ${homeExtra}`);
+
           breakdown.push({
             label: `${state.airpodsModel} × ${qty} 組（一口價修到好）`,
-            val: `NT$ ${totalPrice.toLocaleString()}`
+            val: `NT$ ${(unitPrice * qty).toLocaleString()}`
           });
           breakdown.push({ label: '單耳故障另一耳免費電池整新＋清潔', val: '免費內含' });
-          breakdown.push({ label: '金門拆檢錄影＋往返跨境與返台運費', val: '免費內含' });
+          if (homeExtra > 0) {
+            breakdown.push({ label: `郵局宅配到府差額（${qty} 組）`, val: `+NT$ ${homeExtra}` });
+          } else {
+            breakdown.push({ label: '金門拆檢錄影＋往返跨境與返台運費', val: '免費內含' });
+          }
 
           if (!state.airpodsPairChecked) warnings.push('請勾選確認寄出「左耳＋右耳＋充電倉」完整一組');
           if (state.airpodsReturn !== 'kinmen_pickup' && !state.airpodsTwDest.trim()) {
-            warnings.push('請選擇或填寫完修返台指定全家門市或 i郵箱站點');
+            warnings.push(
+              state.airpodsReturn === 'post_home'
+                ? '請填寫完修郵局宅配到府之詳細街道門牌地址'
+                : '請選擇或填寫完修返台指定全家門市或 i郵箱站點'
+            );
           }
           if (!state.apRecvName.trim() || state.apRecvName.trim().length < 2) {
-            warnings.push('請填寫取件人身分證真實本名（嚴禁暱稱）');
+            warnings.push('請填寫收件人／取件人身分證真實本名（嚴禁暱稱）');
           }
           if (!/^09\d{8}$/.test(state.apRecvPhone.trim().replace(/-/g, ''))) {
-            warnings.push('請填寫正確的取件人手機號碼（09 開頭 10 碼）');
+            warnings.push('請填寫正確的收件人手機號碼（09 開頭 10 碼）');
           }
         } else {
           const l = Math.max(0, Number(state.len) || 0);
@@ -2770,10 +2940,18 @@
             oversizeReasons.push(`實際重量 ${actualWeight.toFixed(1)} kg 超過單件負重上限 ${maxWtLimit} kg`);
           }
 
-          const ship = calculateTieredShipping(isExchange, actualWeight, sumSides, cfg);
+          const ship = calculateTieredShipping(isExchange, actualWeight, sumSides, cfg, state.returnLeg);
           totalPrice = ship.total;
 
-          feePills.push(isExchange ? '雙向換貨（含返台 $60）' : '單向跨境逆物流代發');
+          if (isExchange) {
+            feePills.push(
+              state.returnLeg === 'post_home'
+                ? `雙向換貨（郵局宅配 +$${ship.returnTwFee}）`
+                : '雙向換貨（含返台 $60）'
+            );
+          } else {
+            feePills.push('單向跨境逆物流代發');
+          }
           if (ship.overweightFee > 0) feePills.push(`階梯超重 +NT$ ${ship.overweightFee}`);
           if (ship.oversizeFee > 0) feePills.push(`超材 61~${maxSumLimit}cm +NT$ ${ship.oversizeFee}`);
 
@@ -2788,7 +2966,12 @@
             breakdown.push({ label: `三邊總和超材加價（${sumSides} cm）`, val: `+NT$ ${ship.oversizeFee}` });
           }
           if (ship.returnTwFee > 0) {
-            breakdown.push({ label: '換新返台寄回運費（全家／i郵箱）', val: `+NT$ ${ship.returnTwFee}` });
+            breakdown.push({
+              label: state.returnLeg === 'post_home'
+                ? `換新返台郵局宅配到府（${actualWeight.toFixed(1)} kg 計費）`
+                : '換新返台寄回運費（全家／i郵箱）',
+              val: `+NT$ ${ship.returnTwFee}`
+            });
           }
 
           if (!state.ecomPlatform) warnings.push('請選擇大陸電商平台來源');
@@ -2798,12 +2981,18 @@
           if (!state.cnAddress.trim()) warnings.push('請貼上大陸賣家退貨收件資訊');
 
           if (isExchange) {
-            if (!state.exchangeTwDest.trim()) warnings.push('請選擇或填寫換新返台取件全家門市或 i郵箱');
+            if (!state.exchangeTwDest.trim()) {
+              warnings.push(
+                state.returnLeg === 'post_home'
+                  ? '請填寫換新返台郵局宅配到府之詳細街道門牌地址'
+                  : '請選擇或填寫換新返台取件全家門市或 i郵箱'
+              );
+            }
             if (!state.exRecvName.trim() || state.exRecvName.trim().length < 2) {
-              warnings.push('請填寫返台取件人身分證真實本名');
+              warnings.push('請填寫返台收件人／取件人身分證真實本名');
             }
             if (!/^09\d{8}$/.test(state.exRecvPhone.trim().replace(/-/g, ''))) {
-              warnings.push('請填寫正確的返台取件人手機號碼（09 開頭 10 碼）');
+              warnings.push('請填寫正確的返台收件人手機號碼（09 開頭 10 碼）');
             }
           }
         }
@@ -2890,18 +3079,28 @@
         }
 
         lines.push('');
-        lines.push('【三、收派件與返台站點】');
+        lines.push('【三、收派件與返台方式】');
         lines.push(`・金門收件據點：${cfg.recvName}（${cfg.recvPhone}）／ ${kinmenDest}`);
         if (m.isAirpods) {
           const retDest =
             state.airpodsReturn === 'kinmen_pickup'
               ? '金門在地順路親交／自取'
-              : state.airpodsTwDest.trim() || '（尚未選擇門市/站點）';
-          lines.push(`・完修返台站點：${retDest}`);
-          lines.push(`・取件人本名與手機：${state.apRecvName.trim() || '（未填）'} ／ ${state.apRecvPhone.trim() || '（未填）'}`);
+              : state.airpodsReturn === 'post_home'
+              ? `郵局宅配到府：${state.apCity}${state.apDist}${state.airpodsTwDest.trim()}`
+              : state.airpodsTwDest.trim()
+              ? `${state.apCity}${state.apDist}｜${state.airpodsTwDest.trim()}`
+              : '（尚未選擇門市/站點）';
+          lines.push(`・完修返台站點／地址：${retDest}`);
+          lines.push(`・收件人本名與手機：${state.apRecvName.trim() || '（未填）'} ／ ${state.apRecvPhone.trim() || '（未填）'}`);
         } else if (m.isExchange) {
-          lines.push(`・換新返台站點：${state.exchangeTwDest.trim() || '（尚未選擇門市/站點）'}`);
-          lines.push(`・取件人本名與手機：${state.exRecvName.trim() || '（未填）'} ／ ${state.exRecvPhone.trim() || '（未填）'}`);
+          const retDest =
+            state.returnLeg === 'post_home'
+              ? `郵局宅配到府：${state.exCity}${state.exDist}${state.exchangeTwDest.trim()}`
+              : state.exchangeTwDest.trim()
+              ? `${state.exCity}${state.exDist}｜${state.exchangeTwDest.trim()}`
+              : '（尚未選擇門市/站點）';
+          lines.push(`・換新返台站點／地址：${retDest}`);
+          lines.push(`・收件人本名與手機：${state.exRecvName.trim() || '（未填）'} ／ ${state.exRecvPhone.trim() || '（未填）'}`);
         }
 
         lines.push('');
@@ -2939,7 +3138,7 @@
         $('box-return-leg').classList.toggle('hidden', !m.isExchange);
         $('box-ap-store-picker').classList.toggle('hidden', state.airpodsReturn === 'kinmen_pickup');
         $('lbl-step2-title').textContent = m.isAirpods
-          ? '選擇 AirPods 機型、症狀備註與完修返台取件站點'
+          ? '選擇 AirPods 機型、症狀備註與完修返台取件方式'
           : '填寫電商訂單溯源、跨境集貨標準箱型規格與逆物流資訊';
 
         $('lbl-limit-side').textContent = cfg.maxSideCm;
@@ -3185,6 +3384,8 @@
           extraKgT2Fee: Math.max(0, Number($('adm-wt-tier2').value) || 0),
           extraKgT3Fee: Math.max(0, Number($('adm-wt-tier3').value) || 0),
           oversizeFee: Math.max(0, Number($('adm-oversize-fee').value) || 0),
+          postHomeBaseFee: Math.max(0, Number($('adm-post-base').value) || 100),
+          postHomePerKgFee: Math.max(0, Number($('adm-post-per-kg').value) || 20),
           airpodsStdFee: Math.max(0, Number($('adm-ap-std').value) || 0),
           airpodsProFee: Math.max(0, Number($('adm-ap-pro').value) || 0),
           airpodsUnrepairFee: Math.max(0, Number($('adm-ap-unrepair').value) || 0),
@@ -3202,10 +3403,12 @@
       function runAdminSimulator() {
         if (!activeSessionToken || !$('adm-sim-mode')) return;
         const draft = readDraftAdminCfg();
-        const isEx = $('adm-sim-mode').value === 'exchange';
+        const modeVal = $('adm-sim-mode').value;
+        const isEx = modeVal === 'exchange' || modeVal === 'exchange_home';
+        const leg = modeVal === 'exchange_home' ? 'post_home' : 'cvs_back';
         const simWt = Math.max(0.1, Number($('adm-sim-wt').value) || 0.1);
         const simSum = Math.max(1, Number($('adm-sim-sum').value) || 1);
-        const calc = calculateTieredShipping(isEx, simWt, simSum, draft);
+        const calc = calculateTieredShipping(isEx, simWt, simSum, draft, leg);
 
         const overWt = simWt > draft.maxSingleWt;
         const overSum = simSum > draft.maxSumCm;
@@ -3222,7 +3425,13 @@
           const parts = [`基礎起跳費 NT$ ${calc.baseFee}`];
           if (calc.overweightFee > 0) parts.push(`階梯超重加價 +NT$ ${calc.overweightFee}`);
           if (calc.oversizeFee > 0) parts.push(`超材加價 +NT$ ${calc.oversizeFee}`);
-          if (calc.returnTwFee > 0) parts.push(`返台運費 +NT$ ${calc.returnTwFee}`);
+          if (calc.returnTwFee > 0) {
+            parts.push(
+              leg === 'post_home'
+                ? `返台郵局宅配到府 +NT$ ${calc.returnTwFee}`
+                : `返台運費 +NT$ ${calc.returnTwFee}`
+            );
+          }
           $('adm-sim-detail').innerHTML = `✅ <strong>試算明細拆解：</strong>${parts.join(' ＋ ')}`;
         }
       }
@@ -3338,7 +3547,6 @@
           });
         });
 
-        // 刪除委託單時自動釋放對應的權重點數並同步回雲端與前台
         tbody.querySelectorAll('.adm-del-btn').forEach((btn) => {
           btn.addEventListener('click', async (e) => {
             const i = Number(e.target.dataset.del);
@@ -3380,6 +3588,8 @@
         $('adm-wt-tier2').value = backend.cfg.extraKgT2Fee;
         $('adm-wt-tier3').value = backend.cfg.extraKgT3Fee;
         $('adm-oversize-fee').value = backend.cfg.oversizeFee;
+        $('adm-post-base').value = backend.cfg.postHomeBaseFee ?? 100;
+        $('adm-post-per-kg').value = backend.cfg.postHomePerKgFee ?? 20;
         $('adm-ap-std').value = backend.cfg.airpodsStdFee;
         $('adm-ap-pro').value = backend.cfg.airpodsProFee;
         $('adm-ap-unrepair').value = backend.cfg.airpodsUnrepairFee;
@@ -3439,6 +3649,7 @@
           'adm-ret-base', 'adm-ex-base', 'adm-ap-unrepair',
           'adm-ap-std', 'adm-ap-pro',
           'adm-wt-tier1', 'adm-wt-tier2', 'adm-wt-tier3', 'adm-oversize-fee',
+          'adm-post-base', 'adm-post-per-kg',
           'adm-max-side', 'adm-max-sum', 'adm-max-single-wt',
           'adm-recv-name', 'adm-recv-phone', 'adm-email', 'adm-recv-cvs', 'adm-recv-ibox'
         ];
@@ -3529,7 +3740,6 @@
           showToast('📥 已匯出委託單 CSV 檔案！');
         });
 
-        // 清空全部時同時將本趟次已用點數歸零並同步回雲端與前台
         $('btn-clear-orders').addEventListener('click', async () => {
           backend.orders = [];
           backend.cfg.usedPts = 0;
@@ -3765,7 +3975,6 @@
           );
         });
 
-        // 線上登記建立委託單（含手機＋Email、同步雲端與產生雙向存檔 mailto 連結）
         $('btn-submit-order').addEventListener('click', async () => {
           const m = computeMetrics();
           if (!m.isCompliant) {
@@ -3816,7 +4025,6 @@
             }
           }
 
-          // 產生同時寄給顧客與管理員的存檔備案 mailto 連結
           const adminMail = (backend.cfg.adminEmail || '').trim();
           const toList = adminMail ? `${adminMail},${state.email.trim()}` : state.email.trim();
           const subject = encodeURIComponent(`【大鼻子之家】委託單存檔備案 ${orderId}（${modeLabel}）`);
@@ -3916,6 +4124,7 @@
 
         render();
         syncConfigFromCloud();
+        loadExternalStoreData();
       }
 
       if (document.readyState === 'loading') {
