@@ -2744,6 +2744,54 @@
 
         <!-- 分頁 4：委託單管理清單 -->
         <div id="adm-pane-orders" class="adm-pane hidden">
+          <!-- 🚢 智能開船效益推薦儀表板（僅管理員可見） -->
+          <div class="card form-stack" style="margin-bottom:18px;border:1.5px solid var(--amber-border);background:var(--bg-card);">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h3 style="font-size:15.5px;font-weight:900;color:var(--text-main);">🚢 智能開船效益與損益平衡推薦引擎</h3>
+                <p style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">自動統計本趟次「待發車／未結案」委託單之價值密度，建議最佳開船時機（僅管理員可見，絕不對前台曝光）</p>
+              </div>
+              <span id="adm-disp-badge" class="quota-pct-badge quota-pct-warn">分析中...</span>
+            </div>
+
+            <div class="grid-3">
+              <div class="subcard">
+                <div style="font-size:11.5px;font-weight:800;color:var(--text-muted);">本趟待發車總營收</div>
+                <div id="adm-disp-revenue" style="font-size:22px;font-weight:900;color:var(--text-main);margin-top:2px;">NT$ 0</div>
+                <div id="adm-disp-count-note" style="font-size:11px;color:var(--text-muted);margin-top:2px;">共 0 筆待發車委託單</div>
+              </div>
+              <div class="subcard">
+                <div style="font-size:11.5px;font-weight:800;color:var(--text-muted);">預估本趟淨利（扣開船成本）</div>
+                <div id="adm-disp-profit" style="font-size:22px;font-weight:900;color:var(--accent-gold);margin-top:2px;">NT$ 0</div>
+                <div id="adm-disp-cost-note" style="font-size:11px;color:var(--text-muted);margin-top:2px;">開船固定成本 $1,500</div>
+              </div>
+              <div class="subcard">
+                <div style="font-size:11.5px;font-weight:800;color:var(--text-muted);">目前空間裝載率</div>
+                <div id="adm-disp-load" style="font-size:22px;font-weight:900;color:var(--text-main);margin-top:2px;">0%</div>
+                <div id="adm-disp-pts-note" style="font-size:11px;color:var(--text-muted);margin-top:2px;">0 / 17.0 pt</div>
+              </div>
+            </div>
+
+            <div id="adm-disp-recommend-box" class="box-amber" style="font-size:12.5px;font-weight:800;line-height:1.55;">
+              正在計算本趟開船效益...
+            </div>
+
+            <div class="grid-3" style="padding-top:8px;border-top:1px dashed var(--border-card);">
+              <div>
+                <label for="adm-trip-fixed-cost" class="field-label">單趟開船固定成本 (NT$)</label>
+                <input type="number" id="adm-trip-fixed-cost" step="100" min="0" class="input-ctrl" />
+              </div>
+              <div>
+                <label for="adm-trip-target-profit" class="field-label">目標建議開船淨利 (NT$)</label>
+                <input type="number" id="adm-trip-target-profit" step="100" min="0" class="input-ctrl" />
+              </div>
+              <div>
+                <label for="adm-avg-margin-pct" class="field-label">單筆預估平均毛利率 (%)</label>
+                <input type="number" id="adm-avg-margin-pct" step="1" min="10" max="100" class="input-ctrl" />
+              </div>
+            </div>
+          </div>
+
           <div class="card form-stack">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
               <div>
@@ -3131,7 +3179,10 @@
         recvPhone: '0900-051-509',
         adminEmail: '',
         recvCvs: '全家金門大學店（店號：017538）',
-        recvIbox: '金城郵局 i郵箱（金門縣金城鎮民生路24號）'
+        recvIbox: '金城郵局 i郵箱（金門縣金城鎮民生路24號）',
+        tripFixedCost: 1500,
+        tripTargetProfit: 2000,
+        avgMarginPct: 55
       };
 
       function loadBackend() {
@@ -3824,7 +3875,10 @@
           recvPhone: $('adm-recv-phone').value.trim() || defaultCfg.recvPhone,
           adminEmail: $('adm-email').value.trim() || '',
           recvCvs: $('adm-recv-cvs').value.trim() || defaultCfg.recvCvs,
-          recvIbox: $('adm-recv-ibox').value.trim() || defaultCfg.recvIbox
+          recvIbox: $('adm-recv-ibox').value.trim() || defaultCfg.recvIbox,
+          tripFixedCost: Math.max(0, Number($('adm-trip-fixed-cost') ? $('adm-trip-fixed-cost').value : (backend.cfg.tripFixedCost ?? 1500))),
+          tripTargetProfit: Math.max(0, Number($('adm-trip-target-profit') ? $('adm-trip-target-profit').value : (backend.cfg.tripTargetProfit ?? 2000))),
+          avgMarginPct: Math.min(100, Math.max(10, Number($('adm-avg-margin-pct') ? $('adm-avg-margin-pct').value : (backend.cfg.avgMarginPct ?? 55))))
         };
       }
 
@@ -3860,53 +3914,108 @@
                 : `返台運費 +NT$ ${calc.returnTwFee}`
             );
           }
-          $('adm-sim-detail').innerHTML = `✅ <strong>試算明細拆解：</strong>${parts.join(' ＋ ')}`;
+          $('adm-sim-detail').innerHTML = parts.join(' ＋ ');
         }
       }
 
-      function updateAdminQuotaPreview(recalcMaxPts) {
+      function updateAdminQuotaPreview(autoCalcPts) {
         if (!activeSessionToken || !$('adm-max-pts')) return;
-        const draft = readDraftAdminCfg();
-        const volCap = Number(((draft.luggageL * draft.luggageW * draft.luggageH) / draft.volDivisor).toFixed(1));
-        const wtCap = Number(draft.luggageMaxWt.toFixed(1));
-        const rawConverted = Math.min(volCap, wtCap) * 0.85;
-        const convertedPts = Math.max(1, Number(rawConverted.toFixed(1)));
+        const l = Math.max(10, Number($('adm-luggage-l').value) || 60);
+        const w = Math.max(10, Number($('adm-luggage-w').value) || 42);
+        const h = Math.max(10, Number($('adm-luggage-h').value) || 26);
+        const maxWt = Math.max(1, Number($('adm-luggage-wt').value) || 23);
+        const divisor = Math.max(1000, Number($('adm-vol-divisor').value) || PRICING.VOL_DIVISOR_DEFAULT);
+        const volPts = Number(((l * w * h) / divisor).toFixed(1));
+        const recommendedPts = Math.max(1, Number(Math.min(volPts, maxWt).toFixed(1)));
 
-        if (recalcMaxPts) {
-          $('adm-max-pts').value = convertedPts;
-          draft.maxPts = convertedPts;
+        if ($('adm-auto-pts-badge')) {
+          $('adm-auto-pts-badge').textContent = `${recommendedPts.toFixed(1)} pt`;
+        }
+        if ($('adm-auto-pts-formula')) {
+          $('adm-auto-pts-formula').textContent =
+            `體積換算 (${l}×${w}×${h} ÷ ${divisor}) = ${volPts.toFixed(1)} pt ｜ 負重上限 = ${maxWt.toFixed(1)} pt → 取較小值上限 ${recommendedPts.toFixed(1)} pt`;
         }
 
-        const limitingFactor = volCap <= wtCap ? '箱體容積主導' : '預期負重主導';
-        $('adm-auto-pts-badge').textContent = `${convertedPts.toFixed(1)} pt（${limitingFactor}）`;
-        $('adm-auto-pts-formula').innerHTML =
-          `箱體容積換算上限 = <strong>${volCap.toFixed(1)} pt</strong>（${draft.luggageL}×${draft.luggageW}×${draft.luggageH} ÷ ${draft.volDivisor}）｜ 預期容許總負重 = <strong>${wtCap.toFixed(1)} pt</strong>（${wtCap.toFixed(1)} kg）<br>` +
-          `系統自動取兩者較嚴格上限並保留 15% 箱內堆疊緩衝 ➔ 換算為 <strong>${convertedPts.toFixed(1)} pt</strong>`;
+        if (autoCalcPts) {
+          $('adm-max-pts').value = recommendedPts;
+        }
 
-        const remPts = Math.max(0, Number((draft.maxPts - draft.usedPts).toFixed(1)));
-        const ptsPct = Math.max(0, Math.min(100, Math.round((remPts / draft.maxPts) * 100)));
+        const maxPts = Math.max(1, Number($('adm-max-pts').value) || recommendedPts);
+        const usedPts = Math.max(0, Number($('adm-used-pts').value) || 0);
+        const remainPts = Math.max(0, Number((maxPts - usedPts).toFixed(1)));
+        const remainPct = Math.max(0, Math.min(100, Math.round((remainPts / maxPts) * 100)));
 
-        $('adm-prev-pts-txt').textContent = `剩餘 ${remPts.toFixed(1)} / ${draft.maxPts.toFixed(1)} pt（前台顯示：剩餘 ${ptsPct}%）`;
-        $('adm-prev-pts-bar').style.width = `${ptsPct}%`;
-        $('adm-prev-pts-bar').className = `meter-fill ${ptsPct < 25 ? 'fill-over' : ptsPct <= 60 ? 'fill-warn' : 'fill-ok'}`;
+        if ($('adm-prev-pts-txt')) {
+          $('adm-prev-pts-txt').textContent = `剩餘 ${remainPts.toFixed(1)} / ${maxPts.toFixed(1)} pt（前台顯示：剩餘 ${remainPct}%）`;
+        }
+        if ($('adm-prev-pts-bar')) {
+          $('adm-prev-pts-bar').style.width = `${remainPct}%`;
+          $('adm-prev-pts-bar').className = `meter-fill ${remainPct < 25 ? 'fill-over' : remainPct <= 60 ? 'fill-warn' : 'fill-ok'}`;
+        }
       }
 
-      function switchAdminTab(tabKey) {
-        if (!activeSessionToken) return;
-        state.adminTab = tabKey;
+      function switchAdminTab(tab) {
+        state.adminTab = tab || 'pricing';
         document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.admTab === tabKey);
+          btn.classList.toggle('active', btn.dataset.admTab === state.adminTab);
         });
         document.querySelectorAll('.adm-pane').forEach((pane) => {
-          pane.classList.toggle('hidden', pane.id !== `adm-pane-${tabKey}`);
+          pane.classList.toggle('hidden', pane.id !== `adm-pane-${state.adminTab}`);
         });
-        if ($('admin-sticky-bar')) {
-          $('admin-sticky-bar').classList.toggle('hidden', tabKey === 'orders');
+        if (state.adminTab === 'orders') {
+          updateDispatchRecommendation();
+        }
+      }
+
+      function updateDispatchRecommendation() {
+        if (!activeSessionToken || !$('adm-disp-badge')) return;
+        const cfg = backend.cfg;
+        const fixedCost = Math.max(0, Number(cfg.tripFixedCost ?? 1500));
+        const targetProfit = Math.max(0, Number(cfg.tripTargetProfit ?? 2000));
+        const marginPct = Math.min(100, Math.max(10, Number(cfg.avgMarginPct ?? 55)));
+
+        const pendingOrders = backend.orders.filter((o) => o.status !== '已完成');
+        const totalRevenue = pendingOrders.reduce((sum, o) => sum + (Number(o.totalPrice) || 0), 0);
+        const grossProfit = Math.round(totalRevenue * (marginPct / 100));
+        const estNetProfit = grossProfit - fixedCost;
+
+        const maxPts = Math.max(1, Number(cfg.maxPts) || 17);
+        const usedPts = Math.max(0, Number(cfg.usedPts) || 0);
+        const loadPct = Math.min(100, Math.round((usedPts / maxPts) * 100));
+
+        $('adm-disp-revenue').textContent = `NT$ ${totalRevenue.toLocaleString()}`;
+        $('adm-disp-count-note').textContent = `共 ${pendingOrders.length} 筆待發車委託單（已排除結案）`;
+        $('adm-disp-profit').textContent = `${estNetProfit >= 0 ? '' : '-'}NT$ ${Math.abs(estNetProfit).toLocaleString()}`;
+        $('adm-disp-profit').style.color = estNetProfit < 0 ? '#e11d48' : estNetProfit >= targetProfit ? '#059669' : '#d97706';
+        $('adm-disp-cost-note').textContent = `毛利 $${grossProfit.toLocaleString()}（${marginPct}%）－ 開船成本 $${fixedCost.toLocaleString()}`;
+        $('adm-disp-load').textContent = `${loadPct}%`;
+        $('adm-disp-pts-note').textContent = `${usedPts.toFixed(1)} / ${maxPts.toFixed(1)} pt`;
+
+        const badge = $('adm-disp-badge');
+        const box = $('adm-disp-recommend-box');
+        if (estNetProfit >= targetProfit || loadPct >= 85) {
+          badge.textContent = '🟢 強烈建議開船';
+          badge.className = 'quota-pct-badge quota-pct-ok';
+          box.className = 'box-emerald';
+          box.innerHTML = `✅ <strong>強烈建議立即開船！</strong> 目前${estNetProfit >= targetProfit ? `預估淨利（NT$ ${estNetProfit.toLocaleString()}）已達目標門檻` : `裝載率已達 ${loadPct}%（即將額滿）`}，本趟跑起來最划算！`;
+        } else if (estNetProfit >= 0) {
+          const gap = targetProfit - estNetProfit;
+          badge.textContent = '🟡 可考慮開船';
+          badge.className = 'quota-pct-badge quota-pct-warn';
+          box.className = 'box-amber';
+          box.innerHTML = `⚠️ <strong>已達損益平衡（尚未達理想利潤）：</strong> 已覆蓋開船成本 NT$ ${fixedCost.toLocaleString()}，距離目標淨利還差 <strong>NT$ ${gap.toLocaleString()}</strong>。若有急件或已接近發車日可出發，否則建議再集 1～2 單。`;
+        } else {
+          const lossGap = Math.abs(estNetProfit);
+          badge.textContent = '🔴 暫緩開船（尚未回本）';
+          badge.className = 'quota-pct-badge quota-pct-low';
+          box.className = 'box-rose';
+          box.innerHTML = `⛔ <strong>建議暫緩開船：</strong> 目前預估淨利仍虧損 <strong>NT$ ${lossGap.toLocaleString()}</strong>，尚不足以覆蓋單趟開船成本（NT$ ${fixedCost.toLocaleString()}），建議繼續集貨（約需再增加營收 NT$ ${Math.ceil(lossGap / (marginPct / 100)).toLocaleString()} 即可回本）。`;
         }
       }
 
       function renderAdminOrders() {
         if (!activeSessionToken || !$('adm-order-tbody')) return;
+        updateDispatchRecommendation();
         $('adm-tab-order-badge').textContent = backend.orders.length;
         const filter = state.adminOrderFilter;
         const filteredOrders =
@@ -4030,6 +4139,9 @@
         $('adm-email').value = backend.cfg.adminEmail || '';
         $('adm-recv-cvs').value = backend.cfg.recvCvs;
         $('adm-recv-ibox').value = backend.cfg.recvIbox;
+        if ($('adm-trip-fixed-cost')) $('adm-trip-fixed-cost').value = backend.cfg.tripFixedCost ?? 1500;
+        if ($('adm-trip-target-profit')) $('adm-trip-target-profit').value = backend.cfg.tripTargetProfit ?? 2000;
+        if ($('adm-avg-margin-pct')) $('adm-avg-margin-pct').value = backend.cfg.avgMarginPct ?? 55;
 
         const dot = $('adm-dirty-dot');
         const txt = $('adm-dirty-text');
@@ -4080,17 +4192,22 @@
           'adm-wt-tier1', 'adm-wt-tier2', 'adm-wt-tier3', 'adm-oversize-fee',
           'adm-post-base', 'adm-post-per-kg',
           'adm-max-side', 'adm-max-sum', 'adm-max-single-wt',
-          'adm-recv-name', 'adm-recv-phone', 'adm-email', 'adm-recv-cvs', 'adm-recv-ibox'
+          'adm-recv-name', 'adm-recv-phone', 'adm-email', 'adm-recv-cvs', 'adm-recv-ibox',
+          'adm-trip-fixed-cost', 'adm-trip-target-profit', 'adm-avg-margin-pct'
         ];
         adminInputIds.forEach((id) => {
-          $(id).addEventListener('input', () => {
+          const el = $(id);
+          if (!el) return;
+          el.addEventListener('input', () => {
             runAdminSimulator();
             updateAdminQuotaPreview(false);
+            updateDispatchRecommendation();
             scheduleAutoSaveAdmin();
           });
-          $(id).addEventListener('change', () => {
+          el.addEventListener('change', () => {
             runAdminSimulator();
             updateAdminQuotaPreview(false);
+            updateDispatchRecommendation();
             autoSaveAndSyncAdmin(false);
           });
         });
