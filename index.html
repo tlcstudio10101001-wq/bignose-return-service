@@ -7,6 +7,9 @@
   <!-- 網站分頁圖示 (Favicon) 與手機主畫面圖示 -->
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
   <!-- 載入 Supabase 官方 JavaScript 客戶端（跨裝置雲端資料庫與 Auth 安全驗證） -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -1426,6 +1429,1302 @@
       color: var(--text-sub);
       white-space: nowrap;
     }
+    /* ==========================================================================
+       2. 大鼻子之家專屬「精工修復工坊」設計語言（Braun × Teenage Engineering × 溫潤牛皮紙工藝）
+       徹底擺脫千篇一律的 AI 藍黑圓角模板：溫潤棉紙/碳黑工作台、微點網格、細線規格表、等寬數字、焦糖橘紅標誌色
+       ========================================================================== */
+    :root,
+    html[data-theme="light"] {
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --bg-page: #f4efe6;
+      --bg-dot: rgba(42, 29, 21, 0.13);
+      --bg-header: rgba(244, 239, 230, 0.94);
+      --bg-card: #fdfbf7;
+      --bg-subcard: #f6f1e8;
+      --bg-input: #ffffff;
+      --border-card: #dcd4c6;
+      --border-strong: #231914;
+      --border-input: #c9bfb0;
+      --text-main: #1c1510;
+      --text-sub: #473b32;
+      --text-muted: #786a5e;
+      --accent-brand: #d9481e;
+      --accent-brand-soft: rgba(217, 72, 30, 0.1);
+      --accent-gold: #c2410c;
+      --accent-gold-bg: rgba(217, 72, 30, 0.1);
+      --shadow-card: 0 2px 0 rgba(28, 21, 16, 0.06), 0 10px 26px -14px rgba(28, 21, 16, 0.14);
+      --price-card-bg: #1c1510;
+      --price-card-border: #3a2d24;
+      --price-glow: 4px 4px 0 rgba(28, 21, 16, 0.14);
+      --amber-bg: #faf5eb;
+      --amber-border: #dcd4c6;
+      --amber-title: #9a3412;
+      --emerald-bg: #f3f8f5;
+      --emerald-border: #c5dfd0;
+      --emerald-title: #166534;
+      --rose-bg: #fdf4f3;
+      --rose-border: #f0c2bc;
+      --rose-title: #b91c1c;
+      --sky-bg: #f6f3ed;
+      --sky-border: #dcd4c6;
+      --sky-title: #292019;
+    }
+
+    html[data-theme="dark"] {
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --bg-page: #12100e;
+      --bg-dot: rgba(244, 239, 230, 0.075);
+      --bg-header: rgba(18, 16, 14, 0.92);
+      --bg-card: #1a1714;
+      --bg-subcard: #141210;
+      --bg-input: #110f0d;
+      --border-card: #302a24;
+      --border-strong: #e8e1d5;
+      --border-input: #3e3730;
+      --text-main: #f4efe6;
+      --text-sub: #c8bfb4;
+      --text-muted: #8e8377;
+      --accent-brand: #f06436;
+      --accent-brand-soft: rgba(240, 100, 54, 0.14);
+      --accent-gold: #f08a3e;
+      --accent-gold-bg: rgba(240, 100, 54, 0.14);
+      --shadow-card: inset 0 1px 0 rgba(255, 245, 230, 0.05), 0 14px 32px -14px rgba(0, 0, 0, 0.65);
+      --price-card-bg: #161310;
+      --price-card-border: #4a3d33;
+      --price-glow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      --amber-bg: #1e1915;
+      --amber-border: #382f27;
+      --amber-title: #f59e56;
+      --emerald-bg: #131c17;
+      --emerald-border: #243b2e;
+      --emerald-title: #6ee7b7;
+      --rose-bg: #221514;
+      --rose-border: #4a2623;
+      --rose-title: #fca5a5;
+      --sky-bg: #1c1916;
+      --sky-border: #332d27;
+      --sky-title: #f4efe6;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      background-image: radial-gradient(var(--bg-dot) 0.85px, transparent 0.85px);
+      background-size: 22px 22px;
+      background-attachment: fixed;
+    }
+
+    .container { max-width: 1120px; }
+
+    /* 刊頭式極簡工坊導覽列（去除泡泡膠囊堆砌，改以細線分欄資訊） */
+    .site-header {
+      background: var(--bg-header);
+      color: var(--text-main);
+      border-bottom: 1.5px solid var(--border-card);
+      box-shadow: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .header-inner { padding: 10px 0; gap: 12px; }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 2px 2px 0 rgba(28, 21, 16, 0.14);
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      gap: 6px;
+    }
+
+    .status-pill,
+    .cap-pill {
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-sub);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: #16a34a;
+      box-shadow: none;
+    }
+
+    .hdr-track-btn,
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-input);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .hdr-track-btn:hover,
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subcard);
+    }
+
+    /* 物理封箱膠帶風格優惠條 */
+    .promo-strip {
+      background: #1c1510;
+      color: #f4efe6;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-bottom: 1px solid #382e26;
+    }
+
+    html[data-theme="dark"] .promo-strip {
+      background: #241d17;
+      border-bottom-color: #3e342b;
+    }
+
+    .promo-strip-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 14px;
+      text-align: center;
+    }
+
+    .promo-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-brand);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .promo-strip strong {
+      font-family: var(--font-mono);
+      color: #f6b36b;
+      font-weight: 800;
+    }
+    .promo-sep { opacity: 0.35; }
+
+    .main-wrap { padding-top: 24px; }
+
+    /* ==========================================================================
+       AirPods 主力精工修復旗艦卡（工程規格單 × 實物藍圖線稿）
+       ========================================================================== */
+    .flagship-hero {
+      position: relative;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 5px 5px 0 rgba(28, 21, 16, 0.1);
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    html[data-theme="dark"] .flagship-hero {
+      border-color: #3d352d;
+      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.72);
+    }
+
+    .flagship-left {
+      padding: 34px 34px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border-card);
+    }
+
+    .flagship-right {
+      background: var(--bg-subcard);
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .flagship-hero {
+        grid-template-columns: 1fr;
+      }
+      .flagship-left {
+        padding: 24px 20px 22px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-card);
+      }
+      .flagship-right {
+        padding: 20px;
+      }
+    }
+
+    .flagship-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-brand);
+      margin-bottom: 12px;
+    }
+
+    .flagship-eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent-brand);
+    }
+
+    .flagship-title {
+      font-size: clamp(28px, 3.6vw, 38px);
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+      margin-bottom: 12px;
+    }
+
+    .flagship-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    /* 日系精工細線規格承諾表（取代一般綠色打勾條列） */
+    .flagship-spec-list {
+      list-style: none;
+      border-top: 1px solid var(--border-card);
+      margin-bottom: 24px;
+    }
+
+    .flagship-spec-list li {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-card);
+      font-size: 13px;
+      align-items: baseline;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .spec-val {
+      color: var(--text-main);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .flagship-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-shop-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 8px;
+      border: 1.5px solid #1c1510;
+      background: var(--accent-brand);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 3px 3px 0 #1c1510;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-shop-primary:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #1c1510;
+      filter: brightness(1.04);
+    }
+
+    .btn-shop-primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #1c1510;
+    }
+
+    html[data-theme="dark"] .btn-shop-primary {
+      border-color: #f4efe6;
+      box-shadow: 3px 3px 0 rgba(244, 239, 230, 0.25);
+    }
+
+    html[data-theme="dark"] .btn-shop-primary:hover {
+      box-shadow: 4px 4px 0 rgba(244, 239, 230, 0.35);
+    }
+
+    .flagship-meta-note {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* 右上：AirPods CAD 精工藍圖線稿盒（讓頁面擁有獨一無二的實物工坊辨識度） */
+    .cad-blueprint-box {
+      position: relative;
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      background: var(--bg-card);
+      padding: 14px 16px 12px;
+      overflow: hidden;
+    }
+
+    .cad-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .cad-status-dot {
+      color: var(--accent-brand);
+    }
+
+    .cad-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 118px;
+      color: var(--text-main);
+    }
+
+    /* 右下：兩張工業規格票卡式 SKU 選單 */
+    .sku-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .sku-card {
+      position: relative;
+      width: 100%;
+      min-height: auto;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-card);
+      background: var(--bg-card);
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .sku-card:hover {
+      border-color: var(--border-strong);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 rgba(28, 21, 16, 0.12);
+    }
+
+    html[data-theme="dark"] .sku-card:hover {
+      border-color: var(--accent-brand);
+      box-shadow: 3px 3px 0 rgba(240, 100, 54, 0.25);
+    }
+
+    .sku-card.sku-featured {
+      border-color: var(--accent-brand);
+      background: var(--bg-card);
+      box-shadow: 3px 3px 0 rgba(217, 72, 30, 0.16);
+    }
+
+    .sku-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .sku-code-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sku-card.sku-featured .sku-code-tag {
+      background: var(--accent-brand);
+      border-color: var(--accent-brand);
+      color: #ffffff;
+    }
+
+    .sku-name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sku-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .sku-hot-badge {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--accent-brand-soft);
+      border: 1px solid rgba(217, 72, 30, 0.35);
+      color: var(--accent-brand);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .sku-models {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .sku-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .sku-price {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .sku-card.sku-featured .sku-price {
+      color: var(--accent-brand);
+    }
+
+    .sku-price-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 480px) {
+      .sku-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .sku-right {
+        text-align: left;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border-card);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+    }
+
+    /* 三欄式建築感流程表（大字等寬序號 01 / 02 / 03 + 細線隔間，徹底跳脫圓圈數字套版） */
+    .flow-strip {
+      margin-top: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow: hidden;
+    }
+
+    @media (max-width: 720px) {
+      .flow-strip { grid-template-columns: 1fr; }
+    }
+
+    .flow-step {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-right: 1px solid var(--border-card);
+    }
+
+    .flow-step:last-child { border-right: none; }
+
+    @media (max-width: 720px) {
+      .flow-step {
+        border-right: none;
+        border-bottom: 1px solid var(--border-card);
+      }
+      .flow-step:last-child { border-bottom: none; }
+    }
+
+    .flow-step-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .flow-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-brand);
+      letter-spacing: 0.04em;
+    }
+
+    .flow-step-copy strong {
+      display: inline;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .flow-step-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* 次要服務貨架：編號型錄卡 */
+    .secondary-section {
+      margin-top: 30px;
+    }
+
+    .section-head-clean {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-card);
+    }
+
+    .section-head-clean h2 {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .section-head-clean > span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .secondary-grid { grid-template-columns: 1fr; }
+    }
+
+    .secondary-card {
+      width: 100%;
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .secondary-card:hover {
+      border-color: var(--border-strong);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 rgba(28, 21, 16, 0.1);
+    }
+
+    .secondary-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .secondary-card-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sec-icon-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .secondary-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .mode-price-pill {
+      font-family: var(--font-mono);
+      border-radius: 5px;
+      font-size: 12px;
+      padding: 3px 8px;
+    }
+
+    .secondary-card-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    .secondary-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-card);
+    }
+
+    /* 收合式寄件須知 */
+    .rules-accordion {
+      margin-top: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+
+    .rules-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .rules-accordion summary::-webkit-details-marker { display: none; }
+
+    .rules-accordion summary > span:last-child {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rules-accordion-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-card);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .rules-accordion-body { grid-template-columns: 1fr; }
+    }
+
+    .rule-clean-item {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .rule-clean-item strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .store-footer {
+      margin-top: 28px;
+      padding: 16px 2px 0;
+      border-top: 1.5px solid var(--border-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 結帳工作區一致的工坊方正細線語言 */
+    .card {
+      border-radius: 10px;
+    }
+
+    .box-sky, .box-amber, .box-emerald, .box-rose {
+      border-radius: 8px;
+      border: 1px solid var(--border-card);
+    }
+
+    .box-sky     { background: var(--sky-bg);     border-left: 3px solid var(--border-strong); }
+    .box-amber   { background: var(--amber-bg);   border-left: 3px solid var(--accent-brand); }
+    .box-emerald { background: var(--emerald-bg); border-left: 3px solid #16a34a; }
+    .box-rose    { background: var(--rose-bg);    border-left: 3px solid #dc2626; border-color: var(--rose-border); }
+
+    .ap-tier-picker {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .ap-tier-picker { grid-template-columns: 1fr; }
+    }
+
+    .ap-tier-card {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-card);
+      background: var(--bg-card);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .ap-tier-card:hover { border-color: var(--border-strong); }
+
+    .ap-tier-card.active {
+      border-color: var(--accent-brand);
+      box-shadow: 3px 3px 0 rgba(217, 72, 30, 0.18);
+    }
+
+    details.summary-accordion {
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--bg-subcard);
+    }
+
+    details.summary-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.summary-accordion summary::-webkit-details-marker { display: none; }
+
+    details.summary-accordion .summary-preview-box {
+      margin-top: 8px;
+      border: none;
+      padding: 8px 2px 2px;
+      background: transparent;
+    }
+
+    .price-spotlight {
+      border-width: 1.5px;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .price-big {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      color: #f6b36b;
+      text-shadow: none;
+    }
+
+    .wizard-progress {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .quota-board {
+      margin-top: 0;
+      margin-bottom: 16px;
+      padding: 16px 18px;
+    }
+
+    .btn {
+      border-radius: 8px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease, border-color 0.14s ease;
+    }
+    .btn-gold-solid {
+      background: var(--accent-brand);
+      color: #ffffff;
+      border: 1.5px solid #1c1510;
+      box-shadow: 2px 2px 0 rgba(28, 21, 16, 0.22);
+    }
+    .btn-gold-solid:hover {
+      filter: brightness(1.06);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 rgba(28, 21, 16, 0.28);
+    }
+    html[data-theme="dark"] .btn-gold-solid {
+      border-color: rgba(244, 239, 230, 0.35);
+    }
+
+    /* ==========================================================================
+       3. 深層頁面全站貫徹（Step 2/3 表單、容量儀表、所有彈窗、管理後台全螢幕介面）
+       徹底消除任何殘留的舊版藍灰／亮黃／泡泡圓角風格
+       ========================================================================== */
+
+    /* 步驟進度條與標籤 */
+    .wizard-step-pill {
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border-card);
+      background: var(--bg-subcard);
+      color: var(--text-muted);
+    }
+
+    .wizard-step-pill.done {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-title);
+    }
+
+    .wizard-step-pill.active {
+      background: #1c1510;
+      border-color: #1c1510;
+      color: #f4efe6;
+    }
+
+    html[data-theme="dark"] .wizard-step-pill.active {
+      background: var(--accent-brand);
+      border-color: var(--accent-brand);
+      color: #ffffff;
+    }
+
+    .step-badge,
+    .rules-tag {
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      background: var(--accent-brand-soft);
+      color: var(--accent-brand);
+      border: 1px solid rgba(217, 72, 30, 0.3);
+    }
+
+    .step-title {
+      font-weight: 900;
+      letter-spacing: -0.015em;
+    }
+
+    /* 全站表單元件（精工方正輸入框與訊號橘紅焦點環） */
+    .input-ctrl,
+    .select-ctrl,
+    .textarea-ctrl {
+      border-radius: 6px;
+      border: 1px solid var(--border-input);
+      background: var(--bg-input);
+      color: var(--text-main);
+    }
+
+    .input-ctrl:focus,
+    .select-ctrl:focus,
+    .textarea-ctrl:focus {
+      border-color: var(--accent-brand);
+      box-shadow: 0 0 0 3px var(--accent-brand-soft);
+    }
+
+    .weight-slider {
+      accent-color: var(--accent-brand);
+    }
+
+    .preset-btn,
+    .tag-btn {
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+      color: var(--text-sub);
+    }
+
+    .preset-btn:hover,
+    .tag-btn:hover {
+      border-color: var(--accent-brand);
+      color: var(--accent-brand);
+      background: var(--accent-brand-soft);
+    }
+
+    .check-card {
+      border-radius: 8px;
+      border: 1px solid var(--border-card);
+      background: var(--bg-subcard);
+    }
+
+    .check-card:hover {
+      border-color: var(--accent-brand);
+    }
+
+    .check-card input[type="checkbox"] {
+      accent-color: var(--accent-brand);
+    }
+
+    details.warranty-box {
+      border-radius: 8px;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-left: 3px solid #16a34a;
+    }
+
+    /* 儀表與容量看板（等寬數字＋工坊儀器質感） */
+    .meter-box,
+    .quota-axis-card {
+      border-radius: 8px;
+      border: 1px solid var(--border-card);
+    }
+
+    .quota-remain-val {
+      font-family: var(--font-mono);
+      letter-spacing: -0.02em;
+    }
+
+    .quota-pct-badge {
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .quota-track-lg,
+    .meter-track {
+      border-radius: 4px;
+    }
+
+    .quota-fill-preview {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(217, 72, 30, 0.85),
+        rgba(217, 72, 30, 0.85) 5px,
+        rgba(240, 100, 54, 0.4) 5px,
+        rgba(240, 100, 54, 0.4) 10px
+      );
+    }
+
+    /* 右側價格摘要與全站按鈕統一 */
+    .price-label-gold,
+    .price-caption,
+    .mode-pill-dark {
+      font-family: var(--font-mono);
+      color: #f6b36b;
+    }
+
+    .mode-pill-dark {
+      border-radius: 4px;
+      background: rgba(244, 239, 230, 0.1);
+      border: 1px solid rgba(244, 239, 230, 0.16);
+    }
+
+    .compliance-pill,
+    .fee-pill {
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .fee-pill {
+      background: rgba(240, 100, 54, 0.18);
+      border-color: rgba(240, 100, 54, 0.42);
+      color: #fcd5b5;
+    }
+
+    .btn-primary {
+      background: #166534;
+      color: #ffffff;
+      border: 1.5px solid #14532d;
+      box-shadow: 2px 2px 0 rgba(20, 83, 45, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #15803d;
+      transform: translate(-1px, -1px);
+    }
+
+    .btn-dark {
+      background: #1c1510;
+      color: #f4efe6;
+      border: 1px solid #3a2d24;
+    }
+
+    .btn-dark:hover {
+      background: #2b211a;
+      border-color: var(--accent-brand);
+    }
+
+    .btn-gold-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-gold-outline:hover {
+      background: var(--bg-subcard);
+      border-color: var(--accent-brand);
+      color: var(--accent-brand);
+    }
+
+    /* 所有彈窗與 Toast（補填單號／建單成功／管理員登入） */
+    .modal-backdrop {
+      background: rgba(18, 16, 14, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .modal-box {
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 6px 6px 0 rgba(28, 21, 16, 0.22);
+    }
+
+    html[data-theme="dark"] .modal-box {
+      border-color: #4a3f35;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.75);
+    }
+
+    .toast-banner {
+      border-radius: 8px;
+      background: #1c1510;
+      color: #f4efe6;
+      border: 1.5px solid var(--accent-brand);
+      font-family: var(--font-mono);
+      box-shadow: 4px 4px 0 rgba(28, 21, 16, 0.35);
+    }
+
+    /* ==========================================================================
+       4. 大鼻子管理後台全螢幕介面（100% 同步精工修復工坊風格）
+       ========================================================================== */
+    .admin-fullscreen {
+      background-color: var(--bg-page);
+      background-image: radial-gradient(var(--bg-dot) 0.85px, transparent 0.85px);
+      background-size: 22px 22px;
+      background-attachment: fixed;
+    }
+
+    .admin-fullscreen .card {
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .admin-tab-btn {
+      border-radius: 8px;
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-weight: 800;
+      padding: 12px 14px;
+    }
+
+    .admin-tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .admin-tab-btn.active {
+      background: #1c1510;
+      border-color: #1c1510;
+      color: #f4efe6;
+      box-shadow: 3px 3px 0 rgba(217, 72, 30, 0.35);
+    }
+
+    html[data-theme="dark"] .admin-tab-btn.active {
+      background: var(--accent-brand);
+      border-color: var(--accent-brand);
+      color: #ffffff;
+      box-shadow: 3px 3px 0 rgba(244, 239, 230, 0.16);
+    }
+
+    .adm-section-head {
+      border-bottom: 1.5px solid var(--border-card);
+    }
+
+    .adm-field-group {
+      border-radius: 8px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+    }
+
+    .adm-unit-badge {
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-muted);
+    }
+
+    .filter-chip {
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-sub);
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+    }
+
+    .filter-chip.active {
+      background: #1c1510;
+      border-color: #1c1510;
+      color: #f4efe6;
+    }
+
+    html[data-theme="dark"] .filter-chip.active {
+      background: var(--accent-brand);
+      border-color: var(--accent-brand);
+      color: #ffffff;
+    }
+
+    table.order-table {
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table.order-table th {
+      background: var(--bg-subcard);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      border-bottom: 1.5px solid var(--border-card);
+    }
+
+    table.order-table tr:hover td {
+      background: var(--bg-subcard);
+    }
+
+    .admin-sticky-bar {
+      background: #1c1510;
+      color: #f4efe6;
+      border-top: 1.5px solid #3a2d24;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .dirty-indicator {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #d6cdc2;
+    }
+
+    .dirty-dot.unsaved {
+      background: var(--accent-brand);
+      box-shadow: 0 0 10px var(--accent-brand);
+    }
   </style>
   <script>
     (function () {
@@ -1440,15 +2739,14 @@
 </head>
 <body>
 
-  <!-- 頂部導覽列 -->
+  <!-- 頂部電商導覽列 -->
   <header class="site-header">
     <div class="container header-inner">
       <div id="brand-secret-trigger" class="brand-trigger" title="大鼻子之家">
-        <img src="logo.png" alt="BN Express" class="brand-logo" onerror="this.style.display='none'" />
-        <span class="brand-badge">大鼻子之家</span>
+        <img src="logo.png" alt="大鼻子之家" class="brand-logo" onerror="this.style.display='none'" />
         <div>
-          <h1 class="brand-title">金門跨境逆物流代發・AirPods 專業代送修</h1>
-          <div class="brand-sub">電商逆物流退換貨代發｜金門代收發據點・AirPods 雙耳全套一口價</div>
+          <h1 class="brand-title">大鼻子之家</h1>
+          <div class="brand-sub">AirPods 專業代送修・金門跨境逆物流</div>
         </div>
       </div>
 
@@ -1458,6 +2756,9 @@
           <span id="hdr-ship-date">預定集貨發車：計算中</span>
         </span>
         <span id="hdr-cap-badge" class="cap-pill">本趟剩餘容量 80%</span>
+        <button type="button" id="btn-open-track-modal" class="hdr-track-btn">
+          📦 補填／修改單號
+        </button>
         <button type="button" id="btn-theme-toggle" class="theme-btn" aria-label="切換深淺色模式">
           <span id="icon-theme">🌙</span>
           <span id="lbl-theme">深色模式</span>
@@ -1466,101 +2767,51 @@
     </div>
   </header>
 
+  <!-- 簡潔單行優惠公告條 -->
+  <div class="promo-strip" role="region" aria-label="試營運期間限定優惠">
+    <div class="promo-strip-inner">
+      <span class="promo-tag">試營運特惠 12/18–2027/01/02</span>
+      <span>AirPods 標準版 <strong>$1,299</strong>・Pro 版 <strong>$1,699</strong></span>
+      <span class="promo-sep">|</span>
+      <span>跨境退貨 <strong>$99 起</strong>・雙向換貨 <strong>$199 起</strong></span>
+    </div>
+  </div>
+
   <!-- 主內容區 -->
   <main class="container main-wrap">
 
-    <!-- 🎄 聖誕跨年試營運破盤優惠橫幅（預覽版） -->
-    <section class="xmas-banner" aria-label="聖誕跨年試營運優惠活動">
-      <div>
-        <span class="xmas-badge">🎄 12/18 ～ 2027/01/02 期間限定</span>
-        <h2 class="xmas-title">聖誕跨年・試營運破盤誠意價</h2>
-        <p class="xmas-sub">不合心意的貨不留到明年，AirPods 煥然一新迎新春！</p>
+    <!-- 層層遞進：步驟進度導覽條（進入選購流程後顯示） -->
+    <div id="wizard-progress-bar" class="wizard-progress hidden">
+      <button type="button" id="btn-wizard-back-top" class="btn btn-mini" style="background:var(--bg-subcard);color:var(--text-sub);border:1px solid var(--border-input);">
+        ← 返回商店首頁
+      </button>
+      <div class="wizard-steps">
+        <span id="wstep-1" class="wizard-step-pill done">1. 選擇服務</span>
+        <span>➔</span>
+        <span id="wstep-2" class="wizard-step-pill active">2. 選擇規格與取件</span>
+        <span>➔</span>
+        <span id="wstep-3" class="wizard-step-pill">3. 安全切結與下單</span>
       </div>
-      <div class="xmas-deals">
-        <div class="xmas-chip">
-          <div class="xmas-chip-label">📦 一般逆物流退貨</div>
-          <div class="xmas-chip-price"><s>$150</s>NT$ 99 起</div>
-        </div>
-        <div class="xmas-chip">
-          <div class="xmas-chip-label">🔄 售後雙向換貨</div>
-          <div class="xmas-chip-price"><s>$280</s>NT$ 199 起</div>
-        </div>
-        <div class="xmas-chip">
-          <div class="xmas-chip-label">🎧 AirPods 標準版</div>
-          <div class="xmas-chip-price"><s>$1,499</s>$1,299</div>
-        </div>
-        <div class="xmas-chip">
-          <div class="xmas-chip-label">🎧 AirPods Pro 版</div>
-          <div class="xmas-chip-price"><s>$1,999</s>$1,699</div>
-        </div>
-      </div>
-    </section>
+    </div>
 
-    <!-- 頂部：寄件前必讀四大鐵則 -->
-    <section class="card">
-      <div class="rules-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="rules-tag">🛡️ 服務流程與四大鐵則</span>
-          <span style="font-size:12px;color:var(--text-muted);font-weight:600;">① 先免費試算估價 ➔ ② 確定要辦再寄件拿單號 ➔ ③ 填入單號正式下單</span>
-        </div>
-        <div style="font-size:12px;font-weight:800;color:var(--text-sub);">
-          金門代收發據點：全家金門大學店 (017538) ／ 金城郵局 i郵箱
-        </div>
-      </div>
-
-      <div class="rules-grid">
-        <div class="box-rose rule-item">
-          <span class="rule-icon">💳</span>
-          <div>
-            <div class="rule-title" style="color:var(--rose-title);">1. 運費自付・拒收到付</div>
-            <p class="rule-desc">台灣端寄往金門代收發據點須先付清運費，一律拒收貨到付款／到付件。</p>
-          </div>
-        </div>
-
-        <div class="box-sky rule-item">
-          <span class="rule-icon">🪪</span>
-          <div>
-            <div class="rule-title" style="color:var(--sky-title);">2. 超商僅收全家・可選宅配</div>
-            <p class="rule-desc">返台超商統一僅收「全家便利商店」（無 7-11／萊爾富／OK），亦可選「i郵箱」或「郵局宅配到府」（依重量計費）。</p>
-          </div>
-        </div>
-
-        <div class="box-amber rule-item">
-          <span class="rule-icon">🚫</span>
-          <div>
-            <div class="rule-title" style="color:var(--amber-title);">3. 嚴禁違禁品與標準箱型上限</div>
-            <p class="rule-desc">禁收行動電源、純鋰電池、電子煙油、食品、茶葉、保健膠囊、粉狀／液體與毒品；單件限 <strong>≤<span id="rule-side-val">45</span>cm</strong>、三邊 <strong>≤<span id="rule-sum-val">90</span>cm</strong>、限重 <strong>≤<span id="rule-wt-val">8</span>kg</strong>。</p>
-          </div>
-        </div>
-
-        <div class="box-emerald rule-item">
-          <span class="rule-icon">🧮</span>
-          <div>
-            <div class="rule-title" style="color:var(--emerald-title);">4. 先試算估價・再寄件填單號</div>
-            <p class="rule-desc">先點下方業務免費試算費用與規格，<strong>確定要委託時再去寄件</strong>，回來填入「寄件／郵件編號」即可一次正式下單！</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 高可視化「當趟次剩餘容量百分比」看板 -->
-    <section class="card quota-board" aria-label="當趟次跨境逆物流剩餘容量百分比看板">
+    <!-- 當趟次容量看板（預設僅於電商退換貨計重模式或空間不足時顯示，不在首屏干擾 AirPods 選購） -->
+    <section id="quota-board-section" class="card quota-board hidden" aria-label="當趟次跨境逆物流剩餘容量百分比看板">
       <div class="quota-board-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="rules-tag">📊 當趟次剩餘容量看板</span>
-          <span style="font-size:12.5px;font-weight:900;color:var(--text-main);">
-            預定集貨發車日：<span id="qb-ship-date" style="color:var(--accent-gold);">計算中</span>
+          <span class="rules-tag">📊 當趟次裝載空間</span>
+          <span style="font-size:12.5px;font-weight:800;color:var(--text-main);">
+            預定發車日：<span id="qb-ship-date" style="color:var(--accent-gold);">計算中</span>
           </span>
         </div>
-        <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);">
-          依包裹尺寸體積與實際重量自動換算本趟次裝載空間佔比
+        <div style="font-size:11.5px;font-weight:600;color:var(--text-muted);">
+          依包裹尺寸與實重即時試算本趟空間佔比
         </div>
       </div>
 
       <div class="quota-dual-grid">
         <div class="quota-axis-card">
           <div class="quota-axis-top">
-            <span class="quota-axis-title">🚀 本趟次剩餘可收件空間比例</span>
+            <span class="quota-axis-title">本趟剩餘可收件空間</span>
             <span id="qb-pts-badge" class="quota-pct-badge quota-pct-ok">剩餘 80%（充裕）</span>
           </div>
           <div class="quota-big-nums">
@@ -1579,7 +2830,7 @@
 
         <div class="quota-axis-card">
           <div class="quota-axis-top">
-            <span class="quota-axis-title">📦 本筆委託預計佔用空間比例</span>
+            <span class="quota-axis-title">本筆預計佔用空間</span>
             <span id="qb-calc-type-badge" class="quota-pct-badge quota-pct-ok">實重主導型</span>
           </div>
           <div class="quota-big-nums">
@@ -1588,96 +2839,240 @@
           </div>
           <div style="font-size:12px;color:var(--text-sub);line-height:1.5;background:var(--bg-card);padding:8px 10px;border-radius:10px;border:1px solid var(--border-card);">
             <div id="qb-vol-compare-line">體積換算重 = <strong>1.00 kg</strong> ｜ 實際重量 = <strong>0.80 kg</strong></div>
-            <div id="qb-charge-wt-line" style="margin-top:2px;color:var(--text-muted);font-size:11px;">系統自動取尺寸體積與實際重量較大者計算本趟裝載空間佔比（AirPods 超輕量小件幾乎不占空間）。</div>
+            <div id="qb-charge-wt-line" style="margin-top:2px;color:var(--text-muted);font-size:11px;">取體積重與實重較大者計費與計算裝載空間。</div>
           </div>
         </div>
       </div>
 
       <div id="qb-full-alert" class="box-rose hidden" style="margin-top:12px;">
-        <div style="font-size:13px;font-weight:900;color:var(--rose-title);">
+        <div style="font-size:13px;font-weight:800;color:var(--rose-title);">
           ⛔ 本趟次剩餘空間不足或已額滿（目前無法送出本筆委託）
         </div>
-        <div id="qb-full-reason" style="font-size:12px;color:var(--text-sub);margin-top:4px;font-weight:700;"></div>
+        <div id="qb-full-reason" style="font-size:12px;color:var(--text-sub);margin-top:4px;font-weight:600;"></div>
       </div>
     </section>
 
-    <!-- 層層遞進：步驟進度導覽條 -->
-    <div id="wizard-progress-bar" class="wizard-progress hidden">
-      <button type="button" id="btn-wizard-back-top" class="btn btn-mini" style="background:var(--bg-subcard);color:var(--text-sub);border:1px solid var(--border-input);">
-        ← 返回重選服務
-      </button>
-      <div class="wizard-steps">
-        <span id="wstep-1" class="wizard-step-pill done">1. 選擇服務</span>
-        <span>➔</span>
-        <span id="wstep-2" class="wizard-step-pill active">2. 試算估價與規格</span>
-        <span>➔</span>
-        <span id="wstep-3" class="wizard-step-pill">3. 安全切結與填單號下單</span>
-      </div>
-    </div>
+    <!-- 第 1 層：主力電商商店首頁（AirPods 為主力旗艦，電商退換貨安靜置於下方次要貨架） -->
+    <section id="wizard-layer-1" aria-label="大鼻子之家服務總覽">
 
-    <!-- 第 1 層：三大核心業務入口大卡片（預設顯示，點擊後進入下一層試算） -->
-    <section id="wizard-layer-1" aria-label="請選擇您要試算與辦理的核心業務">
-      <div style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <h2 style="font-size:18px;font-weight:900;color:var(--text-main);">👇 請先選擇服務項目進行「免費試算估價」（確定要辦再寄件）</h2>
-        <span style="font-size:12px;font-weight:700;color:var(--text-muted);">共 3 大核心業務・分步引導透明計價</span>
-      </div>
-
-      <div class="hero-mode-grid">
-        <button type="button" class="hero-mode-card" data-enter-mode="return">
+      <!-- 主力旗艦商品：AirPods 專業代送修（工坊規格表 × CAD 線稿藍圖） -->
+      <div class="flagship-hero">
+        <div class="flagship-left">
           <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span class="hero-mode-card-icon">📦</span>
-              <span id="hero-pill-return" class="mode-price-pill">NT$ 150 起</span>
-            </div>
-            <div class="hero-mode-card-title">一般電商逆物流退貨</div>
-            <p class="hero-mode-card-desc">台灣寄金門 ➔ 100% 拆檢錄影（原盒完整背書）➔ 代發大陸賣家退貨地址（含 1kg / 60cm 內）。</p>
+            <span class="flagship-eyebrow">FLAGSHIP // 01 · 主力精工代送修</span>
+            <h2 class="flagship-title">AirPods 專業代送修</h2>
+            <p class="flagship-desc">
+              左耳＋右耳＋充電倉全套一口價修到好。不論續航衰退、雜音破音或單耳無聲，都不分項目加價；單耳故障時，另一耳免費包含全新電池整新與全機深度清潔。
+            </p>
+            <ul class="flagship-spec-list">
+              <li>
+                <span class="spec-key">ALL-IN-ONE</span>
+                <span class="spec-val">一口價已含跨境往返與返台全家／i郵箱運費</span>
+              </li>
+              <li>
+                <span class="spec-key">WARRANTY</span>
+                <span class="spec-val">完修享 90 天非人為保固・開箱完修全程錄影核對序號</span>
+              </li>
+              <li>
+                <span class="spec-key">NO-FIX FEE</span>
+                <span class="spec-val">判定無法修復免檢測費，原件寄回僅收基本物流工本費</span>
+              </li>
+            </ul>
           </div>
-          <div class="hero-mode-card-cta">
-            <span>進入試算退貨費用</span>
-            <span>→</span>
-          </div>
-        </button>
 
-        <button type="button" class="hero-mode-card" data-enter-mode="exchange">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span class="hero-mode-card-icon">🔄</span>
-              <span id="hero-pill-exchange" class="mode-price-pill">NT$ 280 起</span>
-            </div>
-            <div class="hero-mode-card-title">售後雙向換貨</div>
-            <p class="hero-mode-card-desc">退回大陸賣家更換新品 ➔ 集貨帶回金門並寄返台灣全家／i郵箱／郵局宅配到府。</p>
+          <div class="flagship-actions">
+            <button type="button" class="btn-shop-primary hero-mode-card" data-enter-mode="airpods" data-preset-tier="pro">
+              預約 AirPods 送修 →
+            </button>
+            <span class="flagship-meta-note">NT$ <strong id="hero-pill-airpods">1,499 / 1,999</strong></span>
           </div>
-          <div class="hero-mode-card-cta">
-            <span>進入試算換貨費用</span>
-            <span>→</span>
-          </div>
-        </button>
-
-        <button type="button" class="hero-mode-card" data-enter-mode="airpods">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span class="hero-mode-card-icon">🎧</span>
-              <span id="hero-pill-airpods" class="mode-price-pill">1,499 / 1,999</span>
-            </div>
-            <div class="hero-mode-card-title">AirPods 專業代送修</div>
-            <p class="hero-mode-card-desc">雙耳＋充電倉全套一口價修到好・<strong>單耳故障另一耳免費整新電池與清潔</strong>・享 90 天保固。</p>
-          </div>
-          <div class="hero-mode-card-cta">
-            <span>進入試算與預約送修</span>
-            <span>→</span>
-          </div>
-        </button>
-      </div>
-
-      <!-- 備用入口：低調提供修改／補填單號 -->
-      <div class="backup-track-bar">
-        <div style="font-size:12.5px;color:var(--text-sub);font-weight:700;">
-          💡 流程：<strong>先免費試算估價</strong> ➔ 確定委託後再寄件拿單號 ➔ 填入寄件編號正式下單。若先前已建單需修改單號：
         </div>
-        <button type="button" id="btn-open-track-modal" class="btn btn-mini" style="background:var(--bg-subcard);color:var(--text-sub);border:1px solid var(--border-input);">
-          ✏️ 修改／補填寄件單號
-        </button>
+
+        <div class="flagship-right">
+          <!-- 精工 CAD 藍圖線稿：建立獨一無二的實體維修工坊辨識度 -->
+          <div class="cad-blueprint-box" aria-hidden="true">
+            <div class="cad-head">
+              <span>BN-LAB // AIRPODS FULL-SET OVERHAUL</span>
+              <span class="cad-status-dot">● L + R + CASE</span>
+            </div>
+            <svg class="cad-svg" viewBox="0 0 420 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- 背景精細刻度尺 -->
+              <path d="M12 104H408" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>
+              <path d="M12 100V108M110 102V106M210 100V108M310 102V106M408 100V108" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+
+              <!-- 左耳線稿 -->
+              <g transform="translate(36, 16)">
+                <path d="M22 4C11 4 4 11 4 21C4 31 11 37 19 37H24V72C24 75 26.5 77 29.5 77C32.5 77 35 75 35 72V22C35 11 30 4 22 4Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.04"/>
+                <rect x="12" y="16" width="5" height="9" rx="2.5" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+                <path d="M26 70H33" stroke="#D9481E" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="29.5" cy="48" r="2.2" fill="#D9481E"/>
+              </g>
+
+              <!-- 標註線：左耳電池 -->
+              <path d="M74 64H118" stroke="#D9481E" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+              <text x="122" y="61" fill="currentColor" fill-opacity="0.72" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">L+R BATTERY</text>
+              <text x="122" y="72" fill="currentColor" fill-opacity="0.46" font-family="sans-serif" font-size="8.5">雙耳平衡換新電池</text>
+
+              <!-- 中央充電倉線稿 -->
+              <g transform="translate(206, 18)">
+                <rect x="0" y="0" width="84" height="68" rx="18" stroke="currentColor" stroke-width="1.7" fill="currentColor" fill-opacity="0.04"/>
+                <path d="M0 24H84" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                <rect x="28" y="21" width="28" height="6" rx="3" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.1"/>
+                <circle cx="42" cy="40" r="2.6" fill="#16A34A"/>
+                <path d="M35 68V72H49V68" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"/>
+              </g>
+
+              <!-- 右耳線稿 -->
+              <g transform="translate(342, 16)">
+                <path d="M17 4C28 4 35 11 35 21C35 31 28 37 20 37H15V72C15 75 12.5 77 9.5 77C6.5 77 4 75 4 72V22C4 11 9 4 17 4Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.04"/>
+                <rect x="22" y="16" width="5" height="9" rx="2.5" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+                <path d="M6 70H13" stroke="#D9481E" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="9.5" cy="48" r="2.2" fill="#D9481E"/>
+              </g>
+
+              <!-- 標註線：充電倉清潔 -->
+              <path d="M294 34H332" stroke="currentColor" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+              <text x="206" y="11" fill="currentColor" fill-opacity="0.52" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">CASE CLEAN + TEST</text>
+            </svg>
+          </div>
+
+          <div class="sku-stack" aria-label="選擇 AirPods 維修方案">
+            <button type="button" class="sku-card hero-mode-card" data-enter-mode="airpods" data-preset-tier="std">
+              <div class="sku-left">
+                <div class="sku-code-tag">STD</div>
+                <div>
+                  <div class="sku-name-row">
+                    <span class="sku-name">AirPods 標準版</span>
+                  </div>
+                  <div class="sku-models">支援 1 / 2 / 3 / 4 代（雙耳＋充電倉）</div>
+                </div>
+              </div>
+              <div class="sku-right">
+                <div class="sku-price">NT$ <span id="hero-ap-std-price">1,499</span></div>
+                <div class="sku-price-sub">選擇方案 →</div>
+              </div>
+            </button>
+
+            <button type="button" class="sku-card sku-featured hero-mode-card" data-enter-mode="airpods" data-preset-tier="pro">
+              <div class="sku-left">
+                <div class="sku-code-tag">PRO</div>
+                <div>
+                  <div class="sku-name-row">
+                    <span class="sku-name">AirPods Pro 旗艦版</span>
+                    <span class="sku-hot-badge">主力推薦</span>
+                  </div>
+                  <div class="sku-models">支援 Pro 1 / 2 / 3 代（雙耳＋充電倉）</div>
+                </div>
+              </div>
+              <div class="sku-right">
+                <div class="sku-price">NT$ <span id="hero-ap-pro-price">1,999</span></div>
+                <div class="sku-price-sub">選擇方案 →</div>
+              </div>
+            </button>
+          </div>
+        </div>
       </div>
+
+      <!-- 三欄式建築感流程表（01 / 02 / 03 等寬序號＋細線隔間） -->
+      <div class="flow-strip" aria-label="下單與送修三步驟">
+        <div class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">01</span>
+            <div class="flow-step-copy"><strong>線上選方案・免費試算</strong></div>
+          </div>
+          <p class="flow-step-desc">先選機型或規格確認總價，免先寄件、無隱藏費用。</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">02</span>
+            <div class="flow-step-copy"><strong>寄至金門代收據點</strong></div>
+          </div>
+          <p class="flow-step-desc">確定委託後，透過全家店到店或 i郵箱寄至金門據點（運費自付）。</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-head">
+            <span class="flow-num">03</span>
+            <div class="flow-step-copy"><strong>填入寄件編號正式下單</strong></div>
+          </div>
+          <p class="flow-step-desc">回填收據條碼即可完成建單，完修後寄返指定全家／i郵箱或宅配。</p>
+        </div>
+      </div>
+
+      <!-- 次要服務貨架：大陸電商跨境退換貨 -->
+      <div class="secondary-section">
+        <div class="section-head-clean">
+          <h2><span class="section-kicker">02–03 //</span> 其他服務・大陸電商跨境逆物流</h2>
+          <span>淘寶・京東・拼多多等平台退換貨代發</span>
+        </div>
+
+        <div class="secondary-grid">
+          <button type="button" class="secondary-card hero-mode-card" data-enter-mode="return">
+            <div>
+              <div class="secondary-card-top">
+                <div class="secondary-card-head-left">
+                  <span class="sec-icon-pill" aria-hidden="true">02</span>
+                  <span class="secondary-card-title">一般電商逆物流退貨</span>
+                </div>
+                <span id="hero-pill-return" class="mode-price-pill">NT$ 150 起</span>
+              </div>
+              <p class="secondary-card-desc">台灣寄金門 ➔ 全程拆檢錄影（保持原盒完整）➔ 代發大陸賣家退貨地址（含 1kg / 60cm 內）。</p>
+            </div>
+            <div class="secondary-card-foot">
+              <span>單向退貨代發試算</span>
+              <span>進入試算 →</span>
+            </div>
+          </button>
+
+          <button type="button" class="secondary-card hero-mode-card" data-enter-mode="exchange">
+            <div>
+              <div class="secondary-card-top">
+                <div class="secondary-card-head-left">
+                  <span class="sec-icon-pill" aria-hidden="true">03</span>
+                  <span class="secondary-card-title">售後雙向換貨</span>
+                </div>
+                <span id="hero-pill-exchange" class="mode-price-pill">NT$ 280 起</span>
+              </div>
+              <p class="secondary-card-desc">退回大陸賣家更換新品 ➔ 集貨帶回金門，再寄返您指定的全家門市、i郵箱或郵局宅配。</p>
+            </div>
+            <div class="secondary-card-foot">
+              <span>雙向換貨試算</span>
+              <span>進入試算 →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 寄件須知與禁運品規定（預設收合，避免資訊轟炸） -->
+      <details class="rules-accordion">
+        <summary>
+          <span>查看寄件須知、據點與禁運品規定（全家金門大學店 / 金城郵局 i郵箱）</span>
+          <span>展開 ▾</span>
+        </summary>
+        <div class="rules-accordion-body">
+          <div class="rule-clean-item">
+            <strong>1. 運費自付・拒收到付</strong>
+            台灣端寄往金門代收據點須先付清運費，一律拒收貨到付款／到付件。
+          </div>
+          <div class="rule-clean-item">
+            <strong>2. 返台通道說明</strong>
+            超商僅支援「全家便利商店」（無 7-11／萊爾富／OK），另可選 i郵箱或郵局宅配到府。
+          </div>
+          <div class="rule-clean-item">
+            <strong>3. 禁運品與包裹尺寸上限</strong>
+            禁收行動電源、純鋰電池、電子煙油、食品、茶葉、保健品、粉狀／液體與違禁品；單邊限 ≤<span id="rule-side-val">45</span>cm、三邊 ≤<span id="rule-sum-val">90</span>cm、限重 ≤<span id="rule-wt-val">8</span>kg。
+          </div>
+          <div class="rule-clean-item">
+            <strong>4. 金門代收發據點</strong>
+            全家金門大學店（017538）與金城郵局 i郵箱；完整收件名片可於結帳頁一鍵複製。
+          </div>
+        </div>
+      </details>
+
+      <footer class="store-footer">
+        <span>大鼻子之家 BN Express · AirPods 專業代送修與金門跨境逆物流</span>
+        <span>全程開箱錄影核對序號 · 透明一口價</span>
+      </footer>
+
     </section>
 
     <!-- 第 2、3 層：雙欄主作業區（進入服務後顯示） -->
@@ -1917,7 +3312,7 @@
               <div class="grid-3">
                 <select id="sel-ex-city" aria-label="返台縣市" class="select-ctrl"></select>
                 <select id="sel-ex-dist" aria-label="返台鄉鎮市區" class="select-ctrl"></select>
-                <input type="text" id="inp-ex-store-filter" placeholder="🔍 過濾店名或路名（選填）" class="input-ctrl" />
+                <input type="text" id="inp-ex-store-filter" placeholder="🔍 搜店名或路名" class="input-ctrl" />
               </div>
 
               <div id="box-ex-store-wrap">
@@ -1948,23 +3343,23 @@
 
             <div class="box-sky form-stack">
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-                <span style="font-size:13px;font-weight:900;color:var(--sky-title);">🎧 雙耳＋充電倉全套送修・一口價修到好（單耳故障另一耳免費整新電池＋清潔）</span>
-                <span class="rules-tag">一口價修到好・超輕量小件</span>
+                <span style="font-size:13px;font-weight:800;color:var(--text-main);">🎧 選擇送修等級（雙耳＋充電倉全套一口價）</span>
+                <span style="font-size:11.5px;font-weight:700;color:var(--emerald-title);">單耳故障另一耳免費換新電池＋清潔</span>
               </div>
 
-              <div class="grid-2">
-                <div class="card" style="padding:12px;">
-                  <div style="font-size:12px;font-weight:800;color:var(--text-sub);">標準版 AirPods（1 / 2 / 3 / 4 代）</div>
-                  <div style="font-size:18px;font-weight:900;color:var(--accent-gold);margin-top:2px;">NT$ <span id="lbl-ap-std-price">1,499</span> <span style="font-size:11px;font-weight:700;color:var(--text-muted);">/ 全套修到好</span></div>
-                </div>
-                <div class="card" style="padding:12px;">
-                  <div style="font-size:12px;font-weight:800;color:var(--text-sub);">Pro 旗艦版（AirPods Pro 1 / 2 / 3 代）</div>
-                  <div style="font-size:18px;font-weight:900;color:var(--accent-gold);margin-top:2px;">NT$ <span id="lbl-ap-pro-price">1,999</span> <span style="font-size:11px;font-weight:700;color:var(--text-muted);">/ 全套修到好</span></div>
-                </div>
+              <div class="ap-tier-picker">
+                <button type="button" class="ap-tier-card" data-ap-tier="std">
+                  <div style="font-size:12px;font-weight:700;color:var(--text-muted);">標準版（AirPods 1 / 2 / 3 / 4 代）</div>
+                  <div style="font-size:19px;font-weight:900;color:var(--accent-gold);margin-top:3px;">NT$ <span id="lbl-ap-std-price">1,499</span> <span style="font-size:11px;font-weight:600;color:var(--text-muted);">/ 全套</span></div>
+                </button>
+                <button type="button" class="ap-tier-card" data-ap-tier="pro">
+                  <div style="font-size:12px;font-weight:700;color:var(--text-muted);">Pro 旗艦版（AirPods Pro 1 / 2 / 3 代）</div>
+                  <div style="font-size:19px;font-weight:900;color:var(--accent-gold);margin-top:3px;">NT$ <span id="lbl-ap-pro-price">1,999</span> <span style="font-size:11px;font-weight:600;color:var(--text-muted);">/ 全套</span></div>
+                </button>
               </div>
 
-              <p style="font-size:12px;color:var(--text-sub);">
-                <strong>信譽承諾「一口價修到好＋雙耳平衡保養」：</strong>若只有單耳故障（如單耳電池老化、蓄電異常或無聲），<strong>另一耳免費包含全新電池整新與全機深度清潔服務</strong>，確保雙耳續航一致！不依故障項目分別加價，全機種統一採<strong>雙耳＋充電倉全套一口價修到好</strong>（已內含往返跨境與返台超商／i郵箱運費；若選郵局宅配到府則補宅配差額）。
+              <p style="font-size:12px;color:var(--text-muted);line-height:1.55;">
+                已內含跨境往返與返台全家／i郵箱運費（郵局宅配另補差額）；不分故障項目統一一口價，確保雙耳續航一致。
               </p>
             </div>
 
@@ -2039,7 +3434,7 @@
                 <div class="grid-3">
                   <select id="sel-ap-city" aria-label="返台縣市" class="select-ctrl"></select>
                   <select id="sel-ap-dist" aria-label="返台鄉鎮市區" class="select-ctrl"></select>
-                  <input type="text" id="inp-ap-store-filter" placeholder="🔍 過濾店名或路名（選填）" class="input-ctrl" />
+                  <input type="text" id="inp-ap-store-filter" placeholder="🔍 搜店名或路名" class="input-ctrl" />
                 </div>
                 <div id="box-ap-store-wrap">
                   <select id="sel-ap-store" aria-label="返台全家門市或i郵箱完整列表" class="select-ctrl"></select>
@@ -2147,18 +3542,18 @@
 
         <div class="price-spotlight">
           <div class="price-top-row">
-            <span class="price-label-gold">⚡ 即時費用試算焦點視窗</span>
+            <span class="price-label-gold">訂單費用摘要</span>
             <span id="badge-compliance" class="compliance-pill comp-pending">待完成資料確認</span>
           </div>
 
           <div class="price-hero-row">
             <div>
-              <div id="lbl-mode-tag" class="mode-pill-dark">一般電商逆物流退貨・含 1kg 與 60cm 內</div>
-              <div id="lbl-price-note" class="price-subnote">含金門拆檢錄影＋跨境逆物流專業代發</div>
+              <div id="lbl-mode-tag" class="mode-pill-dark">AirPods 專業代送修</div>
+              <div id="lbl-price-note" class="price-subnote">透明一口價・無隱藏費用</div>
             </div>
             <div class="price-amount-wrap">
-              <div id="lbl-price-caption" class="price-caption">應付代辦總額</div>
-              <div id="lbl-total-price" class="price-big">NT$ 150</div>
+              <div id="lbl-price-caption" class="price-caption">預估總額</div>
+              <div id="lbl-total-price" class="price-big">NT$ 1,499</div>
             </div>
           </div>
 
@@ -2170,71 +3565,64 @@
 
         <div class="card form-stack">
 
-          <div id="box-warnings" class="box-rose">
-            <div style="font-size:12.5px;font-weight:900;color:var(--rose-title);margin-bottom:6px;">
-              ⚠️ 確定下單前尚須完成以下資料確認：
-            </div>
-            <ul id="list-warnings" style="padding-left:18px;font-size:12px;color:var(--text-sub);display:flex;flex-direction:column;gap:4px;"></ul>
-          </div>
-
           <div class="box-amber">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-              <span style="font-size:12.5px;font-weight:900;color:var(--amber-title);">📮 金門代收發據點收件資訊名片</span>
+              <span style="font-size:12.5px;font-weight:800;color:var(--text-main);">① 金門代收據點資訊（寄件用）</span>
               <button type="button" id="btn-copy-address" class="btn btn-dark btn-mini">
-                📋 一鍵複製收件資訊
+                複製收件資訊
               </button>
             </div>
-            <div id="lbl-pickup-detail" style="font-size:12px;font-weight:700;color:var(--text-main);display:flex;flex-direction:column;gap:4px;"></div>
-            <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(245,158,11,0.3);font-size:11px;font-weight:900;color:var(--rose-title);">
-              ※ 台灣端寄金門運費自付（一律拒收貨到付款／到付件）
+            <div id="lbl-pickup-detail" style="font-size:12px;font-weight:600;color:var(--text-sub);display:flex;flex-direction:column;gap:4px;"></div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-card);font-size:11px;font-weight:700;color:var(--rose-title);">
+              ※ 台灣端寄金門運費自付（拒收到付件）
             </div>
           </div>
 
-          <!-- 整合進建單流程：確定要辦再去寄件並回填單號 -->
           <div class="form-stack" style="gap:10px;">
-            <div class="box-rose" style="padding:12px;">
-              <label for="inp-inbound-track" class="field-label" style="color:var(--rose-title);margin-bottom:6px;">
-                📦 全家寄件編號／i郵箱郵件編號（確定下單必填） <span class="req">*</span>
+            <div>
+              <label for="inp-inbound-track" class="field-label" style="color:var(--text-main);">
+                ② 全家寄件編號／i郵箱郵件編號（寄出後填入） <span class="req">*</span>
               </label>
               <input type="text" id="inp-inbound-track" placeholder="確定要辦再去寄件，並填入收據條碼編號" class="input-ctrl" />
-              <div style="font-size:11px;color:var(--text-sub);margin-top:4px;font-weight:700;">
-                ※ 您可先於左側免費試算；確定委託並寄出包裹後，再填入單號送出正式委託單。
-              </div>
             </div>
 
             <div>
               <label for="inp-contact" class="field-label" style="color:var(--text-main);">
-                📱 顧客聯絡手機號碼（09 開頭 10 碼） <span class="req">*</span>
+                聯絡手機號碼（09 開頭 10 碼） <span class="req">*</span>
               </label>
-              <input type="tel" id="inp-contact" placeholder="請輸入您的手機號碼（例：0912345678）" class="input-ctrl" />
+              <input type="tel" id="inp-contact" placeholder="例：0912345678" class="input-ctrl" />
             </div>
 
             <div>
               <label for="inp-email" class="field-label" style="color:var(--text-main);">
-                📧 顧客電子郵件 Email（接收委託單存檔備案） <span class="req">*</span>
+                電子郵件 Email（收據備查） <span class="req">*</span>
               </label>
               <input type="email" id="inp-email" placeholder="例：you@example.com" class="input-ctrl" />
             </div>
           </div>
 
-          <div>
-            <div style="font-size:11.5px;font-weight:800;color:var(--text-muted);margin-bottom:4px;">📄 即時生成委託明細預覽：</div>
+          <div id="box-warnings" class="box-rose">
+            <div style="font-size:12px;font-weight:800;color:var(--rose-title);margin-bottom:5px;">
+              尚須補齊以下資料即可送出：
+            </div>
+            <ul id="list-warnings" style="padding-left:18px;font-size:12px;color:var(--text-sub);display:flex;flex-direction:column;gap:3px;"></ul>
+          </div>
+
+          <details class="summary-accordion">
+            <summary>
+              <span>📄 檢視完整委託明細文字</span>
+              <span>展開 ▾</span>
+            </summary>
             <div id="lbl-live-summary" class="summary-preview-box"></div>
-          </div>
+          </details>
 
-          <div class="box-sky" style="padding:10px 12px;font-size:12px;color:var(--text-sub);line-height:1.55;">
-            <strong style="color:var(--sky-title);">🧭 試算與下單指引：</strong><br>
-            ✅ <strong>試算滿意・確定委託</strong>：請先複製上方「金門收件名片」寄出包裹，回來填入單號並勾選 4 項安全切結後，即可點擊下方綠色按鈕建立正式委託單。<br>
-            💬 <strong>特殊尺寸／疑難雜症</strong>：若對品項、尺寸或報價有疑問，請先點擊下方金色按鈕複製結構化明細並私訊大鼻子確認。
-          </div>
-
-          <div class="form-stack" style="gap:10px;">
+          <div class="form-stack" style="gap:8px;">
             <button type="button" id="btn-submit-order" disabled class="btn btn-primary btn-full">
-              ✅ 自檢無疑慮・直接線上建立委託單
+              建立正式委託單
             </button>
 
             <button type="button" id="btn-copy-summary" class="btn btn-gold-outline btn-full">
-              💬 有疑難雜症・複製結構化明細詢問大鼻子
+              有問題？複製明細私訊大鼻子
             </button>
           </div>
 
@@ -3592,8 +4980,21 @@
         if ($('hero-pill-return')) $('hero-pill-return').textContent = `NT$ ${cfg.returnBaseFee} 起`;
         if ($('hero-pill-exchange')) $('hero-pill-exchange').textContent = `NT$ ${cfg.exchangeBaseFee} 起`;
         if ($('hero-pill-airpods')) $('hero-pill-airpods').textContent = `${Number(cfg.airpodsStdFee).toLocaleString()} / ${Number(cfg.airpodsProFee).toLocaleString()}`;
+        if ($('hero-ap-std-price')) $('hero-ap-std-price').textContent = Number(cfg.airpodsStdFee).toLocaleString();
+        if ($('hero-ap-pro-price')) $('hero-ap-pro-price').textContent = Number(cfg.airpodsProFee).toLocaleString();
         $('lbl-ap-std-price').textContent = Number(cfg.airpodsStdFee).toLocaleString();
         $('lbl-ap-pro-price').textContent = Number(cfg.airpodsProFee).toLocaleString();
+        const apModelSel = $('sel-airpods-model');
+        if (apModelSel) {
+          const stdStr = Number(cfg.airpodsStdFee).toLocaleString();
+          const proStr = Number(cfg.airpodsProFee).toLocaleString();
+          Array.from(apModelSel.options).forEach((opt) => {
+            const base = opt.value.replace(/（雙耳＋充電倉）/, '');
+            opt.textContent = opt.dataset.tier === 'pro'
+              ? `${base}（Pro 旗艦版・一口價 NT$ ${proStr}）`
+              : `${base}（標準版・一口價 NT$ ${stdStr}）`;
+          });
+        }
         $('lbl-ap-unrepair-inline').textContent = cfg.airpodsUnrepairFee;
         $('lbl-ap-unrepair-detail').textContent = cfg.airpodsUnrepairFee;
 
@@ -3603,6 +5004,13 @@
         if ($('wizard-workspace')) $('wizard-workspace').classList.toggle('hidden', wStep === 1);
         if ($('wizard-step2-card')) $('wizard-step2-card').classList.toggle('hidden', wStep !== 2);
         if ($('wizard-step3-card')) $('wizard-step3-card').classList.toggle('hidden', wStep !== 3);
+        if ($('quota-board-section')) {
+          const showQuota = wStep > 1 && (!m.isAirpods || m.isQuotaExceeded);
+          $('quota-board-section').classList.toggle('hidden', !showQuota);
+        }
+        document.querySelectorAll('.ap-tier-card').forEach((c) => {
+          c.classList.toggle('active', c.dataset.apTier === state.airpodsTier);
+        });
 
         if ($('wstep-1')) $('wstep-1').className = 'wizard-step-pill done';
         if ($('wstep-2')) $('wstep-2').className = `wizard-step-pill ${wStep === 2 ? 'active' : wStep > 2 ? 'done' : ''}`;
@@ -4389,10 +5797,35 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        function applyAirpodsTierSelection(tier) {
+          const sel = $('sel-airpods-model');
+          if (!sel) return;
+          const preferredVal = tier === 'pro'
+            ? 'AirPods Pro 2 代（雙耳＋充電倉）'
+            : 'AirPods 3 代（雙耳＋充電倉）';
+          const opt = Array.from(sel.options).find((o) => o.value === preferredVal)
+            || Array.from(sel.options).find((o) => o.dataset.tier === tier);
+          if (opt) {
+            sel.value = opt.value;
+            state.airpodsModel = opt.value;
+            state.airpodsTier = opt.dataset.tier || tier;
+          }
+        }
+
         document.querySelectorAll('.hero-mode-card').forEach((card) => {
           card.addEventListener('click', () => {
             state.mode = card.dataset.enterMode;
+            if (state.mode === 'airpods' && card.dataset.presetTier) {
+              applyAirpodsTierSelection(card.dataset.presetTier);
+            }
             goToWizardStep(2);
+          });
+        });
+
+        document.querySelectorAll('.ap-tier-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            applyAirpodsTierSelection(card.dataset.apTier || 'std');
+            render();
           });
         });
 
